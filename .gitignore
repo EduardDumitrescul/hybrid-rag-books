@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+*.local
+
+# Course handouts / local reference PDFs
+background/
+
+# Large data & generated indexes (reproducible via scripts/CLI)
+books/
+index/
+data/raw/
+data/cache/
+*.faiss
+*.npy
+*.bin
+*.safetensors
+*.gguf
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
