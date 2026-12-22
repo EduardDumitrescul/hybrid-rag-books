@@ -45,14 +45,30 @@ def test_read_preserves_front_matter_before_first_chapter(tmp_path: Path) -> Non
     )
 
 
-@pytest.mark.parametrize("heading", ["CHAPTER 1", "BOOK II", "PART IV. Finale"])
-def test_read_recognizes_supported_heading_formats(tmp_path: Path, heading: str) -> None:
+@pytest.mark.parametrize(
+    ("raw_heading", "expected_title"),
+    [
+        ("CHAPTER 1", "CHAPTER 1"),
+        ("Chapter I", "Chapter I"),
+        ("    CHAPTER III", "CHAPTER III"),
+        ("BOOK II", "BOOK II"),
+        ("PART IV. Finale", "PART IV. Finale"),
+        ("Letter 3", "Letter 3"),
+        ("II. A Quiet Night", "II. A Quiet Night"),
+        ("IV", "IV"),
+    ],
+)
+def test_read_recognizes_supported_heading_formats(
+    tmp_path: Path,
+    raw_heading: str,
+    expected_title: str,
+) -> None:
     book_file = tmp_path / "6.txt"
-    book_file.write_text(f"{heading}\nSome prose.", encoding="utf-8")
+    book_file.write_text(f"{raw_heading}\n\nSome prose.", encoding="utf-8")
 
     doc = GutenbergTextReader().read("6", book_file)
 
-    assert doc.chapters == (BookChapter(title=heading, text="Some prose."),)
+    assert doc.chapters == (BookChapter(title=expected_title, text="Some prose."),)
 
 
 @pytest.mark.parametrize(

@@ -8,8 +8,12 @@ from pathlib import Path
 from hybrid_rag_books.fetching.common import strip_gutenberg_boilerplate
 from hybrid_rag_books.reading.base import BookChapter, BookDocument
 
-# Require uppercase heading keywords to avoid splitting wrapped lowercase prose lines.
-_CHAPTER_RE = re.compile(r"(?:\A|\n\n)((?:CHAPTER|BOOK|PART)\s+[IVXLCDM\d]+\b[^\n]*)")
+# Match standalone uppercase/Title-Case headings or blank-line-separated Roman numeral headings.
+_CHAPTER_RE = re.compile(
+    r"(?:\A|\n\n)[ \t]*"
+    r"((?:(?:CHAPTER|Chapter|BOOK|Book|PART|Part|LETTER|Letter)\s+[IVXLCDM\d]+\b[^\n]*)"
+    r"|(?:[IVXLCDM]{1,7}\.?(?:\s+[^\n]{1,60})?(?=\n\n)))"
+)
 
 
 class GutenbergTextReader:
