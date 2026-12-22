@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import hashlib
-import re
 from pathlib import Path
 from typing import Protocol
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 from hybrid_rag_books.fetching.base import BookRecord, PopularityGroup
+from hybrid_rag_books.text_utils import strip_gutenberg_boilerplate
 
 WORDS_PER_PAGE = 300
 MIN_WORDS = 100 * WORDS_PER_PAGE
@@ -19,8 +19,6 @@ LITTLE_KNOWN_MAX_DOWNLOADS = 500
 MAX_BOOKS_PER_AUTHOR = 2
 USER_AGENT = "hybrid-rag-books/0.1 (academic IRTM benchmark)"
 
-_START_MARKER = re.compile(r"\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK.*?\*\*\*", re.I)
-_END_MARKER = re.compile(r"\*\*\*\s*END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK.*?\*\*\*", re.I)
 _EXCLUDED_TITLE_TERMS = ("dictionary", "encyclopedia", "anthology", "complete works")
 
 
@@ -65,17 +63,6 @@ def matches_popularity_group(downloads: int, group: PopularityGroup) -> bool:
     if group is PopularityGroup.FAMOUS:
         return downloads >= FAMOUS_MIN_DOWNLOADS
     return downloads <= LITTLE_KNOWN_MAX_DOWNLOADS
-
-
-def strip_gutenberg_boilerplate(text: str) -> str:
-    """Strip standard Project Gutenberg start/end boilerplate markers."""
-    start = _START_MARKER.search(text)
-    if start:
-        text = text[start.end() :]
-    end = _END_MARKER.search(text)
-    if end:
-        text = text[: end.start()]
-    return text.strip()
 
 
 def count_body_words(raw_bytes: bytes, charset: str | None = None) -> int:

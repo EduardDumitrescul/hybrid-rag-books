@@ -14,7 +14,6 @@ from hybrid_rag_books.fetching.common import (
     is_valid_book_id,
     matches_popularity_group,
     save_book,
-    strip_gutenberg_boilerplate,
     urllib_get,
     validate_fetch_args,
 )
@@ -89,7 +88,7 @@ def test_matches_popularity_group(downloads: int, group: PopularityGroup, expect
     assert matches_popularity_group(downloads, group) is expected
 
 
-def test_strip_gutenberg_boilerplate_and_count_body_words() -> None:
+def test_count_body_words_strips_boilerplate() -> None:
     raw = (
         "Header\n"
         "*** START OF THIS PROJECT GUTENBERG EBOOK DEMO ***\n"
@@ -97,7 +96,6 @@ def test_strip_gutenberg_boilerplate_and_count_body_words() -> None:
         "*** END OF THIS PROJECT GUTENBERG EBOOK DEMO ***\n"
         "Footer"
     )
-    assert strip_gutenberg_boilerplate(raw) == "one two three four"
     assert count_body_words(raw.encode()) == 4
 
 
