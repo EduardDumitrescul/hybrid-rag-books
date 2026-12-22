@@ -2,27 +2,16 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Sequence
-from dataclasses import asdict
 from pathlib import Path
-from typing import Protocol
 
 import numpy as np
 
 from hybrid_rag_books.chunking.base import Chunk
-from hybrid_rag_books.indexing.base import SearchHit
+from hybrid_rag_books.indexing.base import Embedder, SearchHit
+from hybrid_rag_books.indexing.chunk_store import load_chunks, save_chunks
 
 _VECTORS_FILENAME = "dense_vectors.npy"
-_CHUNKS_FILENAME = "chunks.jsonl"
-
-
-class Embedder(Protocol):
-    """Contract for pluggable dense text embedding models."""
-
-    def embed(self, texts: Sequence[str]) -> np.ndarray:
-        """Return a 2D float array of shape (len(texts), dim)."""
-        ...
 
 
 def _normalize_rows(matrix: np.ndarray) -> np.ndarray:
@@ -70,9 +59,7 @@ class DenseIndex:
 
         query_matrix = _normalize_rows(embedder.embed([query]))
         if query_matrix.shape[0] != 1:
-            raise ValueError(
-                f"Expected 1 query vector, got {query_matrix.shape[0]}."
-            )
+            raise ValueError(f"Expected 1 query vector, got {query_matrix.shape[0]}.")
         query_vec = query_matrix[0]
         if query_vec.shape[0] != self._vectors.shape[1]:
             raise ValueError(
@@ -89,24 +76,16 @@ class DenseIndex:
         ]
 
     def save(self, index_dir: Path) -> None:
-        """Persist normalized float32 vectors (.npy) and chunk metadata (JSONL)."""
+        """Persist normalized float32 vectors (.npy) and shared chunk metadata (JSONL)."""
         index_dir.mkdir(parents=True, exist_ok=True)
         np.save(index_dir / _VECTORS_FILENAME, self._vectors)
-        with (index_dir / _CHUNKS_FILENAME).open("w", encoding="utf-8") as handle:
-            for chunk in self._chunks:
-                handle.write(json.dumps(asdict(chunk), ensure_ascii=False) + "\n")
+        save_chunks(self._chunks, index_dir)
 
     @classmethod
     def load(cls, index_dir: Path) -> DenseIndex:
-        """Load persisted vectors and chunks from index_dir."""
+        """Load persisted vectors and shared chunks from index_dir."""
         vec_path = index_dir / _VECTORS_FILENAME
-        chunks_path = index_dir / _CHUNKS_FILENAME
         if not vec_path.exists():
             raise FileNotFoundError(f"Dense vectors file not found: {vec_path}")
-        if not chunks_path.exists():
-            raise FileNotFoundError(f"Dense chunks file not found: {chunks_path}")
-
         vectors = np.load(vec_path, allow_pickle=False)
-        with chunks_path.open("r", encoding="utf-8") as handle:
-            chunks = [Chunk(**json.loads(line)) for line in handle if line.strip()]
-        return cls(chunks, vectors)
+        return cls(load_chunks(index_dir), vectors)

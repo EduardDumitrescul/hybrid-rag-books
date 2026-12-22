@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import math
 
-from hybrid_rag_books.indexing.base import SparseIndex
-from hybrid_rag_books.indexing.dense_index import DenseIndex, Embedder
+from hybrid_rag_books.indexing.base import Embedder, SparseIndex
+from hybrid_rag_books.indexing.dense_index import DenseIndex
 from hybrid_rag_books.retrieval.base import Reranker, RetrievalResult
 from hybrid_rag_books.retrieval.rrf import DEFAULT_RRF_K, reciprocal_rank_fusion
 

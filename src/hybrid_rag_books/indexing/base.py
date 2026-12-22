@@ -1,12 +1,23 @@
-"""Source-agnostic contracts for search hits and persisted book indexes."""
+"""Source-agnostic contracts for embedders, search hits, and persisted indexes."""
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
+import numpy as np
+
 from hybrid_rag_books.chunking.base import Chunk
+
+
+class Embedder(Protocol):
+    """Contract for pluggable dense text embedding models."""
+
+    def embed(self, texts: Sequence[str]) -> np.ndarray:
+        """Return a 2D float array of shape (len(texts), dim)."""
+        ...
 
 
 @dataclass(frozen=True)

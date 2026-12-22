@@ -88,5 +88,5 @@ def test_search_rejects_non_positive_top_k(top_k: int) -> None:
 
 
 def test_load_raises_for_missing_index_file(tmp_path: Path) -> None:
-    with pytest.raises(FileNotFoundError, match="BM25 index file not found"):
+    with pytest.raises(FileNotFoundError, match="Chunks index file not found"):
         BM25Index.load(tmp_path / "missing")

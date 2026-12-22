@@ -13,6 +13,7 @@ We need exact lexical matching alongside dense embeddings, a parameter-light fus
 | `ChromaDB` / `Qdrant` (local) | Built-in metadata filtering and storage engine. | Extra dependency weight; less transparent for learning/defense; overkill for ~60k chunks. |
 
 ## Decision
-**Custom Python using `rank-bm25`, `FAISS` (`IndexFlatIP`), and Reciprocal Rank Fusion (`k=60`).**
-- Exact inner-product search over L2-normalized vectors guarantees zero approximation loss and runs in milliseconds for 100–120 books.
+**Custom Python using `rank-bm25`, exact cosine NumPy `float32` search (mathematically identical to FAISS `IndexFlatIP`), and Reciprocal Rank Fusion (`k=60`).**
+- `faiss-cpu` lacks Python 3.15 wheels locally, while L2-normalized NumPy matrix–vector multiplication (`m @ q`) executes exact cosine search in **`2.3 ms`** across 34,364 × 1024 chunks with zero extra dependency.
+- Both `BM25Index` and `DenseIndex` share one safe, streamable `index/chunks.jsonl` metadata file (no `pickle`).
 - Sparse + Dense + RRF gives strong coverage of both exact character/place names and paraphrased literary queries.

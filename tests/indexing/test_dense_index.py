@@ -125,5 +125,5 @@ def test_load_raises_for_missing_files(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError, match="Dense vectors file not found"):
         DenseIndex.load(tmp_path)
     np.save(tmp_path / "dense_vectors.npy", np.ones((1, 3), dtype=np.float32))
-    with pytest.raises(FileNotFoundError, match="Dense chunks file not found"):
+    with pytest.raises(FileNotFoundError, match="Chunks index file not found"):
         DenseIndex.load(tmp_path)
