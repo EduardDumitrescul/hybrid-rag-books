@@ -12,6 +12,9 @@ license = { text = "MIT" }
 dependencies = []
 
 [project.optional-dependencies]
+retrieval = [
+    "rank-bm25>=0.2.2",
+]
 dev = [
     "pytest>=8.0.0",
     "ruff>=0.8.0",
