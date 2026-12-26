@@ -1,0 +1,78 @@
+"""Deterministic unit tests for end-to-end pipeline orchestration."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Sequence
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from hybrid_rag_books.generation.base import GenerationRequest
+from hybrid_rag_books.pipeline import build_systems, run_chapter, run_index, run_questions
+
+
+class _FakeEmbedder:
+    def embed(self, texts: Sequence[str]) -> np.ndarray:
+        return np.array([[1.0, 0.2] for _ in texts], dtype=np.float32)
+
+
+class _FakeLLM:
+    model_id = "fake/llm"
+
+    def generate(self, request: GenerationRequest) -> str:
+        return "Stubbed output."
+
+
+def test_run_index_rejects_missing_or_empty_books_dir(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError, match="Books directory not found"):
+        run_index(tmp_path / "missing", tmp_path / "index")
+
+    empty_dir = tmp_path / "empty"
+    empty_dir.mkdir()
+    with pytest.raises(ValueError, match="No .txt books found"):
+        run_index(empty_dir, tmp_path / "index")
+
+
+def test_run_index_saves_sparse_and_dense_indexes(tmp_path: Path) -> None:
+    books_dir = tmp_path / "books"
+    books_dir.mkdir()
+    (books_dir / "84.txt").write_text(
+        "CHAPTER I\n\nVictor studied in Ingolstadt.", encoding="utf-8"
+    )
+    index_dir = tmp_path / "index"
+
+    count = run_index(books_dir, index_dir, embedder=_FakeEmbedder())
+
+    assert count == 1
+    assert (index_dir / "chunks.jsonl").exists()
+    assert (index_dir / "dense_vectors.npy").exists()
+
+
+def test_run_questions_and_chapter_validate_json_shapes(tmp_path: Path) -> None:
+    bad_questions = tmp_path / "bad_q.json"
+    bad_questions.write_text(json.dumps({"not": "a list"}), encoding="utf-8")
+    with pytest.raises(ValueError, match="JSON list of objects"):
+        run_questions(bad_questions, tmp_path / "out_q.json", {})
+
+    bad_outline = tmp_path / "bad_o.json"
+    bad_outline.write_text(json.dumps(["not", "an", "object"]), encoding="utf-8")
+    with pytest.raises(ValueError, match="JSON object with 'title' and 'outline'"):
+        run_chapter(bad_outline, tmp_path / "out_o.json", {})
+
+
+def test_build_systems_constructs_single_system_without_unused_backend(tmp_path: Path) -> None:
+    books_dir = tmp_path / "books"
+    books_dir.mkdir()
+    (books_dir / "84.txt").write_text(
+        "CHAPTER I\n\nVictor studied in Ingolstadt.", encoding="utf-8"
+    )
+    index_dir = tmp_path / "index"
+    run_index(books_dir, index_dir, embedder=_FakeEmbedder())
+
+    ir_only = build_systems(["ir"], index_dir, embedder=_FakeEmbedder())
+    assert list(ir_only.keys()) == ["ir"]
+
+    llm_only = build_systems(["llm"], index_dir, llm=_FakeLLM())
+    assert list(llm_only.keys()) == ["llm"]
