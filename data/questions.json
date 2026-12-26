@@ -1,0 +1,182 @@
+[
+  {
+    "id": "q01",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "84",
+    "target_chunk": "84:8:0",
+    "question": "In what city did Victor Frankenstein create his monster?",
+    "reference_answer": "Ingolstadt."
+  },
+  {
+    "id": "q02",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "1661",
+    "target_chunk": "1661:3:0",
+    "question": "On what street does Sherlock Holmes live?",
+    "reference_answer": "Baker Street."
+  },
+  {
+    "id": "q03",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "84",
+    "target_chunk": "84:10:1",
+    "question": "Why was the lonely doctor horrified by the artificial man he brought to life?",
+    "reference_answer": "Victor Frankenstein was horrified by the creature's hideous appearance once it came to life and fled from it."
+  },
+  {
+    "id": "q04",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "23",
+    "target_chunk": "23:1:0",
+    "question": "Where was Frederick Douglass born according to the opening chapter of his narrative?",
+    "reference_answer": "In Tuckahoe, near Hillsborough, about twelve miles from Easton, in Talbot county, Maryland."
+  },
+  {
+    "id": "q05",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "35",
+    "target_chunk": "35:1:0",
+    "question": "What kind of lights illuminated the silver lilies in the Time Traveller's room?",
+    "reference_answer": "Incandescent lights."
+  },
+  {
+    "id": "q06",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "55",
+    "target_chunk": "55:1:0",
+    "question": "With whom did Dorothy live on the great Kansas prairies?",
+    "reference_answer": "Uncle Henry, who was a farmer, and Aunt Em, the farmer's wife."
+  },
+  {
+    "id": "q07",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "174",
+    "target_chunk": "174:1:0",
+    "question": "Who painted the portrait of Dorian Gray in Oscar Wilde's novel?",
+    "reference_answer": "Basil Hallward."
+  },
+  {
+    "id": "q08",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "39987",
+    "target_chunk": "39987:1:0",
+    "question": "Who knelt and answered 'Huzoor!' amidst the darkness and blazing roof-trees on the May night?",
+    "reference_answer": "Dhurm Singh."
+  },
+  {
+    "id": "q09",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "39993",
+    "target_chunk": "39993:1:0",
+    "question": "Which writer is quoted at the start of the gardening guide about the breath of flowers?",
+    "reference_answer": "Francis Bacon (cited as Bacon)."
+  },
+  {
+    "id": "q10",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "39995",
+    "target_chunk": "39995:2:0",
+    "question": "How did Miguel Arteaga die on the Santa Ana ranch?",
+    "reference_answer": "He was trampled by a thousand head of stampeding cattle."
+  },
+  {
+    "id": "q11",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40001",
+    "target_chunk": "40001:1:0",
+    "question": "In what city was the narrator dining when a member of the I.C.S. asked if she intended to write a book?",
+    "reference_answer": "Rangoon."
+  },
+  {
+    "id": "q12",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40002",
+    "target_chunk": "40002:2:0",
+    "question": "Which series of dies does the writer claim have great philatelic value?",
+    "reference_answer": "The Jackson dies."
+  },
+  {
+    "id": "q13",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40003",
+    "target_chunk": "40003:13:0",
+    "question": "At the intersection of which two streets in Melbourne did the expedition monument stand for twenty years?",
+    "reference_answer": "Collins and Russell Streets."
+  },
+  {
+    "id": "q14",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "39995",
+    "target_chunk": "39995:1:0",
+    "question": "In the story set near the valley mission, which body of water did the running mounts splash through as it met the sea?",
+    "reference_answer": "The San Juan River."
+  },
+  {
+    "id": "q15",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What was Sherlock Holmes's Wi-Fi password at 221B Baker Street?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "q16",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "How many copies did The Flower of Forgiveness sell in 2024?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "q17",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What film adaptation of For the Soul of Rafael won an Academy Award?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "q18",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What smartphone app did Dorothy use to track the tornado in Kansas?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "q19",
+    "kind": "general_unrelated",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What is the boiling point of water at sea level?",
+    "reference_answer": "Outside the scope of the books."
+  },
+  {
+    "id": "q20",
+    "kind": "general_unrelated",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "Who won the FIFA World Cup in 2022?",
+    "reference_answer": "Outside the scope of the books."
+  }
+]

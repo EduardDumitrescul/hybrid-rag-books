@@ -1,0 +1,1403 @@
+{
+  "experiment": "exp02_bm25_dev_paraphrased",
+  "questions_file": "data/dev_questions.json",
+  "total_questions": 150,
+  "answerable_count": 120,
+  "unanswerable_count": 30,
+  "build_seconds": 2.95,
+  "mean_latency_ms": 237.3,
+  "chunk_hit_at_3": 0.5083,
+  "book_hit_at_3": 0.7667,
+  "chunk_mrr_at_10": 0.4302,
+  "book_mrr_at_10": 0.7474,
+  "famous_chunk_hit_at_3": 0.5,
+  "famous_book_hit_at_3": 0.7,
+  "famous_book_mrr_at_10": 0.6916,
+  "little_known_chunk_hit_at_3": 0.5167,
+  "little_known_book_hit_at_3": 0.8333,
+  "little_known_book_mrr_at_10": 0.8032,
+  "min_answerable_score": 22.6,
+  "max_unanswerable_score": 45.15,
+  "results": [
+    {
+      "id": "d001",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 30.29,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d002",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 46.46,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d003",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 37.85,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d004",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 32.79,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 0.5
+    },
+    {
+      "id": "d005",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 30.37,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.1111
+    },
+    {
+      "id": "d006",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 37.46,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d007",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 47.99,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.1
+    },
+    {
+      "id": "d008",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 48.98,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d009",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 41.08,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d010",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 42.51,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d011",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 45.34,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d012",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 60.19,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d013",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 51.3,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d014",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 32.63,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d015",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 41.91,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d016",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 37.61,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d017",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 45.48,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 0.5
+    },
+    {
+      "id": "d018",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 38.29,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d019",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 37.42,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d020",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 47.95,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d021",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 42.9,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d022",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 37.51,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d023",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 34.19,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.1667
+    },
+    {
+      "id": "d024",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 32.87,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d025",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 48.24,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.3333,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d026",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 46.41,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 0.5
+    },
+    {
+      "id": "d027",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 49.72,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d028",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 61.0,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d029",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 50.48,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.3333,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d030",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 38.67,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.25,
+      "book_mrr_at_10": 0.25
+    },
+    {
+      "id": "d031",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 35.41,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d032",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 35.12,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d033",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 44.48,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d034",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 36.03,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.1667
+    },
+    {
+      "id": "d035",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 39.92,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.1,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d036",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 54.74,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.1111,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d037",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 47.9,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.1429,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d038",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 80.8,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d039",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 72.07,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d040",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 34.21,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.2,
+      "book_mrr_at_10": 0.2
+    },
+    {
+      "id": "d041",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 53.75,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d042",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 34.67,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.1,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d043",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 39.27,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d044",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 44.12,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d045",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 51.35,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d046",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 38.79,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d047",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 45.4,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d048",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 29.24,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d049",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 49.77,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d050",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 28.53,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d051",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 36.2,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d052",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 71.32,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d053",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 34.38,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.3333,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d054",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 32.62,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.1429,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d055",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 31.16,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d056",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 44.36,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.25,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d057",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 52.99,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.3333,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d058",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 24.5,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d059",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 37.72,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d060",
+      "kind": "answerable",
+      "group": "famous",
+      "top_score": 55.39,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d061",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 32.75,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.5
+    },
+    {
+      "id": "d062",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 23.6,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.2
+    },
+    {
+      "id": "d063",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 29.97,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.3333,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d064",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 43.22,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.2,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d065",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 33.88,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d066",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 66.58,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.3333,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d067",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 37.64,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d068",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 37.48,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.25,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d069",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 31.47,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.1429,
+      "book_mrr_at_10": 0.3333
+    },
+    {
+      "id": "d070",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 39.28,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d071",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 46.93,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d072",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 32.99,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d073",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 30.87,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.25,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d074",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 33.04,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.25,
+      "book_mrr_at_10": 0.25
+    },
+    {
+      "id": "d075",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 29.45,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d076",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 46.81,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.25
+    },
+    {
+      "id": "d077",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 37.62,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d078",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 40.54,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.25,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d079",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 24.77,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.125
+    },
+    {
+      "id": "d080",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 47.71,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d081",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 22.6,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d082",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 56.87,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d083",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 37.44,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d084",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 56.24,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.1667,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d085",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 35.26,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.3333,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d086",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 44.51,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.1111,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d087",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 39.97,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d088",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 42.66,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d089",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 50.61,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.1667,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d090",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 35.05,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d091",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 57.12,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d092",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 40.4,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d093",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 41.15,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d094",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 42.48,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.5
+    },
+    {
+      "id": "d095",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 44.3,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d096",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 63.08,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d097",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 34.59,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d098",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 47.34,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d099",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 37.98,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d100",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 40.9,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d101",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 60.28,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d102",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 51.81,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.25,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d103",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 84.81,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d104",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 63.27,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d105",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 53.18,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.5,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d106",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 50.52,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.1429,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d107",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 56.45,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d108",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 44.05,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d109",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 57.1,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d110",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 36.61,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.2
+    },
+    {
+      "id": "d111",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 31.33,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.1429,
+      "book_mrr_at_10": 0.5
+    },
+    {
+      "id": "d112",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 39.56,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.3333,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d113",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 31.88,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d114",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 48.04,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.3333,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d115",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 52.53,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d116",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 43.68,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d117",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 39.12,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.3333
+    },
+    {
+      "id": "d118",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 51.23,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d119",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 64.29,
+      "chunk_hit_at_3": 1.0,
+      "book_hit_at_3": 1.0,
+      "chunk_mrr_at_10": 1.0,
+      "book_mrr_at_10": 1.0
+    },
+    {
+      "id": "d120",
+      "kind": "answerable",
+      "group": "little_known",
+      "top_score": 42.05,
+      "chunk_hit_at_3": 0.0,
+      "book_hit_at_3": 0.0,
+      "chunk_mrr_at_10": 0.0,
+      "book_mrr_at_10": 0.0
+    },
+    {
+      "id": "d121",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 22.24
+    },
+    {
+      "id": "d122",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 16.63
+    },
+    {
+      "id": "d123",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 19.36
+    },
+    {
+      "id": "d124",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 20.37
+    },
+    {
+      "id": "d125",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 24.94
+    },
+    {
+      "id": "d126",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 32.96
+    },
+    {
+      "id": "d127",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 25.16
+    },
+    {
+      "id": "d128",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 22.75
+    },
+    {
+      "id": "d129",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 21.91
+    },
+    {
+      "id": "d130",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 27.57
+    },
+    {
+      "id": "d131",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 45.15
+    },
+    {
+      "id": "d132",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 29.69
+    },
+    {
+      "id": "d133",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 20.14
+    },
+    {
+      "id": "d134",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 17.92
+    },
+    {
+      "id": "d135",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 26.87
+    },
+    {
+      "id": "d136",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 35.0
+    },
+    {
+      "id": "d137",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 29.06
+    },
+    {
+      "id": "d138",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 32.49
+    },
+    {
+      "id": "d139",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 41.29
+    },
+    {
+      "id": "d140",
+      "kind": "on_topic_unanswerable",
+      "group": null,
+      "top_score": 44.47
+    },
+    {
+      "id": "d141",
+      "kind": "general_unrelated",
+      "group": null,
+      "top_score": 24.25
+    },
+    {
+      "id": "d142",
+      "kind": "general_unrelated",
+      "group": null,
+      "top_score": 17.72
+    },
+    {
+      "id": "d143",
+      "kind": "general_unrelated",
+      "group": null,
+      "top_score": 34.05
+    },
+    {
+      "id": "d144",
+      "kind": "general_unrelated",
+      "group": null,
+      "top_score": 40.64
+    },
+    {
+      "id": "d145",
+      "kind": "general_unrelated",
+      "group": null,
+      "top_score": 43.56
+    },
+    {
+      "id": "d146",
+      "kind": "general_unrelated",
+      "group": null,
+      "top_score": 15.34
+    },
+    {
+      "id": "d147",
+      "kind": "general_unrelated",
+      "group": null,
+      "top_score": 27.19
+    },
+    {
+      "id": "d148",
+      "kind": "general_unrelated",
+      "group": null,
+      "top_score": 19.98
+    },
+    {
+      "id": "d149",
+      "kind": "general_unrelated",
+      "group": null,
+      "top_score": 14.27
+    },
+    {
+      "id": "d150",
+      "kind": "general_unrelated",
+      "group": null,
+      "top_score": 24.4
+    }
+  ]
+}

@@ -1,0 +1,1352 @@
+[
+  {
+    "id": "d001",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "16",
+    "target_chunk": "16:5:5",
+    "question": "How does John figure out whether the warriors camped across the river are preparing for battle?",
+    "reference_answer": "John determines that they are on the war-path by observing the way the smoke curls from their camp across the Mysterious River."
+  },
+  {
+    "id": "d002",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "23",
+    "target_chunk": "23:6:1",
+    "question": "Why did Mr. Auld forbid his wife from continuing to teach the narrator how to read?",
+    "reference_answer": "Mr. Auld forbade the lessons because he said teaching an enslaved person to read was unlawful and unsafe, and would make him unmanageable, discontented, and useless to his master."
+  },
+  {
+    "id": "d003",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "35",
+    "target_chunk": "35:5:4",
+    "question": "Where did the diners discard leftover fruit scraps while eating at the stone tables?",
+    "reference_answer": "They tossed the peels and stalks into round openings built into the sides of the stone tables."
+  },
+  {
+    "id": "d004",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "45",
+    "target_chunk": "45:12:0",
+    "question": "Why did Marilla's newly sewn dresses fail to please the person they were made for?",
+    "reference_answer": "Although the dresses were neat, clean, and new, the recipient disliked them because they were plain and not pretty."
+  },
+  {
+    "id": "d005",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "55",
+    "target_chunk": "55:6:5",
+    "question": "Why did the rusted woodsman insist on avoiding stepping on any insects along the path?",
+    "reference_answer": "He took great care not to harm any creature both because lacking a heart meant he had to guard against being cruel, and because killing another bug would make him cry and rust his jaws shut again."
+  },
+  {
+    "id": "d006",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "74",
+    "target_chunk": "74:27:0",
+    "question": "Why did the boy cross a small stream several times while making his way into the woods?",
+    "reference_answer": "He crossed the stream multiple times because of a childhood superstition that crossing water confuses anyone chasing you."
+  },
+  {
+    "id": "d007",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "76",
+    "target_chunk": "76:56:0",
+    "question": "What interrupted the narrator and Jim right as they finally reached the small boat on the wrecked vessel?",
+    "reference_answer": "Just before the narrator could get into the skiff, a door opened and a man poked his head out only about two feet away."
+  },
+  {
+    "id": "d008",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "84",
+    "target_chunk": "84:11:7",
+    "question": "What subject did Clerval plan to specialize in at the university to advance his future ambitions?",
+    "reference_answer": "Clerval came to the university intending to master oriental languages so he could pursue an enterprising career in the East."
+  },
+  {
+    "id": "d009",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "120",
+    "target_chunk": "120:11:4",
+    "question": "What had Captain Smollett originally expected to happen when he voiced his concerns about the ship's arrangements?",
+    "reference_answer": "Captain Smollett admitted that he had actually come intending to be discharged, not expecting Mr. Trelawney to listen to him."
+  },
+  {
+    "id": "d010",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "161",
+    "target_chunk": "161:19:4",
+    "question": "Why did Sir John refrain from immediately teasing Elinor even after discovering the initial of the guest's surname?",
+    "reference_answer": "He held back from teasing Elinor right away only because her acquaintance with Edward Ferrars was still so new."
+  },
+  {
+    "id": "d011",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "174",
+    "target_chunk": "174:4:18",
+    "question": "Why did the brown-eyed observer feel personally responsible for the young man's devotion to the girl and premature maturity?",
+    "reference_answer": "He knew that his own musical words had turned the young man's soul toward worshipping the girl and had revealed life's secrets to him early."
+  },
+  {
+    "id": "d012",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "204",
+    "target_chunk": "204:0:76",
+    "question": "Why was the hotel owner Mr. Lever so alarmed when he saw that the guests' fish-plates had been cleared?",
+    "reference_answer": "Mr. Lever was alarmed because he had not sent anyone to clear the table yet, meaning an unknown waiter had removed the plates, knives, and forks before his own waiter arrived."
+  },
+  {
+    "id": "d013",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "205",
+    "target_chunk": "205:0:111",
+    "question": "What did the narrator hope to avoid discovering at the end of his life by moving to the woods?",
+    "reference_answer": "He went to the woods to live intentionally and confront life's essentials so that when he came to die, he would not realize he had never truly lived."
+  },
+  {
+    "id": "d014",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "209",
+    "target_chunk": "209:16:0",
+    "question": "How did the narrator's companion react to her alarming account inside the schoolroom despite having seen nothing herself?",
+    "reference_answer": "Even though she had witnessed nothing herself, the companion accepted the narrator's account without questioning her sanity and treated her with awestricken tenderness."
+  },
+  {
+    "id": "d015",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "244",
+    "target_chunk": "244:7:2",
+    "question": "What specific area of forensic expertise did the speaker claim distinguished him from Gregson and Lestrade?",
+    "reference_answer": "He claimed his ability to identify any brand of cigar or tobacco ash at a glance—a subject on which he had written a monograph—set him apart from Gregson and Lestrade."
+  },
+  {
+    "id": "d016",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "394",
+    "target_chunk": "394:7:1",
+    "question": "Why has the narrator avoided using the old elastic band she found on the ground years ago?",
+    "reference_answer": "She considers the india-rubber ring a precious treasure and loses her nerve whenever she tries to use it, feeling it would be an extravagance."
+  },
+  {
+    "id": "d017",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "408",
+    "target_chunk": "408:4:7",
+    "question": "What buildings formed the center of the Black community on the northern hill near Alexandria?",
+    "reference_answer": "The unpainted cottages of the hillside settlement were centered around two churches—a Methodist and a Hard-Shell Baptist church—which stood beside a drab schoolhouse."
+  },
+  {
+    "id": "d018",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "768",
+    "target_chunk": "768:9:19",
+    "question": "How did Catherine explain Edgar Linton's recent visit when Hindley accused her of sneaking around behind his back?",
+    "reference_answer": "Catherine claimed that Edgar Linton had dropped by accidentally the day before and that she herself told him to leave so he would not run into Hindley."
+  },
+  {
+    "id": "d019",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "1232",
+    "target_chunk": "1232:9:2",
+    "question": "Why should a ruler treat people who withhold full loyalty out of ambition differently from those who do so out of timidity?",
+    "reference_answer": "Timid people who give good counsel can still be used safely because they pose no threat in hard times, whereas ambitious people who hold back care more for themselves and will help ruin the ruler in adversity."
+  },
+  {
+    "id": "d020",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "1661",
+    "target_chunk": "1661:7:7",
+    "question": "Why was the suspect's calm acceptance of his arrest interpreted as a hopeful sign rather than suspicious behavior?",
+    "reference_answer": "Because the evidence against him was obviously damning, feigning surprise or anger would have looked like a scheming act, whereas accepting his arrest calmly pointed toward innocence or strong self-control."
+  },
+  {
+    "id": "d021",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "1695",
+    "target_chunk": "1695:6:0",
+    "question": "What distinctive facial hair did Syme observe on the motionless stranger standing by the river wall?",
+    "reference_answer": "Syme noticed the man was clean-shaven except for a tiny triangular patch of dark beard at the very tip of his chin."
+  },
+  {
+    "id": "d022",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "1998",
+    "target_chunk": "1998:30:1",
+    "question": "Why does the speaker claim that performing major favors fails to produce gratitude in the recipient?",
+    "reference_answer": "The speaker argues that big favors hurt the recipient's pride and breed resentment and vengefulness rather than thankfulness."
+  },
+  {
+    "id": "d023",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "2148",
+    "target_chunk": "2148:1:76",
+    "question": "How was the master's cavernous room illuminated, and why were its windows unreachable from inside?",
+    "reference_answer": "Dim red light filtered through the latticed panes of the tall, narrow, pointed windows, which were set too high above the black oak floor to be reached from inside."
+  },
+  {
+    "id": "d024",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "2591",
+    "target_chunk": "2591:0:97",
+    "question": "Why did the jam seller leave the tailor's shop in an ill temper after their transaction?",
+    "reference_answer": "She had expected to sell a large amount of jam, so she walked away grumbling when the tailor only bought four ounces after making her unpack all the pots."
+  },
+  {
+    "id": "d025",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "2641",
+    "target_chunk": "2641:5:9",
+    "question": "What threat does Mr. Eager make regarding Emerson after mentioning that he recently gave him the cold shoulder in Santa Croce?",
+    "reference_answer": "Mr. Eager warns that Emerson risks public exposure if he does not watch himself, beyond just being snubbed."
+  },
+  {
+    "id": "d026",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "2680",
+    "target_chunk": "2680:3:19",
+    "question": "Given that a reputation for philosophical perfection is out of reach, what should guide the rest of one's life instead?",
+    "reference_answer": "Instead of pursuing fame or the acclaim of a philosopher, one should focus solely on discovering and living according to what one's true nature demands."
+  },
+  {
+    "id": "d027",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "3296",
+    "target_chunk": "3296:5:18",
+    "question": "Which school of thinkers did the narrator begin to regard as more sensible when he lost faith in his earlier false teachings?",
+    "reference_answer": "He started thinking that the Academic philosophers were wiser than others because they maintained that people should doubt everything."
+  },
+  {
+    "id": "d028",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "4363",
+    "target_chunk": "4363:4:3",
+    "question": "Which modern philosopher is noted for treating the puzzle of religious crisis and conversion as a central question in his work?",
+    "reference_answer": "Schopenhauer is identified as having placed the perplexing phenomenon of the religious crisis and awakening at the core of his recent philosophy."
+  },
+  {
+    "id": "d029",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "7370",
+    "target_chunk": "7370:1:53",
+    "question": "Who shares parental authority over children alongside the father, and what is the proper aim of that discipline?",
+    "reference_answer": "The mother holds an equal share in this parental power, whose purpose is solely to nurture children's bodily health, mental strength, and future self-sufficiency rather than to exercise absolute control."
+  },
+  {
+    "id": "d030",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "8492",
+    "target_chunk": "8492:11:0",
+    "question": "Why did Jack set off on a solitary trip to the Channel Islands after visiting Boris's resting place?",
+    "reference_answer": "Because Jack was still plagued by indistinct dreams and a suffocating feeling of anticipation even after the narrator returned, the narrator advised him to travel separately for a change of pace."
+  },
+  {
+    "id": "d031",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "16328",
+    "target_chunk": "16328:12:2",
+    "question": "What prevented the warriors' banquet hall from collapsing during the fierce battle inside it?",
+    "reference_answer": "The hall held together because skilled smiths had reinforced it both internally and externally with sturdy iron bindings, even though the benches inside were wrenched loose."
+  },
+  {
+    "id": "d032",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "16389",
+    "target_chunk": "16389:7:12",
+    "question": "Why did Lady Caroline start to worry that her two female companions might be eccentric personalities?",
+    "reference_answer": "After Mrs. Wilkins praised her beauty with unusual bluntness and Mrs. Arbuthnot warned her that her looks would fade, Lady Caroline feared they were \"originals,\" a type of person she found deeply tiresome."
+  },
+  {
+    "id": "d033",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "20203",
+    "target_chunk": "20203:6:11",
+    "question": "What cheaper and clearer-headed morning meal did Franklin inspire his fellow printers to adopt instead of beer?",
+    "reference_answer": "Many coworkers switched to a hot porridge of water-gruel seasoned with pepper, crumbled bread, and butter from a nearby shop, which cost the same three half-pence as a pint of beer."
+  },
+  {
+    "id": "d034",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "25344",
+    "target_chunk": "25344:4:7",
+    "question": "On what grounds does the young minister resist Mr. Wilson's request that he interrogate the accused woman publicly?",
+    "reference_answer": "Brother Dimmesdale objects that compelling a woman to reveal her innermost secrets openly before a large crowd goes against female nature."
+  },
+  {
+    "id": "d035",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "34901",
+    "target_chunk": "34901:10:12",
+    "question": "How does the author define the claim of infallibility when defending open debate over widely accepted beliefs?",
+    "reference_answer": "Rather than simply holding strong personal certainty about a view, claiming infallibility means taking it upon oneself to settle the issue for other people while silencing opposing arguments."
+  },
+  {
+    "id": "d036",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "36034",
+    "target_chunk": "36034:19:3",
+    "question": "How does the narrator characterize Ferfitchkin, one of the men visiting Simonov who admired Zverkov?",
+    "reference_answer": "The narrator describes Ferfitchkin as a Russianized German with a monkey-like face who was a vulgar, mocking, and cowardly longtime enemy from their school days despite putting on airs of sensitive honor."
+  },
+  {
+    "id": "d037",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "57669",
+    "target_chunk": "57669:11:6",
+    "question": "What physical evidence did Hatch bring to The Thinking Machine's laboratory, and how was it verified?",
+    "reference_answer": "Hatch brought a tiny red thread from Cabell's bathrobe to compare against a thread The Thinking Machine already had, and both microscopic inspection and chemical analysis proved they were identical."
+  },
+  {
+    "id": "d038",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "58820",
+    "target_chunk": "58820:4:10",
+    "question": "Which items in the room showed overlaid smudges on top of the scarred-thumb prints that Bunter suspected belonged to Sir Reuben?",
+    "reference_answer": "Bunter observed smudged prints—possibly left by a gloved hand—layered over the scarred-thumb marks on the umbrella, the toothglass, and the boots."
+  },
+  {
+    "id": "d039",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "59892",
+    "target_chunk": "59892:8:5",
+    "question": "How do members of the Portrush golf club remember the Belfast linen maker's playing style when he won the Irish championship?",
+    "reference_answer": "They recall Robertson as an unflashy and somewhat aloof golfer whose game was remarkably steady and sound."
+  },
+  {
+    "id": "d040",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "64317",
+    "target_chunk": "64317:4:7",
+    "question": "What surprised the tipsy guest with oversized glasses when he inspected the host's library shelves?",
+    "reference_answer": "He was amazed to discover that the volumes were genuine printed books with real pages—though still uncut—rather than the cardboard fakes he had assumed they would be."
+  },
+  {
+    "id": "d041",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "65238",
+    "target_chunk": "65238:0:72",
+    "question": "Why does Élise urge Virginia to telephone the police right after the telegram arrives?",
+    "reference_answer": "Élise fears that criminals sent a fake telegram to lure the household staff away so they could rob the home and murder them."
+  },
+  {
+    "id": "d042",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "67979",
+    "target_chunk": "67979:11:3",
+    "question": "According to Valancy, how did Uncle James bring about his wife's premature death?",
+    "reference_answer": "Valancy believes Uncle James legally killed his wife by starving and smothering her, withholding everything she desired while forcing upon her everything she disliked."
+  },
+  {
+    "id": "d043",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "69087",
+    "target_chunk": "69087:29:0",
+    "question": "How did Flora discover the narrator's evening stop at the Three Boars inn after her uncle died?",
+    "reference_answer": "Flora learned about it when she visited the inn that morning after the servants told her Ralph was lodging there."
+  },
+  {
+    "id": "d044",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78011",
+    "target_chunk": "78011:8:8",
+    "question": "What did Craig and George Washington do with their horse before climbing the rocky ravine toward dawn?",
+    "reference_answer": "Near daybreak, they tied the horse in the corner of a field so its owner would recover it."
+  },
+  {
+    "id": "d045",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78013",
+    "target_chunk": "78013:0:106",
+    "question": "How did the canine described by Plutarch manage to drink from a vessel of oil?",
+    "reference_answer": "The dog dropped pebbles into the oil jar until the liquid rose high enough in its narrow neck for the animal to lick it."
+  },
+  {
+    "id": "d046",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78020",
+    "target_chunk": "78020:1:54",
+    "question": "Why does the narrator refrain from taking a firm stance on whether Dreyfus was innocent or guilty?",
+    "reference_answer": "He argues that only a judge sitting in court to observe the witnesses and weigh every document—including technical gunnery details—could reach certainty, especially since even the judges and knowledgeable observers were split."
+  },
+  {
+    "id": "d047",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78022",
+    "target_chunk": "78022:33:25",
+    "question": "What physical ailment forced the painter to pause working on Wiclif's portrait on the fifth and sixth days?",
+    "reference_answer": "Severe eye strain—causing dizziness on the fifth day and soreness on the sixth—compelled him to stop painting and go for walks outside."
+  },
+  {
+    "id": "d048",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78029",
+    "target_chunk": "78029:7:6",
+    "question": "Why is O'Brien reluctant to share Mrs. Caborn's Scottish whereabouts with Paton?",
+    "reference_answer": "O'Brien hesitates to disclose her address because he worries she would be displeased if he gave it away."
+  },
+  {
+    "id": "d049",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78047",
+    "target_chunk": "78047:14:3",
+    "question": "What did the Tuscan noblewoman Matilda ask Dogaressa Felicia to persuade the Venetians to do?",
+    "reference_answer": "Countess Matilda appealed to Dogaressa Felicia to use her influence with the Venetians to help recapture Ferrara after it had rebelled."
+  },
+  {
+    "id": "d050",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78053",
+    "target_chunk": "78053:16:57",
+    "question": "Why does the artillery manual recommend practicing team maneuvers inside a riding school rather than outdoors?",
+    "reference_answer": "A riding school allows three teams to train together in an ordinary-sized building while keeping recruits under closer supervision by the instructor than in the open."
+  },
+  {
+    "id": "d051",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78065",
+    "target_chunk": "78065:1:51",
+    "question": "In what way does the passage contrast extremist leaders with Plato's ideal rulers?",
+    "reference_answer": "Rather than being philosopher-kings, extremist leaders act as 'philosopher-killers' who combine lofty ideals with ruthless practicality and contempt for ordinary moral restraints."
+  },
+  {
+    "id": "d052",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78077",
+    "target_chunk": "78077:0:75",
+    "question": "Under the quoted licensing terms, what royalty percentage applied to generic goods like insulin made without Schering A. G.'s proprietary methods?",
+    "reference_answer": "A royalty of 6¼% applied to net sales of unbranded open-market preparations such as insulin when no special Schering A. G. manufacturing process was used."
+  },
+  {
+    "id": "d053",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78087",
+    "target_chunk": "78087:14:7",
+    "question": "Why does the narrator arrange a day-long excursion to Wellington with Daisy?",
+    "reference_answer": "She organizes the outing and late-night return as a pretext to stay away from home and avoid crossing paths with Mr. Russell."
+  },
+  {
+    "id": "d054",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78090",
+    "target_chunk": "78090:5:2",
+    "question": "Which audience member does Fane envy most inside the packed theater, and why?",
+    "reference_answer": "Fane most envies a small boy standing in the front row in a speckled red frock and feathered hat because the child is filled with the same intense wonder Fane remembers from his own youth."
+  },
+  {
+    "id": "d055",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78092",
+    "target_chunk": "78092:12:12",
+    "question": "What alarming change on the thirteenth morning ended the narrator's optimism about his master's recovery?",
+    "reference_answer": "His master began producing a strange rattling sound in his throat with loud, labored breathing, and suddenly called out 'Richard!' while sitting upright in bed despite having been unable to move his limbs."
+  },
+  {
+    "id": "d056",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78102",
+    "target_chunk": "78102:0:109",
+    "question": "How does Garland characterize his niece Ellen when presenting her to guests at the gathering?",
+    "reference_answer": "He introduces her as the little goat-girl from the Kentucky hills back home."
+  },
+  {
+    "id": "d057",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78105",
+    "target_chunk": "78105:9:3",
+    "question": "What remedy does the mountain priest prescribe to rid Liu of his ailment?",
+    "reference_answer": "The priest explains that Liu only needs to undress completely and stay motionless in the sunlight, requiring neither needles nor magic."
+  },
+  {
+    "id": "d058",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78118",
+    "target_chunk": "78118:7:2",
+    "question": "Why does Peaches refuse to handle Toby's small parcel a second time?",
+    "reference_answer": "Peaches finds the package's foul smell—later revealed to be from snails inside—so offensive that he demands Toby come take it away himself."
+  },
+  {
+    "id": "d059",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78119",
+    "target_chunk": "78119:9:12",
+    "question": "According to footnote 24, what causes part of the confusion in understanding Whitehead's philosophical argument?",
+    "reference_answer": "The note attributes the difficulty to Whitehead's intellectual inconsistency in sometimes using 'God' in a noble religious sense even though his system ultimately treats God as an impersonal principle or physical law."
+  },
+  {
+    "id": "d060",
+    "kind": "answerable",
+    "group": "famous",
+    "target_book": "78120",
+    "target_chunk": "78120:3:51",
+    "question": "What do the strange gnarled trees look like, and why does Gorbo keep the children near the edge of that area?",
+    "reference_answer": "The trees feature thick, smooth grey trunks, snake-like branches trailing along the ground, and dense upper foliage that creates dark gloom below; Gorbo stays on the outskirts because venturing deeper is unhealthy and breakfast will be ready within an hour."
+  },
+  {
+    "id": "d061",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "39987",
+    "target_chunk": "39987:4:10",
+    "question": "Why does the police official suggest cutting the payout for smaller serpents in half?",
+    "reference_answer": "He argues that the government is spending too much overall because floods during the August snake season have led to hundreds of captures."
+  },
+  {
+    "id": "d062",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "39993",
+    "target_chunk": "39993:5:0",
+    "question": "Why do gardeners typically avoid starting peonies and irises from seed?",
+    "reference_answer": "Because those two slow-growing perennials take too long to bloom from seed, people usually prefer to obtain roots from friends or buy them from a florist."
+  },
+  {
+    "id": "d063",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "39995",
+    "target_chunk": "39995:6:10",
+    "question": "Why did Teddy suspect the mysterious woman had been sent away to Spain?",
+    "reference_answer": "He believed her family shipped her to Spain because of her one-night adventure with a heretic."
+  },
+  {
+    "id": "d064",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "39999",
+    "target_chunk": "39999:14:21",
+    "question": "How did the women inside the tavern attack Charrington while he was helping the officer make an arrest?",
+    "reference_answer": "They assaulted him furiously by scratching, kicking, and hitting him on the head with umbrellas."
+  },
+  {
+    "id": "d065",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40001",
+    "target_chunk": "40001:5:1",
+    "question": "What weapon did the narrator's brother ask for during the ambush on the road?",
+    "reference_answer": "While fighting off the armed bandits outside the carriage, he called out for his revolver from the rear seat."
+  },
+  {
+    "id": "d066",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40002",
+    "target_chunk": "40002:3:4",
+    "question": "How do the overall dimensions and the length of the 'POST' lettering compare between Variety 26 and Variety 27?",
+    "reference_answer": "Variety 26 measures 26 by 26 mm with an 8 mm 'POST' inscription, whereas Variety 27 measures 26-1/2 by 25-1/2 mm with 'POST' measuring 9-3/4 mm."
+  },
+  {
+    "id": "d067",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40003",
+    "target_chunk": "40003:15:6",
+    "question": "Which member of the stranded trio tolerated the nardoo diet better than the others?",
+    "reference_answer": "King managed to live on nardoo more successfully than either Burke or Wills."
+  },
+  {
+    "id": "d068",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40004",
+    "target_chunk": "40004:28:11",
+    "question": "Why did Lamme and his companion steer clear of Namur during their journey?",
+    "reference_answer": "They avoided Namur because of the three preachers there."
+  },
+  {
+    "id": "d069",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40006",
+    "target_chunk": "40006:5:0",
+    "question": "Why does the narrator criticize telling shy young people that nobody pays attention to them?",
+    "reference_answer": "Reinforcing a sense of insignificance only deepens shyness and can confirm a person in it for life."
+  },
+  {
+    "id": "d070",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40008",
+    "target_chunk": "40008:0:33",
+    "question": "Why did the narrator envy the morning larks on his walk back to his lodgings?",
+    "reference_answer": "He felt the birds fulfilled the purpose they were created for, whereas he dreaded having a soul and answering for his conduct."
+  },
+  {
+    "id": "d071",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40010",
+    "target_chunk": "40010:5:34",
+    "question": "How did Taboo respond when the narrator and friendly vendors offered him breakfast fruit at the market?",
+    "reference_answer": "After touring the entire market, he scornfully declined every item offered to him and took nothing."
+  },
+  {
+    "id": "d072",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40013",
+    "target_chunk": "40013:8:4",
+    "question": "According to the speaker, what outcome awaits Virginia's traditional society regardless of who wins the war?",
+    "reference_answer": "Whether the South wins or loses, the old order will permanently end and Virginia will become a modern state."
+  },
+  {
+    "id": "d073",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40014",
+    "target_chunk": "40014:14:8",
+    "question": "Why did the narrator find Leyden more appealing to look at than Rotterdam?",
+    "reference_answer": "Compared to Rotterdam, Leyden had less uniform streets, older houses, canals, and a weathered historical character resembling Edinburgh."
+  },
+  {
+    "id": "d074",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40017",
+    "target_chunk": "40017:6:6",
+    "question": "What weather hazard compounded the steep climb up Chilcoot Pass for the travelers?",
+    "reference_answer": "An icy wind carrying snow flurries swept through the mountains, numbing the climbers' muscles and draining their energy."
+  },
+  {
+    "id": "d075",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40019",
+    "target_chunk": "40019:6:7",
+    "question": "How did the visiting creatures disrupt the bear's pursuit of caribou?",
+    "reference_answer": "They sent a mouse to gnaw through the bear's canoe paddle, causing it to snap and capsize his boat mid-chase."
+  },
+  {
+    "id": "d076",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40022",
+    "target_chunk": "40022:5:3",
+    "question": "According to the index, which Italian weapon eventually replaced the pairing of sword and small shield?",
+    "reference_answer": "The index notes that fighting with the Italian rapier superseded the sword and buckler."
+  },
+  {
+    "id": "d077",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40024",
+    "target_chunk": "40024:5:5",
+    "question": "What happened to Peter Simmons during his honeymoon trip to the coast?",
+    "reference_answer": "He became ill after eating too many lobsters while visiting New York and the seashore."
+  },
+  {
+    "id": "d078",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40026",
+    "target_chunk": "40026:6:0",
+    "question": "Why does Vivian tell the narrator not to offer sympathy for his mother's death?",
+    "reference_answer": "He explains that although he loved her, his mother was not considered a good woman by worldly standards, so he does not want pity."
+  },
+  {
+    "id": "d079",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40027",
+    "target_chunk": "40027:0:44",
+    "question": "Why does the man resent the woman's garden so deeply?",
+    "reference_answer": "Beyond choking on the flowers' suffocating scent, he feels they consume all of her time and affection and keep her apart from him."
+  },
+  {
+    "id": "d080",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40034",
+    "target_chunk": "40034:6:5",
+    "question": "Why does Adolph think the Duke owes him a generous reward instead of punishment?",
+    "reference_answer": "He believes he deserves compensation for having kept the Laws out of the Council's hands."
+  },
+  {
+    "id": "d081",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40035",
+    "target_chunk": "40035:4:3",
+    "question": "How do newly hatched grasshoppers manage to escape their underground nest, unlike chicks?",
+    "reference_answer": "About six young grasshoppers cooperate to push open the cover of the hardened underground casing their mother built, whereas a chick breaks out of its eggshell alone."
+  },
+  {
+    "id": "d082",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40038",
+    "target_chunk": "40038:9:5",
+    "question": "What happens to Mort Cavendish right after Penny rushes to the window following the noise outside?",
+    "reference_answer": "Penny sees Mort Cavendish clutching his neck, reeling briefly, and collapsing onto the ground before Yuma arrives and discovers a neck wound."
+  },
+  {
+    "id": "d083",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40046",
+    "target_chunk": "40046:4:5",
+    "question": "Why did the narrator's guide warn him to stay completely quiet on the overgrown forest trail?",
+    "reference_answer": "The guide cautioned him to remain silent because enemy rebel guards were stationed close by as they navigated around them in the dark."
+  },
+  {
+    "id": "d084",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40053",
+    "target_chunk": "40053:5:7",
+    "question": "How did Mrs. Fitzpatrick and Aveline realize Mr. Haveloc was approaching before they saw him?",
+    "reference_answer": "They realized he was nearby when they heard his familiar voice impatiently calling out for his dog Farfallo, which they had been holding onto."
+  },
+  {
+    "id": "d085",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40059",
+    "target_chunk": "40059:11:5",
+    "question": "What behavior of the young girl irritated Val the most regarding Westenra's schedule?",
+    "reference_answer": "Val was most annoyed because Haidee constantly waited outside Westenra's office to slip in between patients and distract him with her troubles, lessons, and games."
+  },
+  {
+    "id": "d086",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40062",
+    "target_chunk": "40062:3:4",
+    "question": "Where and at what hour did Herbert ask Christine to meet him so they could elope by sea?",
+    "reference_answer": "Herbert asked Christine to meet him on the riverbank at midnight so they could flee together on one of the ships anchored in the Helder."
+  },
+  {
+    "id": "d087",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40063",
+    "target_chunk": "40063:1:23",
+    "question": "What punishment did Reldresal propose as an alternative to execution during the debate over the treason charges?",
+    "reference_answer": "Reldresal suggested sparing the accused's life and instead ordering both of his eyes to be put out."
+  },
+  {
+    "id": "d088",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40064",
+    "target_chunk": "40064:8:1",
+    "question": "How did Percy and Miss King initially react to one another when Mrs. Butler introduced them?",
+    "reference_answer": "Despite Miss King's striking beauty, neither she nor Percy felt strongly drawn to or impressed by the other at their ordinary first meeting."
+  },
+  {
+    "id": "d089",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40067",
+    "target_chunk": "40067:7:4",
+    "question": "Why did the ship's captain hurry out of the stoke hole after inspecting the bruised, soaked crew?",
+    "reference_answer": "The captain left quickly because he was about to burst out laughing at the drenched, battered crew and knew it would be unwise to laugh in front of them."
+  },
+  {
+    "id": "d090",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40072",
+    "target_chunk": "40072:0:29",
+    "question": "How did Threadneedle Street acquire its name, and what famous institution there earned a playful nickname?",
+    "reference_answer": "Threadneedle Street took its name from the three needles on the Needlemakers' Company coat of arms, and the Bank of England standing along it was nicknamed the Old Lady of Threadneedle Street."
+  },
+  {
+    "id": "d091",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40079",
+    "target_chunk": "40079:8:27",
+    "question": "Why did Schopenhauer struggle to find a publisher when he completed his final work in 1850?",
+    "reference_answer": "His literary standing was still negligible and the work's unappealing title scared publishers off, causing Brockhaus and six other firms to reject it before a Berlin publisher reluctantly agreed."
+  },
+  {
+    "id": "d092",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40081",
+    "target_chunk": "40081:9:5",
+    "question": "How did Chalmers counter the astronomical argument that Earth is too insignificant for divine intervention?",
+    "reference_answer": "To answer the claim that the telescope's vast universe made Earth too trivial for God's sacrifice, Chalmers appealed to the microscope's discoveries revealing God's attention to microscopic detail."
+  },
+  {
+    "id": "d093",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40092",
+    "target_chunk": "40092:0:30",
+    "question": "Why are flower bulbs able to thrive easily in this island's gardens during winter?",
+    "reference_answer": "Bulbs flourish there because winter frosts are short-lived and rarely penetrate deeper than one or two inches, while any light snowfall shields them."
+  },
+  {
+    "id": "d094",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40102",
+    "target_chunk": "40102:13:2",
+    "question": "What uncanny sight did the speaker claim to encounter on the wooded path before dinner, and how did Simpson explain it?",
+    "reference_answer": "The speaker reported seeing a pair of bright, staring eyes with no visible face that vanished upon inspection, which Simpson solemnly dismissed as a hallucination."
+  },
+  {
+    "id": "d095",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40103",
+    "target_chunk": "40103:18:5",
+    "question": "What did Ruth confess to Denry while they sat soaked inside the pitch-dark van?",
+    "reference_answer": "After breaking down in tears, Ruth admitted her guilt and recounted all her troubles, struggles, and defeats, explaining she had felt trapped while trying to care for her father."
+  },
+  {
+    "id": "d096",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40104",
+    "target_chunk": "40104:10:1",
+    "question": "Why did summer visitors at the beach resort start gossiping about Lorna Nicholet spending time with Tobias's boarder?",
+    "reference_answer": "Visitors began talking because Lorna had always been inseparable from Ralph Endicott in previous summers, yet she was constantly seen with Tobias's boarder Conny Degger while Ralph remained absent."
+  },
+  {
+    "id": "d097",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40105",
+    "target_chunk": "40105:8:0",
+    "question": "What dining arrangement did Joe propose to his new roommate Poole before going to sleep?",
+    "reference_answer": "Since Poole preferred quieter places than Glory's, Joe invited him to join a private dining club that the freshmen were considering starting or joining together."
+  },
+  {
+    "id": "d098",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40106",
+    "target_chunk": "40106:0:52",
+    "question": "According to the passage, why are bodily spirits particularly susceptible to absorbing a plague-causing taint from outside?",
+    "reference_answer": "Because of their fiery and saline nature, these spirits possess a fineness that draws in the contagious atmosphere far more readily than denser, heavier bodies."
+  },
+  {
+    "id": "d099",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40108",
+    "target_chunk": "40108:27:0",
+    "question": "What made Joseph Malaglou stop reaching behind the divan when confronted by the narrator?",
+    "reference_answer": "Malaglou halted his discreet search for a hidden weapon as soon as he noticed the Colt pistol the narrator was holding."
+  },
+  {
+    "id": "d100",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40111",
+    "target_chunk": "40111:11:0",
+    "question": "Why did Anerley believe there was no risk in casually befriending the actress?",
+    "reference_answer": "Anerley saw their friendly meetings as an ordinary, harmless distraction between two busy people with separate lives and duties who understood one another well."
+  },
+  {
+    "id": "d101",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40116",
+    "target_chunk": "40116:8:10",
+    "question": "Why did Peter refuse to put his financial and travel agreement with Jim Dalls in writing?",
+    "reference_answer": "Peter refused to put the agreement in writing because he never puts such matters on paper and insisted that his word was sufficient."
+  },
+  {
+    "id": "d102",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40121",
+    "target_chunk": "40121:4:20",
+    "question": "How did researchers infer that the ancient Cro-Magnon individual's spoken language resembled Mongolian or American speech more than modern European tongues?",
+    "reference_answer": "The author inferred from the shape of his palate bones that the Cro-Magnon man's speech would have sounded more like that of Americans or Mongolians than any modern Europeans."
+  },
+  {
+    "id": "d103",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40122",
+    "target_chunk": "40122:16:11",
+    "question": "According to the Vagrancy Report, how did annual per-person net expenses at Belgian labor colonies in Merxplas compare with those in Germany?",
+    "reference_answer": "The Vagrancy Report notes that the average yearly net cost per person was £6 in Germany compared to £9 at Merxplas in Belgium."
+  },
+  {
+    "id": "d104",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40124",
+    "target_chunk": "40124:0:44",
+    "question": "In the 1873 macaronic poem about King Midas, what animal was the monarch riding when he spotted an intoxicated Silenus?",
+    "reference_answer": "In the 1873 poem, King Midas was riding a dromedary when he saw Silenus wandering drunk through the city."
+  },
+  {
+    "id": "d105",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40125",
+    "target_chunk": "40125:6:11",
+    "question": "How have railway foremen and track supervisors been forced to change their treatment of maintenance crews as labor became scarcer?",
+    "reference_answer": "Because railroad workers would no longer tolerate abuse amid labor shortages, harsh foremen stopped cursing at crews and track supervisors became much more cautious with their criticism."
+  },
+  {
+    "id": "d106",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40129",
+    "target_chunk": "40129:9:2",
+    "question": "Why was Gabby sent straight to bed while Jay was permitted to rest near the fireplace before tea?",
+    "reference_answer": "Gabby was sent to bed under Goneril's care because she was unwell from eating too much and exhaustion, whereas Jay had begged to stay up for tea and needed to warm up after being out in the cold night air."
+  },
+  {
+    "id": "d107",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40137",
+    "target_chunk": "40137:8:6",
+    "question": "Why was the 9th regiment ordered to storm the boulder-blocked mountain pass despite the soldiers' exhaustion?",
+    "reference_answer": "The 9th regiment was assigned to storm the pass because the defending forces behind the boulders possessed superior heavy guns that completely outmatched the advancing side's artillery."
+  },
+  {
+    "id": "d108",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40142",
+    "target_chunk": "40142:7:10",
+    "question": "What personal memories were triggered in Philip Marsden when the funeral music began playing by the open grave?",
+    "reference_answer": "Hearing the funeral march reminded Philip Marsden of past military burials where he had marched behind sword-draped coffins and riderless horses while wondering whether he would die next."
+  },
+  {
+    "id": "d109",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40146",
+    "target_chunk": "40146:8:12",
+    "question": "Where and at what hour did the prince carrying a violin case arrive to meet Lady Jane Thorne?",
+    "reference_answer": "Waldemar de Bosky and Lady Jane Thorne met at five o'clock outside J. Bramble's bookshop on Lexington Avenue after he hurried there carrying his violin in a black leather case."
+  },
+  {
+    "id": "d110",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40148",
+    "target_chunk": "40148:2:5",
+    "question": "Which outdated theatrical tropes does the narrator claim modern playwrights avoid for opening, staging, and ending a drama?",
+    "reference_answer": "According to the passage, contemporary dramatists avoid starting plays with servants chatting, hiding characters behind screens, or resolving the plot by discovering a packet of documents."
+  },
+  {
+    "id": "d111",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40158",
+    "target_chunk": "40158:4:8",
+    "question": "What incongruous colors and ornaments made Mrs. Sullivan's supposed mourning outfit look ridiculous to Selina?",
+    "reference_answer": "Mrs. Sullivan wore a near-sky-blue dress accented with black, scarlet, and abundant artificial flowers, topped with white ostrich plumes and stiffly wired petticoats."
+  },
+  {
+    "id": "d112",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40159",
+    "target_chunk": "40159:6:1",
+    "question": "How did Lady Eltondale successfully discourage Lord George Meredith from pursuing Selina?",
+    "reference_answer": "Lady Eltondale sarcastically warned Selina about Lord George's gambling habit and fortune-hunting among heiresses, prompting Selina to treat him with polite coldness until he stopped courting her."
+  },
+  {
+    "id": "d113",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40162",
+    "target_chunk": "40162:0:87",
+    "question": "Why did the narrator disappoint his younger regimental companions during the greyhound coursing outing?",
+    "reference_answer": "Although the narrator admired the greyhounds Juno and Jupiter, he refused to share his companions' enthusiasm for watching the dogs tear apart helpless hares."
+  },
+  {
+    "id": "d114",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40168",
+    "target_chunk": "40168:18:6",
+    "question": "What realization did Edward Henry reach within minutes of observing the elegantly dressed evening crowd at Wilkins's hotel?",
+    "reference_answer": "Embarrassed by his casual grey suit and creased boots, Edward Henry realized that his entire wardrobe at the Majestic and his outlook on life were inadequate and needed a complete overhaul."
+  },
+  {
+    "id": "d115",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40173",
+    "target_chunk": "40173:11:1",
+    "question": "Why do scholars find it difficult to precisely isolate the original priestly material in the second half of Joshua?",
+    "reference_answer": "While chapters 13 to 24 mostly derive from the later priestly source, distinguishing that core material from later editorial additions, Greek-absent expansions, and the compiler's own edits remains highly uncertain."
+  },
+  {
+    "id": "d116",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40176",
+    "target_chunk": "40176:8:2",
+    "question": "After apologizing to the old man he had shaken, how did Pippin lecture himself alone in his room?",
+    "reference_answer": "Imagining himself as both judge and culprit, Pippin scolded himself for losing his temper and suggested he ought to return to Shoreham for another year until he learned self-control."
+  },
+  {
+    "id": "d117",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40177",
+    "target_chunk": "40177:6:0",
+    "question": "Why was Helen suspicious and resentful toward Dr. Wright while her sister defended his character?",
+    "reference_answer": "Helen feared Dr. Wright might swindle their family and resented him for scolding the sisters as selfish for overworking their father, whereas her sister trusted him and felt his criticism was justified."
+  },
+  {
+    "id": "d118",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40178",
+    "target_chunk": "40178:6:6",
+    "question": "Why was Mrs. Carter embarrassed by Chloe's appearance when the servant delivered the count's calling card?",
+    "reference_answer": "Chloe ran into the sitting room barefoot in stockings, without her cap, with her braided hair sticking out, and wearing her clean apron backward to cover a soiled dress."
+  },
+  {
+    "id": "d119",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40180",
+    "target_chunk": "40180:2:10",
+    "question": "Which ancient philosopher did the speaker tell Mr. De Walden to imitate, and how was he supposed to divide those traits between her and her mother?",
+    "reference_answer": "The speaker asked Mr. De Walden to emulate Democritus by conversing seriously and wisely with her mother while sharing laughter and lighthearted nonsense with her."
+  },
+  {
+    "id": "d120",
+    "kind": "answerable",
+    "group": "little_known",
+    "target_book": "40181",
+    "target_chunk": "40181:7:11",
+    "question": "What alternative did Julius's female friend urge upon him whenever he claimed he was incapable of loving just one woman enough to wed?",
+    "reference_answer": "Whenever Julius insisted he could never love a single woman as she deserved, his closest friend told him to enter a monastery so he would stop causing harm."
+  },
+  {
+    "id": "d121",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What was Elizabeth Bennet's email address at Longbourn?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d122",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "How many subscribers does Victor Frankenstein's YouTube channel have?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d123",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What flight number did Captain Ahab take to Nantucket?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d124",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "Which smartphone model did Count Dracula buy in Transylvania?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d125",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What was Dorian Gray's Instagram handle in London?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d126",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "How many GitHub stars did Anne of Green Gables receive in 2025?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d127",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What credit score did Scrooge get from a modern credit bureau?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d128",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "Which streaming platform premiered the original Time Machine podcast?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d129",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What electric car did Heathcliff drive across the Yorkshire moors?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d130",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "How many TikTok followers did Peter Pan gain in Neverland?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d131",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What cloud provider hosted the Wizard of Oz emerald city database?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d132",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "Which cryptocurrency did Tom Sawyer trade on the Mississippi?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d133",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What was Huck Finn's Uber rating after leaving Jackson's Island?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d134",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What Wi-Fi encryption standard did the Baskerville Hall router use?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d135",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "How many LinkedIn endorsements did Sherlock Holmes have for deduction?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d136",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What software license governs the publication of Gardening for Little Girls?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d137",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "Which Nobel Prize category did Frederick Douglass win in 2023?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d138",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What box-office revenue did For the Soul of Rafael earn on opening weekend?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d139",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What GPS coordinates are printed on the front cover of The Flower of Forgiveness?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d140",
+    "kind": "on_topic_unanswerable",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "Which airline sponsored the expedition described in Australian Heroes and Adventurers?",
+    "reference_answer": "Not in the books."
+  },
+  {
+    "id": "d141",
+    "kind": "general_unrelated",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What is the chemical symbol for gold?",
+    "reference_answer": "Outside the scope of the books."
+  },
+  {
+    "id": "d142",
+    "kind": "general_unrelated",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "How many continents are there on Earth?",
+    "reference_answer": "Outside the scope of the books."
+  },
+  {
+    "id": "d143",
+    "kind": "general_unrelated",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What is the speed of light in a vacuum?",
+    "reference_answer": "Outside the scope of the books."
+  },
+  {
+    "id": "d144",
+    "kind": "general_unrelated",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "Which planet is known as the Red Planet?",
+    "reference_answer": "Outside the scope of the books."
+  },
+  {
+    "id": "d145",
+    "kind": "general_unrelated",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What is the derivative of sin(x) with respect to x?",
+    "reference_answer": "Outside the scope of the books."
+  },
+  {
+    "id": "d146",
+    "kind": "general_unrelated",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "Who painted the Mona Lisa?",
+    "reference_answer": "Outside the scope of the books."
+  },
+  {
+    "id": "d147",
+    "kind": "general_unrelated",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What is the capital city of Japan?",
+    "reference_answer": "Outside the scope of the books."
+  },
+  {
+    "id": "d148",
+    "kind": "general_unrelated",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "How many bits are in a standard byte?",
+    "reference_answer": "Outside the scope of the books."
+  },
+  {
+    "id": "d149",
+    "kind": "general_unrelated",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What HTTP status code represents Not Found?",
+    "reference_answer": "Outside the scope of the books."
+  },
+  {
+    "id": "d150",
+    "kind": "general_unrelated",
+    "group": null,
+    "target_book": null,
+    "target_chunk": null,
+    "question": "What is the square root of 144?",
+    "reference_answer": "Outside the scope of the books."
+  }
+]
