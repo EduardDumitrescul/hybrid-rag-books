@@ -26,7 +26,7 @@ packages = ["src/hybrid_rag_books"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q --import-mode=importlib"
 
 [tool.ruff]
 target-version = "py311"
