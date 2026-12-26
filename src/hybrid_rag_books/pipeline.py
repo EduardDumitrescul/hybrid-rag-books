@@ -97,6 +97,13 @@ def run_chapter(
         print(f"Using balanced dual-book retrieval for books {book_pair}.", flush=True)
         active_systems = _with_dual_book_retrieval(systems, book_pair)
 
+    raw_titles = payload.get("book_titles")
+    book_titles: tuple[str, ...] = (
+        tuple(t for t in raw_titles if isinstance(t, str) and t.strip())
+        if isinstance(raw_titles, list)
+        else ()
+    )
+
     results: dict[str, dict[str, object]] = {}
     for name, system in active_systems.items():
         start = time.perf_counter()
@@ -104,7 +111,13 @@ def run_chapter(
             f"Generating chapter for system '{name}' ({len(payload['outline'])} paragraphs)...",
             flush=True,
         )
-        results[name] = asdict(system.write_chapter(payload["title"], payload["outline"]))
+        if isinstance(system, (ZeroShotLLMSystem, RAGSystem)) and book_titles:
+            chapter = system.write_chapter(
+                payload["title"], payload["outline"], book_titles=book_titles
+            )
+        else:
+            chapter = system.write_chapter(payload["title"], payload["outline"])
+        results[name] = asdict(chapter)
         print(f"Finished chapter '{name}' in {time.perf_counter() - start:.1f}s.", flush=True)
     _write_json(output_path, results)
 
@@ -133,6 +146,10 @@ def build_systems(
     return built
 
 
+# Calibrated on data/dev_questions.json (Exp 03, Abstention F1 = 0.9333).
+DEFAULT_ABSTENTION_THRESHOLD = 0.5418
+
+
 def _maybe_build_retriever(
     selected: Sequence[str],
     index_dir: Path,
@@ -143,12 +160,12 @@ def _maybe_build_retriever(
         return None
     active_embedder = embedder if embedder is not None else HuggingFaceEmbedder()
     active_reranker = reranker if reranker is not None else HuggingFaceReranker()
-    # TODO(calibration): Load calibrated abstention_threshold from config.
     return HybridRetriever(
         sparse=BM25Index.load(index_dir),
         dense=DenseIndex.load(index_dir),
         embedder=active_embedder,
         reranker=active_reranker,
+        abstention_threshold=DEFAULT_ABSTENTION_THRESHOLD,
     )
 
 
@@ -165,12 +182,20 @@ def _with_dual_book_retrieval(
     for name, system in systems.items():
         if isinstance(system, IRSystem):
             wrapped[name] = IRSystem(
-                DualBookRetriever(system._retriever, book_ids),
+                DualBookRetriever(
+                    system._retriever,
+                    book_ids,
+                    abstention_threshold=DEFAULT_ABSTENTION_THRESHOLD,
+                ),
                 top_k=system._top_k,
             )
         elif isinstance(system, RAGSystem):
             wrapped[name] = RAGSystem(
-                DualBookRetriever(system._retriever, book_ids),
+                DualBookRetriever(
+                    system._retriever,
+                    book_ids,
+                    abstention_threshold=DEFAULT_ABSTENTION_THRESHOLD,
+                ),
                 system._llm,
                 top_k_qa=system._top_k_qa,
                 top_k_chapter=max(system._top_k_chapter, 4),

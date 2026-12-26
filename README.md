@@ -83,33 +83,36 @@ flowchart LR
 |---|---|---|---|
 | Famous books (`>= 20,000` dl) | 60 books (107–396 pages) | — | 50.7 MB total (`books/`) |
 | Little-known books (`<= 500` dl) | 60 books (102–399 pages) | — | included above |
-| Reading & chapter detection | 106/120 multi-chapter (3,066 chapters) | `1.1s` | 48.5 MB JSONL |
-| Sliding-window chunking (`320 / 60`) | 34,364 chunks | `2.8s` | 63 MB JSONL |
-| Sparse BM25 index | 34,364 chunks | `3.4s` build | `~112 ms` / query |
+| Reading & chapter detection | 101/120 multi-chapter (2,686 chapters) | `1.1s` | 48.5 MB JSONL |
+| Sliding-window chunking (`320 / 60`) | 34,230 chunks | `2.8s` | 63 MB JSONL |
+| Sparse BM25 index | 34,364 chunks | `2.95s` build | `204–237 ms` / query |
 | Dense exact cosine (NumPy) | 34,364 × 1024 `float32` | — | `2.3 ms` / query (`~140 MB`) |
 
-## Results (TODO)
+## Results
 
-> Placeholder tables — to be populated after the full Google Colab T4 benchmark run.
+Measured on **Google Colab T4 (16 GB VRAM, `float16`)** over the 120-book corpus (`34,230` chunks after `_CHAPTER_RE` cleanup; `34,364` on pre-cleanup index). Full experiment logs: [docs/experiments/README.md](docs/experiments/README.md).
 
-### Task 1 — Question Answering Scores
+### Task 1 — Question Answering Scores (`data/questions.json`, 20 Questions)
 
-| Category | IR | Zero-Shot LLM | RAG |
-|---|---|---|---|
-| Answerable (14) | TODO | TODO | TODO |
-| On topic, not in books (4) | TODO | TODO | TODO |
-| General, unrelated (2) | TODO | TODO | TODO |
-| **Total (20)** | **TODO** | **TODO** | **TODO** |
+| Category | IR (on-disk, no `τ`) | IR *(w/ `τ = 0.5418`)* | Zero-Shot `Qwen3-4B` | RAG `Qwen3-4B` |
+|---|---:|---:|---:|---:|
+| Answerable (14) | `11.2` | `11.2` | `4.0` | `7.4` |
+| On topic, not in books (4) | `0.8` | `3.2` | `1.0` | **`4.0`** |
+| General, unrelated (2) | `0.0` | **`2.0`** | `0.4` | **`2.0`** |
+| **Total (20)** | **`12.0 / 20`** (`60.0%`) | **`16.4 / 20`** (`82.0%`) | **`5.4 / 20`** (`27.0%`) | **`13.4 / 20`** (`67.0%`) |
 
 ### Famous vs. Little-Known Breakdown (Answerable)
 
-| Group | IR | Zero-Shot LLM | RAG |
-|---|---|---|---|
-| Famous | TODO | TODO | TODO |
-| Little-known | TODO | TODO | TODO |
+| Group | IR (on-disk / w/ `τ`) | Zero-Shot `Qwen3-4B` | RAG `Qwen3-4B` |
+|---|---:|---:|---:|
+| Famous (7) | **`5.2`** | `4.0` | `3.2` |
+| Little-known (7) | **`6.0`** | **`0.0`** | **`4.2`** |
 
-### Task 2 — Chapter Generation & Colab T4 Runtimes
+> *Audit note:* `outputs/answers.json` was generated before `τ = 0.5418` and per-hit filtering were wired; a fresh Colab T4 re-run is pending to replace the preliminary artifacts. See [exp04_task1_qa.md](docs/experiments/exp04_task1_qa.md) for strict citation audits and McNemar `p`-values.
 
-- **Chapter grades** (faithfulness, outline adherence, fluency): `TODO`
-- **Ablations** (BM25 vs. Dense vs. Hybrid vs. Reranker, chunk size, threshold `τ`, prompts): `TODO`
-- **Wall-clock runtimes (T4):** `index` `TODO` / `questions` `TODO` / `chapter` `TODO`
+### Dev-Set Retrieval Comparison (`data/dev_questions.json`, 150 Questions)
+
+| System | Book Hit@3 | Chunk Hit@3 | Book MRR@10 | Abstention F1 |
+|---|---:|---:|---:|---:|
+| BM25 only (Exp 02) | `0.767` | `0.508` | `0.747` | *uncalibratable* |
+| Hybrid + `Qwen3-Reranker-0.6B` (Exp 03) | **`0.975`** | **`0.908`** | **`0.963`** | **`0.933`** (`τ = 0.5418`) |

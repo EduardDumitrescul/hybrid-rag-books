@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 
 from hybrid_rag_books.indexing.base import SearchHit
@@ -60,12 +61,16 @@ class DualBookRetriever:
         book_ids: tuple[str, str],
         *,
         candidate_k: int = DEFAULT_CANDIDATE_K,
+        abstention_threshold: float | None = None,
     ) -> None:
         if candidate_k <= 0:
             raise ValueError(f"candidate_k must be positive, got {candidate_k}")
+        if abstention_threshold is not None and not math.isfinite(abstention_threshold):
+            raise ValueError(f"abstention_threshold must be finite, got {abstention_threshold}")
         self._base = base
         self._book_ids = _validate_book_ids(book_ids)
         self._candidate_k = candidate_k
+        self._abstention_threshold = abstention_threshold
 
     def retrieve(self, query: str, top_k: int = 4) -> RetrievalResult:
         """Retrieve a wide pool from base and interleave results from both target books."""
@@ -74,10 +79,12 @@ class DualBookRetriever:
         pool = self._base.retrieve(query, top_k=max(self._candidate_k, top_k))
         if pool.abstained:
             return RetrievalResult(hits=(), abstained=True, top_score=pool.top_score)
-        balanced = tuple(balance_dual_book_hits(pool.hits, self._book_ids, top_k))
+        balanced = balance_dual_book_hits(pool.hits, self._book_ids, top_k)
+        if self._abstention_threshold is not None:
+            balanced = [h for h in balanced if h.score >= self._abstention_threshold]
         top_score = max(h.score for h in balanced) if balanced else None
         return RetrievalResult(
-            hits=balanced,
+            hits=tuple(balanced),
             abstained=not balanced,
             top_score=top_score,
         )

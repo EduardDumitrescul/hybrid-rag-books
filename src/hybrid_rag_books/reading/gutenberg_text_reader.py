@@ -8,12 +8,17 @@ from pathlib import Path
 from hybrid_rag_books.fetching.common import strip_gutenberg_boilerplate
 from hybrid_rag_books.reading.base import BookChapter, BookDocument
 
-# Match standalone uppercase/Title-Case headings or blank-line-separated Roman numeral headings.
+# Match explicit Chapter/Book/Part/Letter headings or standalone Roman numeral headings.
+# Requires either a newline + capitalized title line (e.g. "I\nThe Old Sea-dog"), a dot
+# after single-letter numerals (e.g. "I. Opening"), or 2+ chars (e.g. "II", "XII") so
+# first-person narrative lines starting with "I " are never misclassified as chapters.
 _CHAPTER_RE = re.compile(
     r"(?:\A|\n\n)[ \t]*"
     r"((?:(?:CHAPTER|Chapter|BOOK|Book|PART|Part|LETTER|Letter)\s+[IVXLCDM\d]+\b[^\n]*)"
-    r"|(?:[IVXLCDM]{1,7}\.?(?:\s+[^\n]{1,60})?(?=\n\n)))"
+    r"|(?:(?:[IVXLCDM]{1,7}\.?(?:\n[ \t]*[A-Z][^\n]{0,59})"
+    r"|(?:[IVXLCDM]{1,7}\.|[IVXLCDM]{2,7})(?:[ \t]+[A-Z][^\n]{0,59})?)(?=\n\n)))"
 )
+_TRAILING_PAGE_NUM_RE = re.compile(r"[ \t]{2,}\d+\s*$")
 
 
 class GutenbergTextReader:
@@ -49,5 +54,6 @@ def _split_chapters(text: str) -> tuple[BookChapter, ...]:
         end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
         body = text[match.end(1) : end].strip()
         if body:
-            chapters.append(BookChapter(title=match.group(1).strip(), text=body))
+            title = _TRAILING_PAGE_NUM_RE.sub("", match.group(1).strip()).strip()
+            chapters.append(BookChapter(title=title, text=body))
     return tuple(chapters) if chapters else (BookChapter(title="Full Text", text=text),)

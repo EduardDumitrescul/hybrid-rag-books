@@ -21,7 +21,7 @@ class ZeroShotLLMSystem:
         llm: LLMClient,
         *,
         max_new_tokens_qa: int = 256,
-        max_new_tokens_chapter: int = 320,
+        max_new_tokens_chapter: int = 512,
         temperature_qa: float = 0.0,
         temperature_chapter: float = 0.7,
     ) -> None:
@@ -56,7 +56,13 @@ class ZeroShotLLMSystem:
             abstained=False,
         )
 
-    def write_chapter(self, title: str, outline: Sequence[str]) -> ChapterResult:
+    def write_chapter(
+        self,
+        title: str,
+        outline: Sequence[str],
+        *,
+        book_titles: Sequence[str] = (),
+    ) -> ChapterResult:
         """Generate a chapter paragraph by paragraph without retrieved context."""
         if not title.strip():
             raise ValueError("title must be non-empty.")
@@ -70,6 +76,7 @@ class ZeroShotLLMSystem:
                     chapter_title=title,
                     outline_line=line,
                     previous_paragraph=previous,
+                    book_titles=book_titles,
                 ),
                 max_new_tokens=self._max_new_tokens_chapter,
                 temperature=self._temperature_chapter,

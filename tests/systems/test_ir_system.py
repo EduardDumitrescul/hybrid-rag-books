@@ -64,7 +64,36 @@ def test_write_chapter_retrieves_one_passage_per_outline_line() -> None:
 
     assert chapter.paragraphs == ("Rain fell on Baker Street.", NOT_FOUND_TEXT)
     assert chapter.citations_per_paragraph == ((hit,), ())
-    assert retriever.calls == [("line 1", 1), ("line 2", 1)]
+    assert retriever.calls == [("line 1", 4), ("line 2", 4)]
+
+
+def test_write_chapter_deduplicates_and_balances_books_across_paragraphs() -> None:
+    def _book_hit(book_id: str, idx: int, score: float) -> SearchHit:
+        chunk = Chunk(
+            chunk_id=f"{book_id}:1:{idx}",
+            book_id=book_id,
+            chapter="Ch 1",
+            text=f"{book_id} passage {idx}",
+            start_char=0,
+            end_char=10,
+        )
+        return SearchHit(chunk=chunk, score=score, rank=idx + 1)
+
+    h120_a = _book_hit("120", 0, 0.95)
+    h40010_a = _book_hit("40010", 0, 0.90)
+    h120_b = _book_hit("120", 1, 0.88)
+    retriever = _FakeRetriever(
+        {
+            "line 1": RetrievalResult((h120_a, h40010_a), False, 0.95),
+            "line 2": RetrievalResult((h120_a, h40010_a), False, 0.95),
+            "line 3": RetrievalResult((h120_b, h40010_a), False, 0.88),
+        }
+    )
+
+    chapter = IRSystem(retriever).write_chapter("Sea", ["line 1", "line 2", "line 3"])
+
+    chosen_ids = [c[0].chunk.chunk_id for c in chapter.citations_per_paragraph]
+    assert chosen_ids == ["120:1:0", "40010:1:0", "120:1:1"]
 
 
 @pytest.mark.parametrize("top_k", [0, -1])

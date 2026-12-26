@@ -35,4 +35,7 @@ def test_write_chapter_chains_previous_paragraph_for_continuity() -> None:
 
     assert chapter.paragraphs == ("Paragraph one.", "Paragraph two.")
     assert chapter.citations_per_paragraph == ((), ())
-    assert "Previous paragraph:\nParagraph one." in llm.requests[1].messages[1].content
+    assert (
+        "Previous paragraph (continue from here, do NOT repeat it):\nParagraph one."
+        in llm.requests[1].messages[1].content
+    )

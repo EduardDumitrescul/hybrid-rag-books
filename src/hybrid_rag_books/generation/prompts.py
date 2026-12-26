@@ -20,7 +20,8 @@ _RAG_QA_SYSTEM = (
 )
 _CHAPTER_SYSTEM = (
     "You write fluent, cohesive literary prose matching the requested outline line. "
-    "Stay faithful to known facts from the books and keep continuity with prior text."
+    "Stay faithful to known facts from the books, write one concise paragraph (80-110 words) "
+    "ending in a complete sentence, and DO NOT repeat or copy the previous paragraph."
 )
 
 
@@ -56,14 +57,20 @@ def build_chapter_paragraph_messages(
     outline_line: str,
     previous_paragraph: str = "",
     hits: Sequence[SearchHit] = (),
+    book_titles: Sequence[str] = (),
 ) -> tuple[ChatMessage, ...]:
     """Build messages to generate one chapter paragraph with optional grounding."""
     _require_non_empty(chapter_title, "chapter_title")
     _require_non_empty(outline_line, "outline_line")
 
     parts = [f"Chapter title: {chapter_title.strip()}"]
+    if book_titles:
+        parts.append("Books to blend: " + "; ".join(t.strip() for t in book_titles if t.strip()))
     if previous_paragraph.strip():
-        parts.append(f"Previous paragraph:\n{previous_paragraph.strip()}")
+        parts.append(
+            "Previous paragraph (continue from here, do NOT repeat it):\n"
+            f"{previous_paragraph.strip()}"
+        )
     if hits:
         parts.append(f"Reference passages:\n{_format_passages(hits)}")
     parts.append(f"Write the next paragraph following this outline line:\n{outline_line.strip()}")

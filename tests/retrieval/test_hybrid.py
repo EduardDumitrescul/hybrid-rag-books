@@ -84,7 +84,7 @@ def test_retrieve_applies_reranker_and_passes_threshold() -> None:
 
     assert result.abstained is False
     assert result.top_score == pytest.approx(0.9)
-    assert [h.chunk.chunk_id for h in result.hits] == ["c1", "c2"]
+    assert [h.chunk.chunk_id for h in result.hits] == ["c1"]
 
 
 def test_retrieve_abstains_when_top_score_below_threshold() -> None:

@@ -57,9 +57,9 @@ flowchart LR
 |---|---|---|---|---|---|
 | Fetching | `fetching/` | `books/*.txt` | Ignored | `50.7 MB` (120 books) | — |
 | Manifest | `fetching/base.py` | `data/manifest.json` | Tracked | `47.9 KB` | — |
-| Reading | `reading/` | `data/cache/books_parsed.jsonl` | Ignored | `48.5 MB` (3,066 chapters) | `1.1s` |
-| Chunking | `chunking/` | `data/cache/chunks.jsonl` | Ignored | `63 MB` (34,364 chunks) | `2.8s` |
-| Sparse Index | `indexing/bm25_index.py` | `index/chunks.jsonl` | Ignored | `63 MB` (shared store) | `2.95s` build / `~204–237 ms` query |
+| Reading | `reading/` | `data/cache/books_parsed.jsonl` | Ignored | `48.5 MB` (2,686 chapters, 101/120 multi-chapter) | `1.1s` |
+| Chunking | `chunking/` | `data/cache/chunks.jsonl` | Ignored | `63 MB` (34,230 chunks) | `2.8s` |
+| Sparse Index | `indexing/bm25_index.py` | `index/chunks.jsonl` | Ignored | `63 MB` (shared store) | `2.95s` build / `204–237 ms` query |
 | Dense Index | `indexing/dense_index.py` | `index/dense_vectors.npy` + `index/chunks.jsonl` | Ignored | `~140 MB` (`34k x 1024 float32`) | `2.3 ms` query |
 
 > `books/`, `data/cache/`, and `index/` are gitignored and reproducible from `data/manifest.json`.
@@ -87,6 +87,6 @@ flowchart LR
 ## Related Docs
 
 - **Datasets & Generation Methodology:** [`docs/datasets.md`](datasets.md)
-- **Experiment Log (Exp 01–02 complete):** [`docs/experiments/README.md`](experiments/README.md)
+- **Experiment Log (Exp 01–04):** [`docs/experiments/README.md`](experiments/README.md)
 - **Architecture Decision Records:** [`docs/adr/README.md`](adr/README.md)
 - **Google Colab T4 Runner:** [`notebooks/colab_runner.ipynb`](../notebooks/colab_runner.ipynb)

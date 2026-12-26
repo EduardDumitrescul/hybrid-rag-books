@@ -20,10 +20,10 @@ class HybridRetriever:
         dense: DenseIndex,
         embedder: Embedder,
         reranker: Reranker | None = None,
-        sparse_top_k: int = 40,
-        dense_top_k: int = 40,
+        sparse_top_k: int = 30,
+        dense_top_k: int = 30,
         rrf_k: int = DEFAULT_RRF_K,
-        rerank_top_k: int = 25,
+        rerank_top_k: int = 30,
         abstention_threshold: float | None = None,
     ) -> None:
         for name, value in (
@@ -65,8 +65,9 @@ class HybridRetriever:
             return RetrievalResult(hits=(), abstained=True, top_score=None)
 
         top_score = final_hits[0].score
-        if self._abstention_threshold is not None and not (
-            top_score >= self._abstention_threshold
-        ):
-            return RetrievalResult(hits=(), abstained=True, top_score=top_score)
+        if self._abstention_threshold is not None:
+            passing = [h for h in final_hits[:top_k] if h.score >= self._abstention_threshold]
+            if not passing:
+                return RetrievalResult(hits=(), abstained=True, top_score=top_score)
+            return RetrievalResult(hits=tuple(passing), abstained=False, top_score=top_score)
         return RetrievalResult(hits=tuple(final_hits[:top_k]), abstained=False, top_score=top_score)

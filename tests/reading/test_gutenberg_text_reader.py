@@ -56,6 +56,8 @@ def test_read_preserves_front_matter_before_first_chapter(tmp_path: Path) -> Non
         ("Letter 3", "Letter 3"),
         ("II. A Quiet Night", "II. A Quiet Night"),
         ("IV", "IV"),
+        ("I. Opening", "I. Opening"),
+        ("XII.  THE RETURN                   238", "XII.  THE RETURN"),
     ],
 )
 def test_read_recognizes_supported_heading_formats(
@@ -76,6 +78,8 @@ def test_read_recognizes_supported_heading_formats(
     [
         "He wrote a letter.\n\npart 2 of the letter was missing.",
         "See\nCHAPTER 2 for details.",
+        "Opening line.\n\nI told him the squire was liberal.\n\nNext line.",
+        "Dialogue.\n\nI says:\n\nMore dialogue.",
     ],
 )
 def test_read_ignores_non_standalone_chapter_mentions(tmp_path: Path, content: str) -> None:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Sequence
 
 from hybrid_rag_books.indexing.base import SearchHit
@@ -48,16 +49,24 @@ class IRSystem:
             raise ValueError("title must be non-empty.")
         paragraphs: list[str] = []
         citations: list[tuple[SearchHit, ...]] = []
+        seen_chunk_ids: set[str] = set()
+        book_counts: Counter[str] = Counter()
         for line in outline:
             if not line.strip():
                 raise ValueError("outline line must be non-empty.")
-            result = self._retriever.retrieve(line, top_k=1)
+            result = self._retriever.retrieve(line, top_k=max(4, len(seen_chunk_ids) + 2))
             if result.abstained:
                 paragraphs.append(NOT_FOUND_TEXT)
                 citations.append(())
-            else:
-                paragraphs.append(result.hits[0].chunk.text.strip())
-                citations.append(result.hits)
+                continue
+            unseen = [h for h in result.hits if h.chunk.chunk_id not in seen_chunk_ids]
+            candidates = unseen if unseen else list(result.hits)
+            # Prefer least-used book among available hits so cross-book chapters stay balanced.
+            chosen = min(candidates, key=lambda h: book_counts[str(h.chunk.book_id)])
+            seen_chunk_ids.add(chosen.chunk.chunk_id)
+            book_counts[str(chosen.chunk.book_id)] += 1
+            paragraphs.append(chosen.chunk.text.strip())
+            citations.append((chosen,))
         return ChapterResult(
             system="ir",
             title=title,

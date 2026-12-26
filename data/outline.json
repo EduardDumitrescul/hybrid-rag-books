@@ -1,6 +1,10 @@
 {
   "title": "Voyages Beyond the Map: Peril and Wonder on the Open Sea",
   "books": ["120", "40010"],
+  "book_titles": [
+    "Treasure Island by Robert Louis Stevenson",
+    "Summer Cruising in the South Seas by Charles Warren Stoddard"
+  ],
   "outline": [
     "Introduce the longing for distant horizons that draws travelers aboard sailing vessels toward uncharted islands.",
     "Describe the daily rhythm of life at sea, the sounds of rigging and surf, and the tension among a ship's crew.",

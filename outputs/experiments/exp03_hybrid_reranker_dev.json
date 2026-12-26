@@ -1,0 +1,14 @@
+{
+  "experiment": "exp03_hybrid_reranker_dev",
+  "questions_file": "data/dev_questions.json",
+  "total_questions": 150,
+  "answerable_count": 120,
+  "unanswerable_count": 30,
+  "book_hit_at_3": 0.975,
+  "chunk_hit_at_3": 0.9083,
+  "book_mrr_at_10": 0.9628,
+  "calibrated_threshold": 0.5418,
+  "abstention_precision": 0.9333,
+  "abstention_recall": 0.9333,
+  "abstention_f1": 0.9333
+}

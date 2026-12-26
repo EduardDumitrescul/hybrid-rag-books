@@ -17,7 +17,10 @@ from hybrid_rag_books.indexing.base import SearchHit
 class _FakeReranker:
     def rerank(self, query: str, hits: Sequence[SearchHit], top_k: int) -> list[SearchHit]:
         del query
-        return list(hits[:top_k])
+        return [
+            SearchHit(chunk=h.chunk, score=0.9, rank=rank)
+            for rank, h in enumerate(hits[:top_k], start=1)
+        ]
 
 
 class _FakeEmbedder:

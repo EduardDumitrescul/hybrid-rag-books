@@ -103,3 +103,27 @@ def test_dual_book_retriever_returns_empty_hits_when_base_abstains() -> None:
     assert result.abstained is True
     assert result.hits == ()
     assert result.top_score == 0.2
+
+
+def test_dual_book_retriever_filters_target_hits_by_threshold() -> None:
+    base = _FakeRetriever(
+        RetrievalResult(
+            hits=(_hit("999", 0, 0.95), _hit("120", 0, 0.2), _hit("40010", 0, 0.1)),
+            abstained=False,
+            top_score=0.95,
+        )
+    )
+    retriever = DualBookRetriever(base, ("120", "40010"), abstention_threshold=0.54)
+
+    result = retriever.retrieve("voyage", top_k=4)
+
+    assert result.abstained is True
+    assert result.hits == ()
+    assert result.top_score is None
+
+
+def test_dual_book_retriever_rejects_non_finite_threshold() -> None:
+    base = _FakeRetriever(RetrievalResult(hits=(), abstained=True, top_score=None))
+
+    with pytest.raises(ValueError, match="abstention_threshold must be finite"):
+        DualBookRetriever(base, ("120", "40010"), abstention_threshold=float("nan"))

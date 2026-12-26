@@ -96,7 +96,10 @@ def test_write_chapter_grounds_and_chains_paragraphs() -> None:
     assert chapter.paragraphs == ("First para.", "Second para.")
     assert chapter.citations_per_paragraph == ((hit,), ())
     assert retriever.calls == [("beat 1", 2), ("beat 2", 2)]
-    assert "Previous paragraph:\nFirst para." in llm.requests[1].messages[1].content
+    assert (
+        "Previous paragraph (continue from here, do NOT repeat it):\nFirst para."
+        in llm.requests[1].messages[1].content
+    )
     assert "Reference passages:" not in llm.requests[1].messages[1].content
 
 

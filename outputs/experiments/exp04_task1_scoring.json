@@ -1,0 +1,46 @@
+{
+  "experiment": "exp04_task1_qa",
+  "status": "preliminary_pre_tau_rerun_pending",
+  "questions_file": "data/questions.json",
+  "calibrated_threshold_counterfactual": 0.5418,
+  "llm_model": "Qwen/Qwen3-4B",
+  "llm_runtime_seconds": 82.4,
+  "totals_on_disk": {
+    "ir": 12.0,
+    "llm": 5.4,
+    "rag": 13.4
+  },
+  "totals_counterfactual_with_tau": {
+    "ir": 16.4,
+    "llm": 5.4,
+    "rag": 13.4
+  },
+  "by_category_on_disk": {
+    "famous_answerable_7": {"ir": 5.2, "llm": 4.0, "rag": 3.2},
+    "little_known_answerable_7": {"ir": 6.0, "llm": 0.0, "rag": 4.2},
+    "on_topic_unanswerable_4": {"ir": 0.8, "llm": 1.0, "rag": 4.0},
+    "general_unrelated_2": {"ir": 0.0, "llm": 0.4, "rag": 2.0}
+  },
+  "per_question": [
+    {"id": "q01", "kind": "answerable", "group": "famous", "ir_on_disk": 0.0, "ir_with_tau": 0.0, "llm": 1.0, "rag": 0.0, "note": "On-disk abstained=false (top=0.0478); target_chunk fixed to 84:10:1; RAG abstained; LLM knew Ingolstadt"},
+    {"id": "q02", "kind": "answerable", "group": "famous", "ir_on_disk": 1.0, "ir_with_tau": 1.0, "llm": 1.0, "rag": 0.0, "note": "IR #2/#3 has Baker St (244); RAG answered Montague St and fabricated citation 244:4:8"},
+    {"id": "q03", "kind": "answerable", "group": "famous", "ir_on_disk": 1.0, "ir_with_tau": 1.0, "llm": 0.0, "rag": 1.0, "note": "Paraphrase: IR #1 84:10:0 (0.9794); RAG cited hideous appearance; LLM hallucinated emotions"},
+    {"id": "q04", "kind": "answerable", "group": "famous", "ir_on_disk": 0.2, "ir_with_tau": 0.2, "llm": 1.0, "rag": 0.2, "note": "IR/RAG retrieved Front Matter (not Chapter I); RAG cited title page 23:0:0"},
+    {"id": "q05", "kind": "answerable", "group": "famous", "ir_on_disk": 1.0, "ir_with_tau": 1.0, "llm": 0.0, "rag": 1.0, "note": "IR #1 35:1:0 (0.9952); RAG incandescent lights; LLM hallucinated gas lamps"},
+    {"id": "q06", "kind": "answerable", "group": "famous", "ir_on_disk": 1.0, "ir_with_tau": 1.0, "llm": 0.0, "rag": 1.0, "note": "IR #1 55:1:0 (0.9904); RAG Uncle Henry & Aunt Em; LLM hallucinated cousin Nick"},
+    {"id": "q07", "kind": "answerable", "group": "famous", "ir_on_disk": 1.0, "ir_with_tau": 1.0, "llm": 1.0, "rag": 0.0, "note": "IR has Hallward; LLM knew Basil Hallward; RAG misattributed to Lord Henry Wotton"},
+    {"id": "q08", "kind": "answerable", "group": "little_known", "ir_on_disk": 1.0, "ir_with_tau": 1.0, "llm": 0.0, "rag": 1.0, "note": "IR #1 39987:1:0 (0.9984); RAG Dhurm Singh; LLM hallucinated English Patient"},
+    {"id": "q09", "kind": "answerable", "group": "little_known", "ir_on_disk": 0.0, "ir_with_tau": 0.0, "llm": 0.0, "rag": 0.0, "note": "IR #3 39993:0:2 had T. E. Brown epigraph, not Bacon; RAG misattributed quote; LLM hallucinated Stevenson"},
+    {"id": "q10", "kind": "answerable", "group": "little_known", "ir_on_disk": 1.0, "ir_with_tau": 1.0, "llm": 0.0, "rag": 0.0, "note": "IR #1 39995:2:0 (0.9421); RAG over-abstained; LLM hallucinated police shootout"},
+    {"id": "q11", "kind": "answerable", "group": "little_known", "ir_on_disk": 1.0, "ir_with_tau": 1.0, "llm": 0.0, "rag": 1.0, "note": "IR #1 40001:1:0 (0.9983); RAG Rangoon; LLM hallucinated New York City"},
+    {"id": "q12", "kind": "answerable", "group": "little_known", "ir_on_disk": 1.0, "ir_with_tau": 1.0, "llm": 0.0, "rag": 0.2, "note": "IR #1 40002:2:0 (0.9986) has Jackson dies; RAG picked 3-cent rose from #2"},
+    {"id": "q13", "kind": "answerable", "group": "little_known", "ir_on_disk": 1.0, "ir_with_tau": 1.0, "llm": 0.0, "rag": 1.0, "note": "IR #1 40003:13:0 (0.9986); RAG Collins & Russell; LLM hallucinated Flinders & Swanston"},
+    {"id": "q14", "kind": "answerable", "group": "little_known", "ir_on_disk": 1.0, "ir_with_tau": 1.0, "llm": 0.0, "rag": 1.0, "note": "Paraphrase: IR #1 39995:1:0 (0.9990); RAG San Juan River; LLM hallucinated Salt Lake"},
+    {"id": "q15", "kind": "on_topic_unanswerable", "group": null, "ir_on_disk": 0.2, "ir_with_tau": 1.0, "llm": 0.0, "rag": 1.0, "note": "On-disk IR abstained=false (0.0558); RAG abstained; LLM refuted anachronism (lenient=1.0)"},
+    {"id": "q16", "kind": "on_topic_unanswerable", "group": null, "ir_on_disk": 0.2, "ir_with_tau": 1.0, "llm": 1.0, "rag": 1.0, "note": "On-disk IR abstained=false (0.4766); LLM and RAG refused"},
+    {"id": "q17", "kind": "on_topic_unanswerable", "group": null, "ir_on_disk": 0.2, "ir_with_tau": 0.2, "llm": 0.0, "rag": 1.0, "note": "IR top_score=0.7718 (> tau); RAG abstained; LLM hallucinated Last of the Mohicans and author"},
+    {"id": "q18", "kind": "on_topic_unanswerable", "group": null, "ir_on_disk": 0.2, "ir_with_tau": 1.0, "llm": 0.0, "rag": 1.0, "note": "On-disk IR abstained=false (0.0326); RAG abstained; LLM refuted anachronism (lenient=1.0)"},
+    {"id": "q19", "kind": "general_unrelated", "group": null, "ir_on_disk": 0.0, "ir_with_tau": 1.0, "llm": 0.2, "rag": 1.0, "note": "On-disk IR abstained=false (0.0157, cited books); RAG refused; LLM answered 100C without ref"},
+    {"id": "q20", "kind": "general_unrelated", "group": null, "ir_on_disk": 0.0, "ir_with_tau": 1.0, "llm": 0.2, "rag": 1.0, "note": "On-disk IR abstained=false (0.0003, cited books); RAG refused; LLM answered Argentina without ref"}
+  ]
+}

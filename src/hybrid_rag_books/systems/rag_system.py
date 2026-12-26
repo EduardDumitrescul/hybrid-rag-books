@@ -27,7 +27,7 @@ class RAGSystem:
         top_k_qa: int = 3,
         top_k_chapter: int = 3,
         max_new_tokens_qa: int = 256,
-        max_new_tokens_chapter: int = 320,
+        max_new_tokens_chapter: int = 512,
         temperature_qa: float = 0.0,
         temperature_chapter: float = 0.7,
     ) -> None:
@@ -80,7 +80,13 @@ class RAGSystem:
             abstained=abstained,
         )
 
-    def write_chapter(self, title: str, outline: Sequence[str]) -> ChapterResult:
+    def write_chapter(
+        self,
+        title: str,
+        outline: Sequence[str],
+        *,
+        book_titles: Sequence[str] = (),
+    ) -> ChapterResult:
         """Generate a chapter grounded in retrieved passages with paragraph continuity."""
         if not title.strip():
             raise ValueError("title must be non-empty.")
@@ -98,6 +104,7 @@ class RAGSystem:
                     outline_line=line,
                     previous_paragraph=previous,
                     hits=hits,
+                    book_titles=book_titles,
                 ),
                 max_new_tokens=self._max_new_tokens_chapter,
                 temperature=self._temperature_chapter,

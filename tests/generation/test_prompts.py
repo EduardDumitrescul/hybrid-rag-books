@@ -62,9 +62,25 @@ def test_build_chapter_paragraph_messages_includes_context_when_provided() -> No
 
     content = messages[1].content
     assert "Chapter title: A Strange Visitor" in content
-    assert "Previous paragraph:\nRain lashed Baker Street." in content
+    assert (
+        "Previous paragraph (continue from here, do NOT repeat it):\nRain lashed Baker Street."
+        in content
+    )
     assert "[1661 | CHAPTER I | 1661:1:0]" in content
     assert "Holmes questions the newcomer about Ingolstadt." in content
+
+
+def test_build_chapter_paragraph_messages_includes_book_titles() -> None:
+    messages = build_chapter_paragraph_messages(
+        chapter_title="Voyage",
+        outline_line="Set sail.",
+        book_titles=("Treasure Island", "Summer Cruising in the South Seas"),
+    )
+
+    assert (
+        "Books to blend: Treasure Island; Summer Cruising in the South Seas"
+        in messages[1].content
+    )
 
 
 def test_build_chapter_paragraph_messages_omits_optional_sections() -> None:
