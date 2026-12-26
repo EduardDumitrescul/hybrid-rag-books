@@ -66,3 +66,17 @@ Every merged entry was verified programmatically against `data/manifest.json` an
 
 - **LLM-generated vs. human-written:** The 120 paraphrased dev questions are LLM-authored (`Gemini 4 Hydrogen (High)`) rather than crowd-sourced human queries. While automated checks confirm low lexical overlap (`BM25 Book Hit@3 = 0.767`, slightly harder than the `0.857` test-set baseline), stylistic phrasing may still differ slightly from real user questions.
 - **Single chunk per book in dev:** Each book has one target question in `data/dev_questions.json`, so per-book variance is high even though corpus-level averages (`n = 120`) are well-behaved.
+
+## Task 2 Cross-Book Chapter Outline (`data/outline.json`)
+
+For cross-book chapter generation, [`data/outline.json`](../data/outline.json) defines a **6-paragraph (~1-page)** outline pairing two 19th-century sea-voyage narratives with a **100× popularity gap**:
+
+| Role | Book ID | Title | Author | 30-Day Downloads |
+|---|---:|---|---|---:|
+| **Famous** | `120` | *Treasure Island* | Robert Louis Stevenson | `31,688` |
+| **Little-known** | `40010` | *Summer Cruising in the South Seas* | Charles Warren Stoddard | `317` |
+
+- **Schema:** `{"title": str, "books": [book_id_1, book_id_2], "outline": [line_1, ..., line_6]}`.
+- **Why this pair:** Both share core imagery (sailing vessels, unfamiliar islands, shipboard tension, isolation, and returning home), making it natural to synthesize both sources into one cohesive narrative chapter while testing whether RAG retrieves from both famous and obscure texts.
+- **Retrieval motivation:** An unfiltered BM25 check across all 120 books surfaces `40010` in the top-5 on paragraphs 2–4, while unrelated maritime/travel books (`40104`, `40019`, `78020`, `84`) crowd out `120` — motivating explicit dual-book balanced retrieval (`~50/50`) for Task 2 generation.
+
