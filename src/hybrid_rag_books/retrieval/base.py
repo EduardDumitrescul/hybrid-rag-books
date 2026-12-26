@@ -22,3 +22,9 @@ class RetrievalResult:
     hits: tuple[SearchHit, ...]
     abstained: bool
     top_score: float | None
+
+
+class Retriever(Protocol):
+    """Contract for pluggable retrieval pipelines."""
+
+    def retrieve(self, query: str, top_k: int = 3) -> RetrievalResult: ...
