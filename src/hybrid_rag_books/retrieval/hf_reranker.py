@@ -80,7 +80,8 @@ class HuggingFaceReranker:
             if self._device is not None:
                 encoded = {k: v.to(self._device) for k, v in encoded.items()}
             with torch.no_grad():
-                last_logits = self._model(**encoded).logits[:, -1, :]
+                # Only compute lm_head logits for the final token; avoids a ~2.4 GB T4 VRAM spike.
+                last_logits = self._model(**encoded, logits_to_keep=1).logits[:, -1, :]
                 pair_logits = torch.stack(
                     [last_logits[:, self._no_id], last_logits[:, self._yes_id]], dim=1
                 )
