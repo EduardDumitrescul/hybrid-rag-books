@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from collections.abc import Sequence
 from typing import Any
 
@@ -50,7 +51,9 @@ class HuggingFaceEmbedder:
         import torch
 
         batches: list[np.ndarray] = []
-        for start in range(0, len(texts), self._batch_size):
+        total_batches = (len(texts) + self._batch_size - 1) // self._batch_size
+        embed_start = time.perf_counter()
+        for batch_idx, start in enumerate(range(0, len(texts), self._batch_size), start=1):
             batch = list(texts[start : start + self._batch_size])
             encoded = self._tokenizer(
                 batch,
@@ -66,6 +69,16 @@ class HuggingFaceEmbedder:
                 pooled = _last_token_pool(hidden, encoded["attention_mask"])
                 normalized = torch.nn.functional.normalize(pooled, p=2, dim=1)
             batches.append(normalized.cpu().numpy().astype(np.float32))
+            if total_batches >= 10 and (
+                batch_idx == 1 or batch_idx % 50 == 0 or batch_idx == total_batches
+            ):
+                elapsed = time.perf_counter() - embed_start
+                eta = (elapsed / batch_idx) * (total_batches - batch_idx)
+                print(
+                    f"  Embedded batch {batch_idx}/{total_batches} "
+                    f"({elapsed:.1f}s elapsed, ~{eta:.0f}s left)",
+                    flush=True,
+                )
         return np.vstack(batches)
 
     def _ensure_loaded(self) -> None:

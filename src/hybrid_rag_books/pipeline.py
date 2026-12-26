@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 from collections.abc import Sequence
 from dataclasses import asdict
 from pathlib import Path
@@ -24,13 +25,23 @@ def run_index(books_dir: Path, index_dir: Path, *, embedder: Embedder | None = N
     if not book_paths:
         raise ValueError(f"No .txt books found in: {books_dir}")
 
+    start_time = time.perf_counter()
+    print(f"Reading and chunking {len(book_paths)} books...", flush=True)
     reader = GutenbergTextReader()
     chunker = SlidingWindowChunker()
     chunks = [chunk for path in book_paths for chunk in chunker.chunk(reader.read(path.stem, path))]
+    chunk_s = time.perf_counter() - start_time
+    print(
+        f"Chunked into {len(chunks)} passages ({chunk_s:.1f}s). Building BM25 index...",
+        flush=True,
+    )
     BM25Index(chunks).save(index_dir)
 
     active_embedder = embedder if embedder is not None else HuggingFaceEmbedder()
+    print(f"Building dense index ({len(chunks)} chunks)...", flush=True)
     DenseIndex.from_chunks(chunks, active_embedder).save(index_dir)
+    total_s = time.perf_counter() - start_time
+    print(f"Saved sparse and dense indexes to {index_dir} ({total_s:.1f}s).", flush=True)
     return len(chunks)
 
 
