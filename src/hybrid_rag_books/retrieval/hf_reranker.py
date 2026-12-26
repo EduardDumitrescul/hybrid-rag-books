@@ -125,7 +125,7 @@ class HuggingFaceReranker:
         self._tokenizer = AutoTokenizer.from_pretrained(self.model_id, padding_side="left")
         dtype = torch.float16 if self._device.startswith("cuda") else torch.float32
         print(f"Loading {self.model_id} on {self._device} ({dtype})...", flush=True)
-        self._model = AutoModelForCausalLM.from_pretrained(self.model_id, torch_dtype=dtype).to(
+        self._model = AutoModelForCausalLM.from_pretrained(self.model_id, dtype=dtype).to(
             self._device
         )
         self._model.eval()
