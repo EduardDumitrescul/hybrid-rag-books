@@ -55,7 +55,35 @@ python main.py chapter --input data/outline.json --output outputs/chapter.json [
 
 ## Architecture & Decisions
 
-See [docs/adr/README.md](docs/adr/README.md) for individual Architecture Decision Records (ADRs).
+```mermaid
+flowchart LR
+    B["Book Corpus (120 Books)"] --> R["Reader (Boilerplate + Chapters)"]
+    R --> C["Chunker (34,364 Chunks)"]
+    C --> BM["BM25 Sparse Index"]
+    C --> DN["Dense Cosine Index"]
+    Q["Query / Outline Line"] --> BM
+    Q --> DN
+    BM --> RRF["Reciprocal Rank Fusion"]
+    DN --> RRF
+    RRF --> RR["Reranker & Gate"]
+    RR --> IR["IR (Top-3 Passages)"]
+    RR --> RAG["RAG (Qwen3-4B)"]
+    Q --> ZS["Zero-Shot (Qwen3-4B)"]
+```
+
+- **Architecture Decision Records:** [docs/adr/README.md](docs/adr/README.md) (ADRs 001–007)
+- **Data Flow & Checkpoints:** [docs/pipeline.md](docs/pipeline.md)
+
+### Corpus & Baseline Snapshot
+
+| Stage | Scale | Time | Size / Latency |
+|---|---|---|---|
+| Famous books (`>= 20,000` dl) | 60 books (107–396 pages) | — | 50.7 MB total (`books/`) |
+| Little-known books (`<= 500` dl) | 60 books (102–399 pages) | — | included above |
+| Reading & chapter detection | 106/120 multi-chapter (3,066 chapters) | `1.1s` | 48.5 MB JSONL |
+| Sliding-window chunking (`320 / 60`) | 34,364 chunks | `2.8s` | 63 MB JSONL |
+| Sparse BM25 index | 34,364 chunks | `3.4s` build | `~112 ms` / query |
+| Dense exact cosine (NumPy) | 34,364 × 1024 `float32` | — | `2.3 ms` / query (`~140 MB`) |
 
 ## Results (TODO)
 
