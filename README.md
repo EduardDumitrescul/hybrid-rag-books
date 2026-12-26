@@ -58,7 +58,7 @@ python main.py chapter --input data/outline.json --output outputs/chapter.json [
 ```mermaid
 flowchart LR
     B["Book Corpus (120 Books)"] --> R["Reader (Boilerplate + Chapters)"]
-    R --> C["Chunker (34,364 Chunks)"]
+    R --> C["Chunker (34,230 Chunks)"]
     C --> BM["BM25 Sparse Index"]
     C --> DN["Dense Cosine Index"]
     Q["Query / Outline Line"] --> BM
@@ -94,25 +94,31 @@ Measured on **Google Colab T4 (16 GB VRAM, `float16`)** over the 120-book corpus
 
 ### Task 1 — Question Answering Scores (`data/questions.json`, 20 Questions)
 
-| Category | IR (on-disk, no `τ`) | IR *(w/ `τ = 0.5418`)* | Zero-Shot `Qwen3-4B` | RAG `Qwen3-4B` |
-|---|---:|---:|---:|---:|
-| Answerable (14) | `11.2` | `11.2` | `4.0` | `7.4` |
-| On topic, not in books (4) | `0.8` | `3.2` | `1.0` | **`4.0`** |
-| General, unrelated (2) | `0.0` | **`2.0`** | `0.4` | **`2.0`** |
-| **Total (20)** | **`12.0 / 20`** (`60.0%`) | **`16.4 / 20`** (`82.0%`) | **`5.4 / 20`** (`27.0%`) | **`13.4 / 20`** (`67.0%`) |
+| Category | IR (`τ = 0.5418`) | Zero-Shot `Qwen3-4B` | RAG `Qwen3-4B` |
+|---|---:|---:|---:|
+| Answerable (14) | **`12.2`** | `4.0` | `9.2` |
+| On topic, not in books (4) | `3.2` | `1.0` | **`4.0`** |
+| General, unrelated (2) | **`2.0`** | `0.4` | **`2.0`** |
+| **Total (20)** | **`17.4 / 20`** (`87.0%`) | **`5.4 / 20`** (`27.0%`) | **`15.2 / 20`** (`76.0%`) |
 
 ### Famous vs. Little-Known Breakdown (Answerable)
 
-| Group | IR (on-disk / w/ `τ`) | Zero-Shot `Qwen3-4B` | RAG `Qwen3-4B` |
+| Group | IR (`τ = 0.5418`) | Zero-Shot `Qwen3-4B` | RAG `Qwen3-4B` |
 |---|---:|---:|---:|
 | Famous (7) | **`5.2`** | `4.0` | `3.2` |
-| Little-known (7) | **`6.0`** | **`0.0`** | **`4.2`** |
-
-> *Audit note:* `outputs/answers.json` was generated before `τ = 0.5418` and per-hit filtering were wired; a fresh Colab T4 re-run is pending to replace the preliminary artifacts. See [exp04_task1_qa.md](docs/experiments/exp04_task1_qa.md) for strict citation audits and McNemar `p`-values.
+| Little-known (7) | **`7.0`** | **`0.0`** | **`6.0`** *(McNemar `p = 0.031`; all-14 `p = 0.267`, IR vs. RAG `p = 0.625`)* |
 
 ### Dev-Set Retrieval Comparison (`data/dev_questions.json`, 150 Questions)
 
-| System | Book Hit@3 | Chunk Hit@3 | Book MRR@10 | Abstention F1 |
+| System | Book Hit@3 | Book MRR@10 | Abstention F1 |
+|---|---:|---:|---:|
+| BM25 only (Exp 02) | `0.767` | `0.747` | *uncalibratable* |
+| Hybrid + `Qwen3-Reranker-0.6B` (Exp 03) | **`0.983`** | **`0.969`** | **`0.949`** (`τ = 0.5418`) |
+
+### Task 2 — Cross-Book Chapter (`data/outline.json`, `120` × `40010`)
+
+| System | Unique Paras | Words | Book Balance (`120` : `40010`) | Mid-Sentence Endings |
 |---|---:|---:|---:|---:|
-| BM25 only (Exp 02) | `0.767` | `0.508` | `0.747` | *uncalibratable* |
-| Hybrid + `Qwen3-Reranker-0.6B` (Exp 03) | **`0.975`** | **`0.908`** | **`0.963`** | **`0.933`** (`τ = 0.5418`) |
+| IR (`τ = 0.5418`) | `5 / 6` *(P5–P6 `"not found"`)* | `1,220` | **`2 : 2`** | `3` *(P2–P4; P5–P6 abstained)* |
+| Zero-Shot `Qwen3-4B` | **`6 / 6`** | `630` | — | **`0`** |
+| RAG `Qwen3-4B` | **`6 / 6`** | `727` | **`6 : 7`** *(P5–P6 `citations: []`)* | **`0`** |

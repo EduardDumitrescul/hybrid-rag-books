@@ -1,23 +1,34 @@
-# Experiment 04: Task 1 Question Answering (IR vs. Zero-Shot LLM vs. RAG)
+# Experiment 04: Task 1 Question Answering & Task 2 Chapter Generation (Final Run)
 
 - **Date:** 2026-12-26
 - **Hardware:** Google Colab T4 (16 GB VRAM, `float16`)
-- **LLM:** `Qwen/Qwen3-4B` (non-thinking default, `temperature = 0.0`, `82.4s` for 20 Zero-Shot questions)
-- **Questions:** [`data/questions.json`](../../data/questions.json) (20 held-out Task 1 questions)
-- **Raw Output:** `outputs/answers.json` (run *before* `τ = 0.5418` was wired into `pipeline.py`)
+- **Corpus:** 120 books (`34,230` chunks, `2,686` chapters, `0` bogus `'I <lower>'` headings)
+- **LLM:** `Qwen/Qwen3-4B` (non-thinking default, `temperature_qa = 0.0`)
+- **Abstention Gate:** **`τ = 0.5418`** live with per-hit `score >= τ` filtering (`0` violations across both JSON outputs)
+- **Raw Outputs:** `outputs/answers.json`, `outputs/chapter.json`, `outputs/experiments/exp04_task1_scoring.json`
 
-## Official Rubric Scores (Out of 20.0)
+## Task 1 — Official Rubric Scores (`data/questions.json`, Out of 20.0)
 
-| Category | Count | **IR** (on-disk, no `τ`) | **IR** *(counterfactual w/ `τ = 0.5418`)* | **Zero-Shot `Qwen3-4B`** | **RAG `Qwen3-4B`** |
-|---|---:|---:|---:|---:|---:|
-| Famous answerable (`q01`–`q07`) | `7` | `5.2` | `5.2` | `4.0` | `3.2` |
-| **Little-known answerable (`q08`–`q14`)** | `7` | **`6.0`** | **`6.0`** | **`0.0`** | **`4.2`** |
-| On-topic unanswerable (`q15`–`q18`) | `4` | `0.8` | `3.2` | `1.0` | **`4.0`** |
-| General unrelated (`q19`–`q20`) | `2` | `0.0` | **`2.0`** | `0.4` | **`2.0`** |
-| **Total (20)** | **`20`** | **`12.0 / 20`** (`60.0%`) | **`16.4 / 20`** (`82.0%`) | **`5.4 / 20`** (`27.0%`) | **`13.4 / 20`** (`67.0%`) |
+| Category | Count | **IR** (`τ = 0.5418`) | **Zero-Shot `Qwen3-4B`** | **RAG `Qwen3-4B`** |
+|---|---:|---:|---:|---:|
+| Famous answerable (`q01`–`q07`) | `7` | **`5.2`** | `4.0` | `3.2` |
+| **Little-known answerable (`q08`–`q14`)** | `7` | **`7.0`** | **`0.0`** | **`6.0`** |
+| On-topic unanswerable (`q15`–`q18`) | `4` | `3.2` | `1.0` | **`4.0`** |
+| General unrelated (`q19`–`q20`) | `2` | **`2.0`** | `0.4` | **`2.0`** |
+| **Total (20)** | **`20`** | **`17.4 / 20`** (`87.0%`) | **`5.4 / 20`** (`27.0%`) | **`15.2 / 20`** (`76.0%`) |
 
-> **Audit & statistical honesty notes:**
-> 1. `outputs/answers.json` was generated **before** `DEFAULT_ABSTENTION_THRESHOLD = 0.5418` was wired into `pipeline.py`, so `ir` returned `abstained: false` on 20/20 questions. A fresh Colab T4 re-run with `τ` and per-hit filtering is required to commit final Task 1 & Task 2 artifacts.
-> 2. Strict citation auditing penalized **`q02` RAG** (`0.0`, fabricated citation `244:4:8` for Montague St), **`q04` IR & RAG** (`0.2`, retrieved/cited `Front Matter` instead of Chapter I), and **`q09` RAG** (`0.0`, misattributed T. E. Brown epigraph to *"breath of flowers"*).
-> 3. **Sample size (`n = 20`):** Two-sided exact McNemar tests on `little_known` (`n = 7`) show wide overlapping CIs (`RAG 4/7` vs. `LLM 0/7`, `p = 0.125`). Treat Task 1 rubric scores as qualitative/exploratory alongside the well-powered `n = 120` dev retrieval evaluation (`Exp 03`).
-> 4. **Premise-refutation note:** On `q15` (Sherlock Wi-Fi) and `q18` (Dorothy smartphone), Zero-Shot refuted the anachronism rather than hallucinating; under lenient premise-refutation credit, LLM rises to `7.4 / 20`.
+## Task 2 — Cross-Book Chapter Summary (`data/outline.json`, `120` × `40010`)
+
+| System | Paragraphs | Unique Paras | Words | Book Balance (`120` : `40010`) | Duplicate Chunks | Mid-Sentence Endings |
+|---|---:|---:|---:|---:|---:|---:|
+| **IR** (`τ = 0.5418`) | `6` | `5` *(P5 & P6 `"not found"`)* | `1,220` | **`2 : 2`** | **`0`** | `3` *(P2–P4; P5–P6 abstained)* |
+| **Zero-Shot `Qwen3-4B`** | `6` | **`6`** | `630` | — | — | **`0`** |
+| **RAG `Qwen3-4B`** | `6` | **`6`** | `727` | **`6 : 7`** *(P5 & P6 `citations: []`)* | `2` *(repeats of `120:7:6`)* | **`0`** |
+
+## Key Findings & Honest Limitations
+
+1. **`little_known` books (`n = 7`):** Zero-Shot scored **`0.0 / 7`**, while RAG scored **`6.0 / 7`** (two-sided exact McNemar **`p = 0.031`**) and IR scored **`7.0 / 7`**. On broader comparisons, differences are *not* statistically significant at `n = 20`: `Answerable (14)` RAG vs. LLM `p = 0.267`, `All 20` IR vs. RAG `p = 0.625` (`All 20` RAG vs. LLM `p = 0.031` reflects Zero-Shot's prompt asymmetry on `q15`–`q20`).
+2. **Cleaned chaptering improved both `q09` and `q12`:** `q09` retrieved `39993:1:0` (`CHAPTER I`, `0.9795` → Francis Bacon), and `q12` retrieved `40002:0:78` (`Front Matter`, `0.9964` → Jackson dies verbatim; all 3 retrieved chunks on `q12` exceeded `τ`, so the gain came from cleaner chunk boundaries rather than threshold filtering). `q10` remained an RAG over-abstention despite `39995:2:0` (`0.9421`) passing `τ`.
+3. **Perfect RAG abstention (`6.0 / 6`, `100%`):** Zero hallucinations on any unanswerable or general-unrelated query *(on `q15` and `q18`, Zero-Shot refuted the anachronism; under lenient premise-refutation credit, LLM rises to `7.4 / 20`)*.
+4. **Task 2 qualitative honesty:** Raising `max_new_tokens_chapter = 512` and adding anti-copying rules eliminated all truncations (`0/6`) and duplicate paragraphs (`6/6` unique) for both `llm` and `rag`. However, **`RAG P5 & P6` had `citations: []`** (33% ungrounded fallback when no chunk cleared `τ`), `120:7:6` repeated across P1/P2/P4, and `RAG P3–P4` embellished unsupported imagery (e.g., *"garments woven from seaweed"*, *"mangroves"*), while `LLM P1` successfully referenced both titles and *Captain Flint* thanks to `book_titles`.
+5. **Known reporting gaps:** No 4-way Exp 03 ablation (`BM25` / `Dense` / `RRF` / `+Reranker`), no per-question Exp 03 JSON log, and no persisted wall-clock runtimes for `index`/`questions`/`chapter` in JSON.

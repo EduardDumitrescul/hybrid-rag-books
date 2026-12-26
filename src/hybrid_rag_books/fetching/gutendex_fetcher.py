@@ -51,7 +51,6 @@ class GutendexFetcher:
         seen_ids: set[str] = set()
         visited_pages: set[str] = set()
 
-        # TODO(ADR-007): Add polite request delay and retry/backoff wrapper for live API runs.
         while url and len(records) < target_count and url not in visited_pages:
             visited_pages.add(url)
             payload = json.loads(self._http_get(url).decode("utf-8"))
