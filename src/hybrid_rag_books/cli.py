@@ -6,7 +6,13 @@ import argparse
 from collections.abc import Sequence
 from pathlib import Path
 
+from hybrid_rag_books.generation.base import LLMClient
+from hybrid_rag_books.indexing.base import Embedder
+from hybrid_rag_books.pipeline import build_systems, run_chapter, run_index, run_questions
+from hybrid_rag_books.retrieval.base import Reranker
+
 SYSTEM_CHOICES = ("ir", "llm", "rag")
+DEFAULT_INDEX_DIR = Path("index")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -21,30 +27,42 @@ def build_parser() -> argparse.ArgumentParser:
     index_parser.add_argument("--books", type=Path, required=True, help="Directory of raw books.")
     index_parser.add_argument("--index", type=Path, required=True, help="Output index directory.")
 
-    questions_parser = subparsers.add_parser("questions", help="Run Task 1 question answering.")
-    questions_parser.add_argument("--input", type=Path, required=True, help="Questions JSON file.")
-    questions_parser.add_argument("--output", type=Path, required=True, help="Answers JSON file.")
-    questions_parser.add_argument(
-        "--system",
-        choices=SYSTEM_CHOICES,
-        default=None,
-        help="Run a single system (default: all three).",
-    )
-
-    chapter_parser = subparsers.add_parser("chapter", help="Run Task 2 chapter generation.")
-    chapter_parser.add_argument("--input", type=Path, required=True, help="Outline JSON file.")
-    chapter_parser.add_argument("--output", type=Path, required=True, help="Chapter JSON file.")
-    chapter_parser.add_argument(
-        "--system",
-        choices=SYSTEM_CHOICES,
-        default=None,
-        help="Run a single system (default: all three).",
-    )
+    for name, help_text, in_help, out_help in (
+        (
+            "questions",
+            "Run Task 1 question answering.",
+            "Questions JSON file.",
+            "Answers JSON file.",
+        ),
+        ("chapter", "Run Task 2 chapter generation.", "Outline JSON file.", "Chapter JSON file."),
+    ):
+        sub = subparsers.add_parser(name, help=help_text)
+        sub.add_argument("--input", type=Path, required=True, help=in_help)
+        sub.add_argument("--output", type=Path, required=True, help=out_help)
+        sub.add_argument("--index", type=Path, default=DEFAULT_INDEX_DIR, help="Index directory.")
+        sub.add_argument("--system", choices=SYSTEM_CHOICES, default=None, help="Single system.")
     return parser
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    """Parse CLI arguments and dispatch the requested command."""
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    embedder: Embedder | None = None,
+    reranker: Reranker | None = None,
+    llm: LLMClient | None = None,
+) -> int:
+    """Parse CLI arguments and dispatch index, questions, or chapter workflows."""
     args = build_parser().parse_args(argv)
-    # TODO: Wire each command as its vertical slice lands.
-    raise NotImplementedError(f"Command '{args.command}' is not yet implemented.")
+    if args.command == "index":
+        run_index(args.books, args.index, embedder=embedder)
+        return 0
+    if not args.input.exists():
+        raise FileNotFoundError(f"Input file not found: {args.input}")
+
+    selected = (args.system,) if args.system else SYSTEM_CHOICES
+    systems = build_systems(selected, args.index, embedder=embedder, reranker=reranker, llm=llm)
+    if args.command == "questions":
+        run_questions(args.input, args.output, systems)
+        return 0
+    run_chapter(args.input, args.output, systems)
+    return 0
