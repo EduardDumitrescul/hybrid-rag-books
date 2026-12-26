@@ -2,7 +2,7 @@
 
 - **Status:** Active
 
-This document maps the offline data/indexing pipeline and the online query pipeline for **hybrid-rag-books**, including every stage's contract, checkpoint artifact, disk footprint, and measured local timing.
+This document maps the offline indexing pipeline, online query/chapter pipeline, and evaluation calibration flow for **hybrid-rag-books**, including every stage's module, artifact, size, and measured local timing.
 
 ## Offline Indexing Pipeline
 
@@ -15,24 +15,40 @@ flowchart LR
     P --> C["SlidingWindowChunker"]
     C --> CH["data/cache/chunks.jsonl"]
     CH --> BM["BM25Index"]
-    CH --> DN["DenseIndex (Embedder)"]
+    CH --> DN["DenseIndex (Qwen3-Embedding-0.6B)"]
     BM --> IDX["index/chunks.jsonl"]
     DN --> IDX
     DN --> VEC["index/dense_vectors.npy"]
 ```
 
-## Online Query Pipeline
+## Online Query & Chapter Pipeline
 
 ```mermaid
 flowchart LR
-    Q["Query / Outline Line"] --> SP["BM25Index (Sparse)"]
-    Q --> DE["DenseIndex (Cosine)"]
-    SP --> RRF["Reciprocal Rank Fusion"]
+    Q["Question / Outline Line"] --> SP["BM25Index (Sparse)"]
+    Q --> DE["DenseIndex (Exact Cosine)"]
+    SP --> RRF["Reciprocal Rank Fusion (k=60)"]
     DE --> RRF
-    RRF --> RR["Reranker"]
-    RR --> G{"Score >= threshold?"}
+    RRF --> RR["Qwen3-Reranker-0.6B ([0, 1])"]
+    RR --> G{"Score >= tau?"}
     G -- "No" --> AB["Abstained (not found)"]
-    G -- "Yes" --> OUT["Top-3 Passages / RAG Context"]
+    G -- "Yes" --> T{"Task 2 Dual-Book?"}
+    T -- "Yes" --> DB["DualBookRetriever (~50/50)"]
+    T -- "No" --> H["Top-3 Passages"]
+    DB --> SYS["IRSystem / RAGSystem (Qwen3-4B)"]
+    H --> SYS
+    Q --> ZS["ZeroShotLLMSystem (Qwen3-4B)"]
+```
+
+## Abstention Calibration & Evaluation Flow
+
+```mermaid
+flowchart LR
+    DEV["data/dev_questions.json (150)"] --> EXP["Experiment 03 (Hybrid + Reranker)"]
+    EXP --> SW["sweep_abstention_threshold"]
+    SW --> TAU["Calibrated tau (max Abstention F1)"]
+    TAU --> TEST["data/questions.json (20, held-out)"]
+    OUT["data/outline.json (120 x 40010)"] --> T2["Task 2 Cross-Book Chapter"]
 ```
 
 ## Stage Checkpoints
@@ -43,7 +59,7 @@ flowchart LR
 | Manifest | `fetching/base.py` | `data/manifest.json` | Tracked | `47.9 KB` | — |
 | Reading | `reading/` | `data/cache/books_parsed.jsonl` | Ignored | `48.5 MB` (3,066 chapters) | `1.1s` |
 | Chunking | `chunking/` | `data/cache/chunks.jsonl` | Ignored | `63 MB` (34,364 chunks) | `2.8s` |
-| Sparse Index | `indexing/bm25_index.py` | `index/chunks.jsonl` | Ignored | `63 MB` (shared store) | `3.4s` build / `112 ms` query |
+| Sparse Index | `indexing/bm25_index.py` | `index/chunks.jsonl` | Ignored | `63 MB` (shared store) | `2.95s` build / `~204–237 ms` query |
 | Dense Index | `indexing/dense_index.py` | `index/dense_vectors.npy` + `index/chunks.jsonl` | Ignored | `~140 MB` (`34k x 1024 float32`) | `2.3 ms` query |
 
 > `books/`, `data/cache/`, and `index/` are gitignored and reproducible from `data/manifest.json`.
@@ -56,9 +72,21 @@ flowchart LR
 | `famous` | 60 | `24,659–182,729` | `32,119–118,860` | `107–396` |
 | `little_known` | 60 | `183–499` | `30,487–119,633` | `102–399` |
 
-## Pending Stages
+## Implemented Modules
 
-- **Embedding / Reranker / LLM adapters** (`Qwen3-Embedding-0.6B`, `Qwen3-Reranker-0.6B`, `Qwen3-4B`) — run on Google Colab T4.
-- **`generation/`** — `LLMClient` contract and versioned QA/chapter prompts.
-- **`systems/`** — `IRSystem`, `ZeroShotLLMSystem`, and `RAGSystem`.
-- **`evaluation/`** — threshold calibration, metrics, ablations, and report figures.
+| Package | Responsibility |
+|---|---|
+| `indexing/hf_embedder.py` | Lazy `Qwen/Qwen3-Embedding-0.6B` adapter (last-token pooling, fp16 on CUDA) |
+| `retrieval/hf_reranker.py` | Lazy `Qwen/Qwen3-Reranker-0.6B` adapter (yes/no logit probability in `[0, 1]`) |
+| `retrieval/dual_book.py` | `DualBookRetriever` wrapper interleaving ~50/50 from two selected books |
+| `generation/` | Prompt builders + lazy `HuggingFaceLLMClient` (`Qwen/Qwen3-4B`) |
+| `systems/` | `IRSystem`, `ZeroShotLLMSystem`, and `RAGSystem` |
+| `evaluation/` | `hit_at_k`, `mrr_at_k`, `abstention_f1`, and `sweep_abstention_threshold` |
+| `pipeline.py` & `cli.py` | End-to-end orchestration for `index`, `questions`, and `chapter` |
+
+## Related Docs
+
+- **Datasets & Generation Methodology:** [`docs/datasets.md`](datasets.md)
+- **Experiment Log (Exp 01–02 complete):** [`docs/experiments/README.md`](experiments/README.md)
+- **Architecture Decision Records:** [`docs/adr/README.md`](adr/README.md)
+- **Google Colab T4 Runner:** [`notebooks/colab_runner.ipynb`](../notebooks/colab_runner.ipynb)

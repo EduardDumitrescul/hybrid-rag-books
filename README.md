@@ -73,6 +73,9 @@ flowchart LR
 
 - **Architecture Decision Records:** [docs/adr/README.md](docs/adr/README.md) (ADRs 001–007)
 - **Data Flow & Checkpoints:** [docs/pipeline.md](docs/pipeline.md)
+- **Evaluation Datasets & Task 2 Outline:** [docs/datasets.md](docs/datasets.md)
+- **Experiment Log:** [docs/experiments/README.md](docs/experiments/README.md)
+- **Google Colab T4 Runner:** [notebooks/colab_runner.ipynb](notebooks/colab_runner.ipynb)
 
 ### Corpus & Baseline Snapshot
 
