@@ -10,7 +10,14 @@ import numpy as np
 import pytest
 
 from hybrid_rag_books.generation.base import GenerationRequest
+from hybrid_rag_books.indexing.base import SearchHit
 from hybrid_rag_books.pipeline import build_systems, run_chapter, run_index, run_questions
+
+
+class _FakeReranker:
+    def rerank(self, query: str, hits: Sequence[SearchHit], top_k: int) -> list[SearchHit]:
+        del query
+        return list(hits[:top_k])
 
 
 class _FakeEmbedder:
@@ -90,3 +97,33 @@ def test_build_systems_wires_lazy_default_backends_without_gpu(tmp_path: Path) -
     built = build_systems(["ir", "llm", "rag"], index_dir)
 
     assert list(built.keys()) == ["ir", "llm", "rag"]
+
+
+def test_run_chapter_balances_dual_book_retrieval_when_books_present(tmp_path: Path) -> None:
+    books_dir = tmp_path / "books"
+    books_dir.mkdir()
+    (books_dir / "120.txt").write_text("CHAPTER I\n\nTreasure island voyage.", encoding="utf-8")
+    (books_dir / "40010.txt").write_text("CHAPTER I\n\nSouth seas island voyage.", encoding="utf-8")
+    (books_dir / "999.txt").write_text("CHAPTER I\n\nVoyage voyage voyage.", encoding="utf-8")
+    index_dir = tmp_path / "index"
+    run_index(books_dir, index_dir, embedder=_FakeEmbedder())
+
+    outline = tmp_path / "outline.json"
+    outline.write_text(
+        json.dumps({"title": "Sea", "books": ["120", "40010"], "outline": ["island voyage"]}),
+        encoding="utf-8",
+    )
+    out_file = tmp_path / "chapter.json"
+    systems = build_systems(
+        ["ir", "rag"],
+        index_dir,
+        embedder=_FakeEmbedder(),
+        reranker=_FakeReranker(),
+        llm=_FakeLLM(),
+    )
+
+    run_chapter(outline, out_file, systems)
+
+    data = json.loads(out_file.read_text(encoding="utf-8"))
+    cited_books = {c["chunk"]["book_id"] for c in data["rag"]["citations_per_paragraph"][0]}
+    assert cited_books == {"120", "40010"}

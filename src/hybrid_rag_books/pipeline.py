@@ -13,7 +13,12 @@ from hybrid_rag_books.generation.base import LLMClient
 from hybrid_rag_books.generation.hf_llm import HuggingFaceLLMClient
 from hybrid_rag_books.indexing import BM25Index, DenseIndex, Embedder, HuggingFaceEmbedder
 from hybrid_rag_books.reading import GutenbergTextReader
-from hybrid_rag_books.retrieval import HuggingFaceReranker, HybridRetriever, Reranker
+from hybrid_rag_books.retrieval import (
+    DualBookRetriever,
+    HuggingFaceReranker,
+    HybridRetriever,
+    Reranker,
+)
 from hybrid_rag_books.systems import BenchmarkSystem, IRSystem, RAGSystem, ZeroShotLLMSystem
 
 
@@ -56,10 +61,17 @@ def run_questions(
         isinstance(item, dict) and isinstance(item.get("question"), str) for item in payload
     ):
         raise ValueError("Questions input must be a JSON list of objects with a 'question' field.")
-    results = {
-        name: [asdict(system.answer_question(item["question"])) for item in payload]
-        for name, system in systems.items()
-    }
+    results: dict[str, list[dict[str, object]]] = {}
+    total = len(payload)
+    for name, system in systems.items():
+        start = time.perf_counter()
+        print(f"Running questions for system '{name}' ({total} items)...", flush=True)
+        answers = []
+        for idx, item in enumerate(payload, start=1):
+            answers.append(asdict(system.answer_question(item["question"])))
+            print(f"  [{name}] {idx}/{total}", flush=True)
+        print(f"Finished '{name}' in {time.perf_counter() - start:.1f}s.", flush=True)
+        results[name] = answers
     _write_json(output_path, results)
 
 
@@ -76,11 +88,24 @@ def run_chapter(
         or not isinstance(payload.get("outline"), list)
     ):
         raise ValueError("Outline input must be a JSON object with 'title' and 'outline' fields.")
-    # TODO(task2): Add dual-book balanced retrieval so both selected books stay ~50/50 represented.
-    results = {
-        name: asdict(system.write_chapter(payload["title"], payload["outline"]))
-        for name, system in systems.items()
-    }
+    active_systems = systems
+    raw_books = payload.get("books")
+    if isinstance(raw_books, list) and len(raw_books) == 2 and all(
+        isinstance(b, str) for b in raw_books
+    ):
+        book_pair = (raw_books[0], raw_books[1])
+        print(f"Using balanced dual-book retrieval for books {book_pair}.", flush=True)
+        active_systems = _with_dual_book_retrieval(systems, book_pair)
+
+    results: dict[str, dict[str, object]] = {}
+    for name, system in active_systems.items():
+        start = time.perf_counter()
+        print(
+            f"Generating chapter for system '{name}' ({len(payload['outline'])} paragraphs)...",
+            flush=True,
+        )
+        results[name] = asdict(system.write_chapter(payload["title"], payload["outline"]))
+        print(f"Finished chapter '{name}' in {time.perf_counter() - start:.1f}s.", flush=True)
     _write_json(output_path, results)
 
 
@@ -125,6 +150,38 @@ def _maybe_build_retriever(
         embedder=active_embedder,
         reranker=active_reranker,
     )
+
+
+def _with_dual_book_retrieval(
+    systems: dict[str, BenchmarkSystem],
+    book_ids: tuple[str, str],
+) -> dict[str, BenchmarkSystem]:
+    """Wrap retrieval-backed systems with DualBookRetriever for balanced Task 2 chapters.
+
+    Rebuilds IRSystem and RAGSystem instances around DualBookRetriever so the base
+    retrievers remain untouched for Task 1 QA while Task 2 pulls ~50/50 from both books.
+    """
+    wrapped: dict[str, BenchmarkSystem] = {}
+    for name, system in systems.items():
+        if isinstance(system, IRSystem):
+            wrapped[name] = IRSystem(
+                DualBookRetriever(system._retriever, book_ids),
+                top_k=system._top_k,
+            )
+        elif isinstance(system, RAGSystem):
+            wrapped[name] = RAGSystem(
+                DualBookRetriever(system._retriever, book_ids),
+                system._llm,
+                top_k_qa=system._top_k_qa,
+                top_k_chapter=max(system._top_k_chapter, 4),
+                max_new_tokens_qa=system._max_new_tokens_qa,
+                max_new_tokens_chapter=system._max_new_tokens_chapter,
+                temperature_qa=system._temperature_qa,
+                temperature_chapter=system._temperature_chapter,
+            )
+        else:
+            wrapped[name] = system
+    return wrapped
 
 
 def _load_json(path: Path) -> object:
