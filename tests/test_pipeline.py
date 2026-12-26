@@ -76,3 +76,17 @@ def test_build_systems_constructs_single_system_without_unused_backend(tmp_path:
 
     llm_only = build_systems(["llm"], index_dir, llm=_FakeLLM())
     assert list(llm_only.keys()) == ["llm"]
+
+
+def test_build_systems_wires_lazy_default_backends_without_gpu(tmp_path: Path) -> None:
+    books_dir = tmp_path / "books"
+    books_dir.mkdir()
+    (books_dir / "84.txt").write_text(
+        "CHAPTER I\n\nVictor studied in Ingolstadt.", encoding="utf-8"
+    )
+    index_dir = tmp_path / "index"
+    run_index(books_dir, index_dir, embedder=_FakeEmbedder())
+
+    built = build_systems(["ir", "llm", "rag"], index_dir)
+
+    assert list(built.keys()) == ["ir", "llm", "rag"]

@@ -11,6 +11,13 @@ import pytest
 
 from hybrid_rag_books.cli import build_parser, main
 from hybrid_rag_books.generation.base import GenerationRequest
+from hybrid_rag_books.indexing.base import SearchHit
+
+
+class _FakeReranker:
+    def rerank(self, query: str, hits: Sequence[SearchHit], top_k: int) -> list[SearchHit]:
+        del query
+        return list(hits[:top_k])
 
 
 class _FakeEmbedder:
@@ -76,6 +83,7 @@ def test_main_runs_full_index_questions_and_chapter_pipeline(tmp_path: Path) -> 
     chapter_file = tmp_path / "chapter.json"
 
     embedder = _FakeEmbedder()
+    reranker = _FakeReranker()
     llm = _FakeLLM()
 
     assert (
@@ -97,6 +105,7 @@ def test_main_runs_full_index_questions_and_chapter_pipeline(tmp_path: Path) -> 
                 str(index_dir),
             ],
             embedder=embedder,
+            reranker=reranker,
             llm=llm,
         )
         == 0
@@ -118,6 +127,7 @@ def test_main_runs_full_index_questions_and_chapter_pipeline(tmp_path: Path) -> 
                 str(index_dir),
             ],
             embedder=embedder,
+            reranker=reranker,
             llm=llm,
         )
         == 0
@@ -127,15 +137,11 @@ def test_main_runs_full_index_questions_and_chapter_pipeline(tmp_path: Path) -> 
     assert chapters["rag"]["paragraphs"] == ["Stubbed answer."]
 
 
-def test_main_raises_clear_todo_error_when_backends_missing(tmp_path: Path) -> None:
+def test_main_raises_file_not_found_when_index_missing(tmp_path: Path) -> None:
     q = tmp_path / "q.json"
     q.write_text("[]", encoding="utf-8")
 
-    with pytest.raises(NotImplementedError, match="TODO: embedder"):
-        main(
-            ["questions", "--input", str(q), "--output", str(tmp_path / "a.json"), "--system", "ir"]
-        )
-    with pytest.raises(NotImplementedError, match="TODO: llm"):
+    with pytest.raises(FileNotFoundError, match="Chunks index file not found"):
         main(
             [
                 "questions",
@@ -143,8 +149,10 @@ def test_main_raises_clear_todo_error_when_backends_missing(tmp_path: Path) -> N
                 str(q),
                 "--output",
                 str(tmp_path / "a.json"),
+                "--index",
+                str(tmp_path / "missing_index"),
                 "--system",
-                "llm",
+                "ir",
             ]
         )
 

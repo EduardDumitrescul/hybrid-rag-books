@@ -9,14 +9,15 @@ from pathlib import Path
 
 from hybrid_rag_books.chunking import SlidingWindowChunker
 from hybrid_rag_books.generation.base import LLMClient
-from hybrid_rag_books.indexing import BM25Index, DenseIndex, Embedder
+from hybrid_rag_books.generation.hf_llm import HuggingFaceLLMClient
+from hybrid_rag_books.indexing import BM25Index, DenseIndex, Embedder, HuggingFaceEmbedder
 from hybrid_rag_books.reading import GutenbergTextReader
-from hybrid_rag_books.retrieval import HybridRetriever, Reranker
+from hybrid_rag_books.retrieval import HuggingFaceReranker, HybridRetriever, Reranker
 from hybrid_rag_books.systems import BenchmarkSystem, IRSystem, RAGSystem, ZeroShotLLMSystem
 
 
 def run_index(books_dir: Path, index_dir: Path, *, embedder: Embedder | None = None) -> int:
-    """Read, chunk, and persist sparse (and optionally dense) book indexes."""
+    """Read, chunk, and persist sparse and dense book indexes."""
     if not books_dir.exists():
         raise FileNotFoundError(f"Books directory not found: {books_dir}")
     book_paths = sorted(books_dir.glob("*.txt"))
@@ -28,11 +29,8 @@ def run_index(books_dir: Path, index_dir: Path, *, embedder: Embedder | None = N
     chunks = [chunk for path in book_paths for chunk in chunker.chunk(reader.read(path.stem, path))]
     BM25Index(chunks).save(index_dir)
 
-    if embedder is not None:
-        DenseIndex.from_chunks(chunks, embedder).save(index_dir)
-    else:
-        # TODO(embedder): Plug in Qwen/Qwen3-Embedding-0.6B adapter for Colab T4 dense indexing.
-        pass
+    active_embedder = embedder if embedder is not None else HuggingFaceEmbedder()
+    DenseIndex.from_chunks(chunks, active_embedder).save(index_dir)
     return len(chunks)
 
 
@@ -86,8 +84,7 @@ def build_systems(
     """Instantiate the requested benchmark systems from persisted indexes and backends."""
     retriever = _maybe_build_retriever(selected, index_dir, embedder, reranker)
     if any(name in {"llm", "rag"} for name in selected) and llm is None:
-        # TODO(llm): Instantiate default Qwen/Qwen3-4B backend (shared between Zero-Shot and RAG).
-        raise NotImplementedError("LLM backend is not wired yet (TODO: llm).")
+        llm = HuggingFaceLLMClient()
 
     built: dict[str, BenchmarkSystem] = {}
     for name in selected:
@@ -108,16 +105,14 @@ def _maybe_build_retriever(
 ) -> HybridRetriever | None:
     if not any(name in {"ir", "rag"} for name in selected):
         return None
-    if embedder is None:
-        # TODO(embedder): Instantiate default Qwen/Qwen3-Embedding-0.6B backend.
-        raise NotImplementedError("Dense embedder backend is not wired yet (TODO: embedder).")
-    # TODO(reranker): Instantiate Qwen/Qwen3-Reranker-0.6B backend when reranker is None.
+    active_embedder = embedder if embedder is not None else HuggingFaceEmbedder()
+    active_reranker = reranker if reranker is not None else HuggingFaceReranker()
     # TODO(calibration): Load calibrated abstention_threshold from config.
     return HybridRetriever(
         sparse=BM25Index.load(index_dir),
         dense=DenseIndex.load(index_dir),
-        embedder=embedder,
-        reranker=reranker,
+        embedder=active_embedder,
+        reranker=active_reranker,
     )
 
 
