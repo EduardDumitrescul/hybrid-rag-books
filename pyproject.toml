@@ -9,13 +9,12 @@ description = "Modular hybrid RAG and grounding benchmark over 100+ public-domai
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-dependencies = []
-
-[project.optional-dependencies]
-retrieval = [
+dependencies = [
     "numpy>=1.26",
     "rank-bm25>=0.2.2",
 ]
+
+[project.optional-dependencies]
 dev = [
     "pytest>=8.0.0",
     "ruff>=0.8.0",
