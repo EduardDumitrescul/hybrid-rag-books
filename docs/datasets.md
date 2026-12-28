@@ -70,14 +70,14 @@ Every merged entry was verified programmatically against `data/manifest.json` an
 
 ## Task 2 Cross-Book Chapter Outline (`data/outline.json`)
 
-For cross-book chapter generation, [`data/outline.json`](../data/outline.json) defines a **6-paragraph (~1-page)** outline pairing two 19th-century sea-voyage narratives with a **100× popularity gap**:
+For cross-book chapter generation, [`data/outline.json`](../data/outline.json) defines a **6-paragraph (~1-page)** outline pairing two deliberately unrelated genres with a **121× popularity gap**:
 
 | Role | Book ID | Title | Author | 30-Day Downloads |
 |---|---:|---|---|---:|
-| **Famous** | `120` | *Treasure Island* | Robert Louis Stevenson | `31,688` |
-| **Little-known** | `40010` | *Summer Cruising in the South Seas* | Charles Warren Stoddard | `317` |
+| **Famous** | `244` | *A Study in Scarlet* | Arthur Conan Doyle | `37,075` |
+| **Little-known** | `39993` | *Gardening for Little Girls* | Olive Hyde Foster | `306` |
 
 - **Schema:** `{"title": str, "books": [book_id_1, book_id_2], "book_titles": [title_1, title_2], "outline": [line_1, ..., line_6]}`.
-- **Why this pair:** Both share core imagery (sailing vessels, unfamiliar islands, shipboard tension, isolation, and returning home), making it natural to synthesize both sources into one cohesive narrative chapter while testing whether RAG retrieves from both famous and obscure texts.
-- **Retrieval motivation:** An unfiltered BM25 check across all 120 books surfaces `40010` in the top-5 on paragraphs 2–4, while unrelated maritime/travel books (`40104`, `40019`, `78020`, `84`) crowd out `120` — motivating explicit dual-book balanced retrieval (`~50/50`) for Task 2 generation.
+- **Why this pair:** Pairing a canonical Sherlock Holmes detective mystery (`244`) with an obscure 1917 children's gardening manual (`39993`) prevents Zero-Shot from coasting on shared-genre clichés and tests whether RAG can ground cross-genre synthesis in real details from both books.
+- **Retrieval motivation:** `DualBookRetriever` targets `~50/50` interleaving when both books have candidates. Under Task 1's strict QA threshold (`τ = 0.5418`), cross-genre outline lines rejected all `39993` chunks (`7 : 0`), motivating decoupling Task 2 retrieval via `HybridRetriever.with_abstention_threshold(None)` (lifting RAG to `16 : 4` across `5/6` grounded paragraphs).
 

@@ -38,7 +38,7 @@ After stripping Project Gutenberg boilerplate, `GutenbergTextReader` detected **
 ### 2.2 Strict Dev / Test Split
 - **Dev & calibration set (`data/dev_questions.json`, 150 items):** `120` paraphrased answerable questions (1 per book, `60` famous / `60` little-known), `20` on-topic unanswerable, and `10` general unrelated. Answerable items were drafted offline with `Gemini 4 Hydrogen (High)` under strict anti-leakage rules (`0` missing chunks, `1` unavoidable proper-noun 4-gram overlap, `1` protagonist-name title hit). The runtime solution pipeline uses **only open-weight Qwen3 models**.
 - **Held-out Task 1 test set (`data/questions.json`, 20 items):** `14` answerable (`7` famous, `7` little-known; each includes `1` paraphrase query with titles stripped), `4` on-topic unanswerable, and `2` general unrelated. Graded under the course rubric (`1.0` = correct + citation / refusal; `0.2` = wrong passage / general without ref; `0.0` = hallucination / cites books on general).
-- **Task 2 outline (`data/outline.json`):** A 6-paragraph sea-voyage outline pairing **`120` (*Treasure Island*, `31,688` dl)** and **`40010` (*Summer Cruising in the South Seas*, `317` dl)** — a **100× popularity gap**.
+- **Task 2 outline (`data/outline.json`):** A 6-paragraph cross-genre outline pairing **`244` (*A Study in Scarlet*, `37,075` dl)** and **`39993` (*Gardening for Little Girls*, `306` dl)** — a **121× popularity gap**.
 
 ---
 
@@ -60,7 +60,7 @@ flowchart LR
 - **Sparse + Dense + Fusion:** `rank-bm25` (`BM25Okapi`) paired with exact L2-normalized NumPy cosine search (`float32`, mathematically equivalent to `FAISS IndexFlatIP`, `2.3 ms` on `34k × 1024`) over `Qwen/Qwen3-Embedding-0.6B` (last-token pooling for causal attention, `fp16` on T4). Ranks are combined via **Reciprocal Rank Fusion** (`k = 60`; Cormack et al., 2009).
 - **Reranking & Calibrated Gate:** `Qwen/Qwen3-Reranker-0.6B` scores each `(instruction, query, chunk)` pair using `softmax` over the final token's `"no"`/`"yes"` logits with `logits_to_keep=1` (cutting peak T4 activation memory from `~2.44 GB` to `~2.4 MB`). Threshold **`τ = 0.5418`** is selected on `data/dev_questions.json` by maximizing binary abstention F1, and applied **per hit** so low-scoring rank #2/#3 distractors are excluded before generation.
 - **Shared Generator:** `Qwen/Qwen3-4B` (strictly `4.0B` total parameters, Apache 2.0, ungated; non-thinking mode via empty `<think>\n\n</think>\n\n`, `temperature = 0.0` for QA, `0.7` and `max_new_tokens = 512` for Task 2).
-- **Task 2 Dual-Book Balancing:** `DualBookRetriever` filters hits to `("120", "40010")`, interleaves round-robin (`~50/50`), re-applies `τ`, and tracks `seen_chunk_ids` + `book_counts` in `IRSystem` to prevent repeated excerpts.
+- **Task 2 Dual-Book Balancing:** `DualBookRetriever` filters hits to `("244", "39993")`, targets round-robin `~50/50` interleaving when both books have candidates, uses a decoupled non-abstaining view (`HybridRetriever.with_abstention_threshold(None)`) so Task 1's strict QA gate does not reject single-genre passages, and tracks `seen_chunk_ids` + `book_counts` in `IRSystem` to prevent repeated excerpts.
 
 ---
 
@@ -77,7 +77,7 @@ flowchart LR
 
 ![Dev-Set Retrieval Comparison](figures/fig1_dev_retrieval.png)
 
-Raw BM25 scores overlapped severely between answerable (`min = 22.60`) and unanswerable (`max = 45.15`) queries, whereas bounded `[0, 1]` reranker probabilities enabled a sharp gate (**`τ = 0.5583`** on period-plausible dev hard negatives, `0.5418` live default; Task 1 scores are identical under both). Notably, BM25 alone retrieved `little_known` books better than `famous` books (`0.833` vs. `0.700` Book Hit@3), likely due to higher IDF specificity of niche vocabulary.
+Raw BM25 scores overlapped severely between answerable (`min = 22.60`) and unanswerable (`max = 45.15`) queries, whereas bounded `[0, 1]` reranker probabilities enabled a sharp gate (**`τ = 0.5583`** on period-plausible dev hard negatives, `0.5418` live default; Task 1 totals are identical under both — only `q13`'s rank-#2 hit `40003:16:6` at `0.5448` drops while rank-#1 `40003:13:0` at `0.9986` is retained). Notably, BM25 alone retrieved `little_known` books better than `famous` books (`0.833` vs. `0.700` Book Hit@3), likely due to higher IDF specificity of niche vocabulary.
 
 ### 4.2 Task 1 — Question Answering (`data/questions.json`, Out of 20.0)
 
@@ -101,17 +101,17 @@ Raw BM25 scores overlapped severely between answerable (`min = 22.60`) and unans
 
 | System | Unique Paras | Words | Book Balance (`244` : `39993`) | Mid-Sent. | **Faith. / Outl. / Fluen.** *(1–5)* |
 |---|---:|---:|---:|---:|---:|
-| **IR** (`τ = 0.5418`) | `4 / 6` *(P3–P5 `"not found"`)* | `693` | `3 : 0` | `2` | **`4.5`** / `1.8` / `1.3` (`2.53`) |
-| **Zero-Shot `Qwen3-4B`** | **`6 / 6`** | `595` | — | **`0`** | `2.3` / `4.5` / **`4.5`** (`3.77`) |
-| **RAG `Qwen3-4B`** | **`6 / 6`** | `652` | `7 : 0` *(P3–P5 `[]`)* | **`0`** | `3.2` / **`4.5`** / **`4.5`** (**`4.07`**) |
+| **IR** *(no `τ`)* | `6 / 6` *(P3 `"not found"`)* | `1,329` | `4 : 1` | `3` | **`4.5`** / `2.5` / `1.5` (`2.83`) |
+| **Zero-Shot `Qwen3-4B`** | **`6 / 6`** | `549` | — | **`0`** | `2.3` / `4.5` / **`4.5`** (`3.77`) |
+| **RAG `Qwen3-4B`** *(no `τ`)* | **`6 / 6`** | `716` | **`16 : 4`** *(5/6 grounded)* | **`0`** | `4.2` / **`4.7`** / **`4.5`** (**`4.47`**) |
 
-*Author manual rubric scores (1–5 scale) across P1–P6 for Faithfulness/Factuality, Outline Adherence, and Fluency/Coherence.* Pairing two completely unrelated genres — *A Study in Scarlet* (`244`, famous detective mystery) and *Gardening for Little Girls* (`39993`, little-known 1917 gardening manual; `121×` popularity gap) — revealed a sharp **cross-genre reranker bottleneck**: because every outline line blends detective and gardening terms, the strict QA reranker rejected all `39993` chunks below `τ = 0.5418` (`7 : 0` balance, `P3–P5` ungrounded). Even so, RAG grounded P1, P2, and P6 in specific *A Study in Scarlet* details (e.g., deducing height from stride length and cigar ash from `244:7:1`, and the tattooed anchor from `244:6:0`) with `6/6` unique, complete paragraphs (`0` truncations), whereas Zero-Shot produced fluent but generic uncited prose and IR returned `"not found"` on P3–P5 plus a table-of-contents chunk on P6.
+*Author manual rubric scores (1–5 scale) across P1–P6 for Faithfulness/Factuality, Outline Adherence, and Fluency/Coherence.* Pairing two completely unrelated genres — *A Study in Scarlet* (`244`, famous detective mystery) and *Gardening for Little Girls* (`39993`, little-known 1917 gardening manual; `121×` popularity gap) — first exposed a **cross-genre reranker bottleneck**: under Task 1's strict QA gate (`τ = 0.5418`), all `39993` chunks were rejected (`7 : 0` imbalance, `P3–P5` ungrounded). Decoupling Task 2 via `HybridRetriever.with_abstention_threshold(None)` (leaving Task 1 QA untouched) unlocked true cross-book synthesis (`16 : 4`, `5/6` grounded): in P2, RAG seamlessly blended *"the ash of a Trichinopoly"* and *"width of a stride"* (`244:7:1`) with *"a layer of broken pottery to prevent root rot"* (`39993:1:3`), and in P6 cited the novel's actual *"poison in the pills"* (`244:10:4`). Zero-Shot produced fluent but generic uncited prose, while IR returned mid-sentence fragments (`3/6`) and a table-of-contents chunk (`244:1:0`) on P6.
 
 ---
 
 ## 5. Limitations & Conclusion
 
-- **Evaluation limits:** (1) `data/dev_questions.json` was authored offline with Gemini rather than crowd-sourced humans; (2) the Task 1 rubric (`n = 20`) has low statistical power outside `little_known`; (3) a 4-way retrieval ablation (`BM25` vs. `Dense` vs. `RRF` vs. `+Reranker`) and persisted wall-clock T4 runtimes in JSON remain future work.
+- **Evaluation limits:** (1) `data/dev_questions.json` was authored offline with Gemini rather than crowd-sourced humans; (2) the Task 1 rubric (`n = 20`) has low statistical power outside `little_known`; (3) front-matter Tables of Contents remain indexed (e.g., `244:1:0` in *A Study in Scarlet* packed *"Sherlock Holmes + Deduction + Lauriston Gardens Mystery"* into 47 words and scored `0.903` on Task 2 P6) — stripping TOC blocks during preprocessing is an immediate improvement; (4) a 4-way retrieval ablation (`BM25` vs. `Dense` vs. `RRF` vs. `+Reranker`) remains future work.
 - **Conclusion:** Even a `4B` open-weight model grounded by **Hybrid RRF + `Qwen3-Reranker-0.6B`** closes the obscure-book memorization gap (`0.0 → 6.0 / 7`, `p = 0.031`) and delivers `100%` abstention on out-of-scope queries — while honest error analysis reveals that once retrieval reaches **`98.3%` Book Hit@3**, remaining errors stem primarily from **small-LLM reading, citation attribution, and over-abstention**.
 
 ---
@@ -137,7 +137,7 @@ python main.py questions --input data/questions.json --output outputs/answers.js
 python main.py chapter --input data/outline.json --output outputs/chapter.json [--system ir|llm|rag]
 ```
 
-Full notebook: `notebooks/colab_runner.ipynb` · Tests: `pytest -q` (`252 passed`, `ruff` clean) · ADRs: `docs/adr/001`–`007`.
+Full notebook: `notebooks/colab_runner.ipynb` · Tests: `pytest -q` (`254 passed`, `ruff` clean) · ADRs: `docs/adr/001`–`007`.
 
 ## Appendix B: Per-Question Task 1 Breakdown (`outputs/experiments/exp04_task1_scoring.json`)
 

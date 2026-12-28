@@ -83,10 +83,12 @@ flowchart LR
 |---|---|---|---|
 | Famous books (`>= 20,000` dl) | 60 books (107–396 pages) | — | 50.7 MB total (`books/`) |
 | Little-known books (`<= 500` dl) | 60 books (102–399 pages) | — | included above |
-| Reading & chapter detection | 101/120 multi-chapter (2,686 chapters) | `1.1s` | 48.5 MB JSONL |
-| Sliding-window chunking (`320 / 60`) | 34,230 chunks | `2.8s` | 63 MB JSONL |
-| Sparse BM25 index | 34,364 chunks | `2.95s` build | `204–237 ms` / query |
-| Dense exact cosine (NumPy) | 34,364 × 1024 `float32` | — | `2.3 ms` / query (`~140 MB`) |
+| Reading & chapter detection | 101/120 multi-chapter (2,686 chapters) | `1.1s`* | 48.5 MB JSONL* |
+| Sliding-window chunking (`320 / 60`) | 34,230 chunks | `2.8s`* | 63 MB JSONL* |
+| Sparse BM25 index | 34,230 chunks | `2.95s` build* | `204–237 ms` / query* |
+| Dense exact cosine (NumPy) | 34,230 × 1024 `float32` | `25m 31s` (T4) | `2.3 ms` / query (`~140 MB`) |
+
+*\*Local CPU sizes/timings were measured on the initial 34,364-chunk cache prior to `_CHAPTER_RE` cleanup (`34,230` chunks on the final Colab T4 index).*
 
 ## Results
 
@@ -119,6 +121,6 @@ Measured on **Google Colab T4 (16 GB VRAM, `float16`)** over the 120-book corpus
 
 | System | Unique Paras | Words | Book Balance (`244` : `39993`) | Mid-Sentence Endings |
 |---|---:|---:|---:|---:|
-| IR (`τ = 0.5418`) | `4 / 6` *(P3–P5 `"not found"`)* | `693` | `3 : 0` | `2` *(P1–P2; P6 TOC)* |
-| Zero-Shot `Qwen3-4B` | **`6 / 6`** | `595` | — | **`0`** |
-| RAG `Qwen3-4B` | **`6 / 6`** | `652` | `7 : 0` *(P3–P5 `citations: []`)* | **`0`** |
+| IR *(decoupled `τ`)* | `6 / 6` *(P3 `"not found"`)* | `1,329` | `4 : 1` | `3` *(P6 TOC)* |
+| Zero-Shot `Qwen3-4B` | **`6 / 6`** | `549` | — | **`0`** |
+| RAG `Qwen3-4B` *(decoupled `τ`)* | **`6 / 6`** | `716` | **`16 : 4`** *(5/6 grounded)* | **`0`** |

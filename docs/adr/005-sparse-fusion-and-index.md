@@ -14,6 +14,6 @@ We need exact lexical matching alongside dense embeddings, a parameter-light fus
 
 ## Decision
 **Custom Python using `rank-bm25`, exact cosine NumPy `float32` search (mathematically identical to FAISS `IndexFlatIP`), and Reciprocal Rank Fusion (`k=60`).**
-- `faiss-cpu` lacks Python 3.15 wheels locally, while L2-normalized NumPy matrix–vector multiplication (`m @ q`) executes exact cosine search in **`2.3 ms`** across 34,364 × 1024 chunks with zero extra dependency.
+- `faiss-cpu` lacks Python 3.15 wheels locally, while L2-normalized NumPy matrix–vector multiplication (`m @ q`) executes exact cosine search in **`2.3 ms`** across ~34,230 × 1024 chunks with zero extra dependency.
 - Both `BM25Index` and `DenseIndex` share one safe, streamable `index/chunks.jsonl` metadata file (no `pickle`).
 - Sparse + Dense + RRF gives strong coverage of both exact character/place names and paraphrased literary queries.

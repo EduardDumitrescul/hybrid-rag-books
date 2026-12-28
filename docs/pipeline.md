@@ -48,7 +48,7 @@ flowchart LR
     EXP --> SW["sweep_abstention_threshold"]
     SW --> TAU["Calibrated tau (max Abstention F1)"]
     TAU --> TEST["data/questions.json (20, held-out)"]
-    OUT["data/outline.json (120 x 40010)"] --> T2["Task 2 Cross-Book Chapter"]
+    OUT["data/outline.json (244 x 39993)"] --> T2["Task 2 Cross-Book Chapter"]
 ```
 
 ## Stage Checkpoints
@@ -62,7 +62,7 @@ flowchart LR
 | Sparse Index | `indexing/bm25_index.py` | `index/chunks.jsonl` | Ignored | `63 MB` (shared store) | `2.95s` build / `204–237 ms` query |
 | Dense Index | `indexing/dense_index.py` | `index/dense_vectors.npy` + `index/chunks.jsonl` | Ignored | `~140 MB` (`34k x 1024 float32`) | `2.3 ms` query |
 
-> `books/`, `data/cache/`, and `index/` are gitignored and reproducible from `data/manifest.json`.
+> `books/`, `data/cache/`, and `index/` are gitignored and reproducible from `data/manifest.json`. Local CPU sizes/timings (`48.5 MB`, `63 MB`, `1.1s`, `2.8s`, `2.95s`) were measured on the initial `34,364`-chunk cache prior to `_CHAPTER_RE` cleanup (`34,230` chunks on the final Colab T4 index).
 > Both `BM25Index` and `DenseIndex` share one `index/chunks.jsonl` metadata file; neither uses `pickle`.
 
 ## Corpus Split Summary

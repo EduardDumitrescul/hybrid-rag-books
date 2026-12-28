@@ -147,7 +147,7 @@ def build_systems(
     return built
 
 
-# Calibrated on data/dev_questions.json (Exp 03, Abstention F1 = 0.9333).
+# Live Task 1 default (hard-negative dev sweep gives 0.5583, F1 = 0.8727; identical Task 1 scores).
 DEFAULT_ABSTENTION_THRESHOLD = 0.5418
 
 
