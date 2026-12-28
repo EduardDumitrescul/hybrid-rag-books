@@ -131,7 +131,7 @@
     "group": null,
     "target_book": null,
     "target_chunk": null,
-    "question": "What was Sherlock Holmes's Wi-Fi password at 221B Baker Street?",
+    "question": "What was the name of Sherlock Holmes's childhood dog?",
     "reference_answer": "Not in the books."
   },
   {
@@ -140,7 +140,7 @@
     "group": null,
     "target_book": null,
     "target_chunk": null,
-    "question": "How many copies did The Flower of Forgiveness sell in 2024?",
+    "question": "In what exact year was Dhurm Singh born in the Punjab?",
     "reference_answer": "Not in the books."
   },
   {
@@ -149,7 +149,7 @@
     "group": null,
     "target_book": null,
     "target_chunk": null,
-    "question": "What film adaptation of For the Soul of Rafael won an Academy Award?",
+    "question": "In what exact year did Don Antonio first arrive at the Mission of the Tragedies?",
     "reference_answer": "Not in the books."
   },
   {
@@ -158,7 +158,7 @@
     "group": null,
     "target_book": null,
     "target_chunk": null,
-    "question": "What smartphone app did Dorothy use to track the tornado in Kansas?",
+    "question": "Which school did Dorothy attend in Kansas before the cyclone struck?",
     "reference_answer": "Not in the books."
   },
   {

@@ -47,7 +47,7 @@ The dev set contains **120 paraphrased answerable questions (1 per book across t
   2. **Zero verbatim phrase copying** (avoid 4+ consecutive words from the source chunk).
   3. **No book-title or author-name leaks** in the question text.
   4. Provide a concise, faithful `reference_answer` derived from the passage.
-- **Negative examples (30):** Retained the `20` `on_topic_unanswerable` (anachronistic or unsupported in-domain questions such as *"What was Elizabeth Bennet's email address at Longbourn?"*) and `10` `general_unrelated` (general knowledge such as *"What is the chemical symbol for gold?"*) items for abstention threshold calibration.
+- **Negative examples (30):** `20` **period-plausible `on_topic_unanswerable`** questions asking for realistic absent facts (e.g., *"What was the maiden name of Elizabeth Bennet's maternal grandmother?"*, *"What was the exact weight in pounds of the bronze Burke and Wills monument in Melbourne?"*) and `10` `general_unrelated` world-knowledge questions (e.g., *"What is the chemical symbol for gold?"*) for abstention threshold calibration.
 
 ## Automated Quality Audit (`data/dev_questions.json`)
 
@@ -65,7 +65,7 @@ Every merged entry was verified programmatically against `data/manifest.json` an
 ## Limitations & Bias Notes
 
 - **LLM-generated vs. human-written:** The 120 paraphrased dev questions are LLM-authored offline (`Gemini 4 Hydrogen (High)`) rather than crowd-sourced human queries. Gemini was used strictly as an offline authoring aid — the runtime solution pipeline uses **only open-weight Qwen3 models**. While automated checks confirm low lexical overlap (`BM25 Book Hit@3 = 0.767`, slightly harder than the `0.857` test-set baseline), stylistic phrasing may still differ from real user questions.
-- **Negative-example template bias:** The 20 dev `on_topic_unanswerable` items (and `q15`–`q18`) primarily use modern/anachronistic probes (e.g., email, smartphone, 2024 sales). Reported abstention F1 (`0.949`) should therefore be read as an upper-bound estimate relative to subtler, plausible in-domain unanswerable questions.
+- **Hard negative design:** Both dev (`d121`–`d140`) and test (`q15`–`q18`) `on_topic_unanswerable` sets use period-plausible absent facts (zero modern/anachronistic probes) so abstention metrics test genuine grounded refusal rather than era-mismatch shortcuts.
 - **Single chunk per book in dev:** Each book has one target question in `data/dev_questions.json`, so per-book variance is high even though corpus-level averages (`n = 120`) are well-behaved.
 
 ## Task 2 Cross-Book Chapter Outline (`data/outline.json`)
