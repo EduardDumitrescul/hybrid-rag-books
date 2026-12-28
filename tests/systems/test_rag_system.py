@@ -52,6 +52,7 @@ def test_answer_question_abstains_without_calling_llm_when_retrieval_abstains() 
     assert result.abstained is True
     assert result.answer == ABSTENTION_TEXT
     assert result.citations == ()
+    assert result.top_score == pytest.approx(0.1)
     assert llm.requests == []
     assert retriever.calls == [("q", 4)]
 
@@ -66,6 +67,7 @@ def test_answer_question_generates_cited_answer_from_retrieved_hits() -> None:
     assert result.abstained is False
     assert result.answer == "Ingolstadt [84 | CHAPTER I | 84:0:1]."
     assert result.citations == (hit,)
+    assert result.top_score == pytest.approx(0.85)
     assert "[84 | CHAPTER I | 84:0:1]" in llm.requests[0].messages[1].content
 
 
@@ -79,6 +81,7 @@ def test_answer_question_clears_citations_when_llm_refuses() -> None:
     assert result.abstained is True
     assert result.answer == ABSTENTION_TEXT
     assert result.citations == ()
+    assert result.top_score == pytest.approx(0.5)
 
 
 def test_write_chapter_grounds_and_chains_paragraphs() -> None:

@@ -18,6 +18,7 @@ class AnswerResult:
     answer: str
     citations: tuple[SearchHit, ...]
     abstained: bool
+    top_score: float | None = None
 
 
 @dataclass(frozen=True)

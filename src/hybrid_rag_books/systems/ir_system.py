@@ -33,6 +33,7 @@ class IRSystem:
                 answer=NOT_FOUND_TEXT,
                 citations=(),
                 abstained=True,
+                top_score=result.top_score,
             )
         answer = "\n\n".join(hit.chunk.text.strip() for hit in result.hits)
         return AnswerResult(
@@ -41,6 +42,7 @@ class IRSystem:
             answer=answer,
             citations=result.hits,
             abstained=False,
+            top_score=result.top_score,
         )
 
     def write_chapter(self, title: str, outline: Sequence[str]) -> ChapterResult:

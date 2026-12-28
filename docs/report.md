@@ -8,7 +8,7 @@
 
 ## Abstract
 
-Open-weight language models under 4B parameters memorize plots and trivia from famous novels while hallucinating confidently on obscure books. We build **hybrid-rag-books**, a modular, open-weight benchmark comparing three systems over **120 public-domain Project Gutenberg books** (`60 famous`, `60 little-known`; `34,230` overlapping chunks): (1) a verbatim **IR system** (`BM25 + dense cosine + RRF + Qwen3-Reranker-0.6B`), (2) a **Zero-Shot LLM** (`Qwen/Qwen3-4B`), and (3) a **RAG system** pairing the exact same `Qwen3-4B` with retrieved passages, citations, and calibrated abstention (`τ = 0.5418`, tuned strictly on a separate 150-question dev set). On the held-out 20-question Task 1 rubric, Zero-Shot collapses to **`0.0 / 7`** on little-known books, whereas RAG reaches **`6.0 / 7`** (two-sided exact McNemar **`p = 0.031`**) and achieves **`6.0 / 6`** (`100%`) abstention/refusal on unanswerable and general-unrelated queries (`15.2 / 20` total vs. `5.4 / 20` Zero-Shot and `17.4 / 20` IR). On the 150-question paraphrased dev set, Hybrid + Reranker lifts book-level retrieval from `0.767` → **`0.983` Hit@3** and `0.747` → **`0.969` MRR@10** (`Abstention F1 = 0.949`).
+Open-weight language models under 4B parameters memorize plots and trivia from famous novels while hallucinating confidently on obscure books. We build **hybrid-rag-books**, a modular, open-weight benchmark comparing three systems over **120 public-domain Project Gutenberg books** (`60 famous`, `60 little-known`; `34,230` overlapping chunks): (1) a verbatim **IR system** (`BM25 + dense cosine + RRF + Qwen3-Reranker-0.6B`), (2) a **Zero-Shot LLM** (`Qwen/Qwen3-4B`), and (3) a **RAG system** pairing the exact same `Qwen3-4B` with retrieved passages, citations, and calibrated abstention (`τ = 0.5418`, tuned strictly on a separate 150-question dev set). On the held-out 20-question Task 1 rubric, Zero-Shot collapses to **`0.0 / 7`** on little-known books, whereas RAG reaches **`6.0 / 7`** (two-sided exact McNemar **`p = 0.031`**) and achieves **`6.0 / 6`** (`100%`) abstention/refusal on unanswerable and general-unrelated queries (`15.2 / 20` total vs. `5.4 / 20` Zero-Shot and `17.4 / 20` IR). On the 150-question paraphrased dev set, Hybrid + Reranker lifts book-level retrieval from `0.767` → **`0.983` Hit@3** and `0.747` → **`0.969` MRR@10** (`Abstention F1 = 0.873` on period-plausible hard negatives).
 
 ---
 
@@ -71,13 +71,13 @@ flowchart LR
 | System | Book Hit@3 | Book MRR@10 | Chunk Hit@3 | Abstention P / R / F1 |
 |---|---:|---:|---:|---:|
 | BM25 only (Exp 02) | `0.7667` (92/120) | `0.7474` | `0.5083` (61/120) | *uncalibratable* (`22.60` vs. `45.15`) |
-| **Hybrid + `Qwen3-Reranker-0.6B` (Exp 03)** | **`0.9833`** (118/120) | **`0.9694`** | `0.6250`* (75/120) | **`0.9655 / 0.9333 / 0.9492`** |
+| **Hybrid + `Qwen3-Reranker-0.6B` (Exp 03)** | **`0.9833`** (118/120) | **`0.9694`** | `0.6250`* (75/120) | **`0.9600 / 0.8000 / 0.8727`** |
 
 *\*Chapter cleanup (`_CHAPTER_RE`) shifted chunk IDs on several books after dev IDs were assigned (pre-cleanup exact Chunk Hit@3 was `0.9083`, `+0.4000` over BM25). Book-level metrics are unaffected by chapter re-indexing.*
 
 ![Dev-Set Retrieval Comparison](figures/fig1_dev_retrieval.png)
 
-Raw BM25 scores overlapped severely between answerable (`min = 22.60`) and unanswerable (`max = 45.15`) queries, whereas bounded `[0, 1]` reranker probabilities enabled a sharp gate at **`τ = 0.5418`**. Notably, BM25 alone retrieved `little_known` books better than `famous` books (`0.833` vs. `0.700` Book Hit@3), likely due to higher IDF specificity of niche vocabulary.
+Raw BM25 scores overlapped severely between answerable (`min = 22.60`) and unanswerable (`max = 45.15`) queries, whereas bounded `[0, 1]` reranker probabilities enabled a sharp gate (**`τ = 0.5583`** on period-plausible dev hard negatives, `0.5418` live default; Task 1 scores are identical under both). Notably, BM25 alone retrieved `little_known` books better than `famous` books (`0.833` vs. `0.700` Book Hit@3), likely due to higher IDF specificity of niche vocabulary.
 
 ### 4.2 Task 1 — Question Answering (`data/questions.json`, Out of 20.0)
 
@@ -93,25 +93,25 @@ Raw BM25 scores overlapped severely between answerable (`min = 22.60`) and unans
 
 ![Task 1 Reranker Gate Separation](figures/fig3_reranker_abstention.png)
 
-- **Memorization vs. grounding:** Zero-Shot hallucinated confidently on **all 7 little-known books (`0.0 / 7`)** — e.g., mistaking *The Flower of Forgiveness* (`q08`) for *The English Patient*, replacing *San Juan River* (`q14`) with *Salt Lake*, and inventing *The Last of the Mohicans* as an Oscar adaptation of *For the Soul of Rafael* (`q17`). RAG jumped to **`6.0 / 7`** (two-sided exact McNemar **`p = 0.031`**) with exact citations.
-- **Abstention & refusal:** RAG achieved **`6.0 / 6` (`100%`)** across all unanswerable and general-unrelated queries (vs. IR `5.2 / 6`, Zero-Shot `1.4 / 6`; note on `q15`/`q18` Zero-Shot refuted the anachronism, giving `7.4 / 20` under lenient premise-refutation credit).
+- **Memorization vs. grounding:** Zero-Shot hallucinated confidently on **all 7 little-known books (`0.0 / 7`)** — e.g., mistaking *The Flower of Forgiveness* (`q08`) for *The English Patient* and replacing *San Juan River* (`q14`) with *Salt Lake* — and fabricated 3 of 4 period-plausible hard negatives (*"Buddy"* for Holmes's dog on `q15`, *"1883"* for Dhurm Singh's birth on `q16`, and *"Finney School"* for Dorothy on `q18`). RAG jumped to **`6.0 / 7`** on little-known books (two-sided exact McNemar **`p = 0.031`**) with exact citations.
+- **Abstention & refusal:** RAG achieved **`6.0 / 6` (`100%`)** across all period-plausible unanswerable and general-unrelated queries (vs. IR `5.2 / 6`, where only `q18` cleared `τ` at `0.8459` and RAG still refused cleanly; Zero-Shot `1.4 / 6`).
 - **Retriever-vs.-reader bottleneck:** Why did IR (`17.4`) outscore RAG (`15.2`)? Under the rubric, IR earns `1.0` if *any* of 3 verbatim chunks contains the answer, whereas the `4B` reader must resolve coreference (`q07` Lord Henry vs. Basil Hallward), pick the right passage (`q02` Montague St vs. Baker St), and avoid over-abstaining (`q10` despite `39995:2:0` scoring `0.9421`). On broader slices at `n = 20`, differences are not statistically significant (`Answerable (14)` RAG vs. LLM `p = 0.267`; `All 20` IR vs. RAG `p = 0.625`).
 
 ### 4.3 Task 2 — Cross-Book Chapter Generation (`120` × `40010`)
 
-| System | Unique Paras | Words | Book Balance (`120` : `40010`) | Dup Chunks | Mid-Sentence Endings |
+| System | Unique Paras | Words | Book Balance (`120` : `40010`) | Mid-Sent. | **Faith. / Outl. / Fluen.** *(1–5)* |
 |---|---:|---:|---:|---:|---:|
-| **IR** (`τ = 0.5418`) | `5 / 6` *(P5–P6 `"not found"`)* | `1,220` | **`2 : 2`** | **`0`** | `3` *(P2–P4)* |
-| **Zero-Shot `Qwen3-4B`** | **`6 / 6`** | `630` | — | — | **`0`** |
-| **RAG `Qwen3-4B`** | **`6 / 6`** | `727` | **`6 : 7`** *(P5–P6 `citations: []`)* | `2` *(`120:7:6`)* | **`0`** |
+| **IR** (`τ = 0.5418`) | `5 / 6` *(P5–P6 `"not found"`)* | `1,220` | **`2 : 2`** | `3` | **`5.0`** / `2.5` / `1.5` (`3.00`) |
+| **Zero-Shot `Qwen3-4B`** | **`6 / 6`** | `590` | — | **`0`** | `2.5` / `4.5` / **`4.5`** (`3.83`) |
+| **RAG `Qwen3-4B`** | **`6 / 6`** | `713` | **`6 : 7`** *(P5–P6 `[]`)* | **`0`** | `3.8` / **`4.7`** / **`4.5`** (**`4.33`**) |
 
-Supplying `book_titles`, anti-copying prompt rules, and `max_new_tokens_chapter = 512` eliminated all duplicate paragraphs (`6/6` unique) and all mid-word truncations (`0/6`). `LLM P1` leveraged `book_titles` to reference both books and *Captain Flint*, while `RAG` grounded P1–P4 in `6:7` balanced passages. However, `RAG P5–P6` fell back ungrounded (`citations: []`) when no chunk cleared `τ`, and `RAG P3–P4` embellished unsupported imagery (e.g., *"garments woven from seaweed"*, *"mangroves"*).
+*Author manual rubric scores (1–5 scale) across P1–P6 for Faithfulness/Factuality, Outline Adherence, and Fluency/Coherence.* Supplying `book_titles`, anti-copying prompt rules, and `max_new_tokens_chapter = 512` eliminated all duplicate paragraphs (`6/6` unique) and all mid-word truncations (`0/6`). `LLM P1` leveraged `book_titles` to reference both books and *Captain Flint*, while `RAG` grounded P1–P4 in `6:7` balanced passages (Bristol quays, tar & salt, sea-harp rigging). However, `RAG P5–P6` fell back ungrounded (`citations: []`) when no chunk cleared `τ`, and `RAG P3–P4` lightly embellished beyond retrieved details.
 
 ---
 
 ## 5. Limitations & Conclusion
 
-- **Evaluation limits:** (1) Dev `on_topic_unanswerable` items (`d121`–`d140`) use modern/anachronistic probes, so Abstention F1 (`0.949`) is an optimistic upper bound; (2) `data/dev_questions.json` was authored offline with Gemini rather than crowd-sourced humans; (3) the Task 1 rubric (`n = 20`) has low statistical power outside `little_known`; (4) a 4-way retrieval ablation (`BM25` vs. `Dense` vs. `RRF` vs. `+Reranker`) and logged wall-clock T4 runtimes remain future work.
+- **Evaluation limits:** (1) `data/dev_questions.json` was authored offline with Gemini rather than crowd-sourced humans; (2) the Task 1 rubric (`n = 20`) has low statistical power outside `little_known`; (3) a 4-way retrieval ablation (`BM25` vs. `Dense` vs. `RRF` vs. `+Reranker`) and persisted wall-clock T4 runtimes in JSON remain future work.
 - **Conclusion:** Even a `4B` open-weight model grounded by **Hybrid RRF + `Qwen3-Reranker-0.6B`** closes the obscure-book memorization gap (`0.0 → 6.0 / 7`, `p = 0.031`) and delivers `100%` abstention on out-of-scope queries — while honest error analysis reveals that once retrieval reaches **`98.3%` Book Hit@3**, remaining errors stem primarily from **small-LLM reading, citation attribution, and over-abstention**.
 
 ---
@@ -157,10 +157,10 @@ Full notebook: `notebooks/colab_runner.ipynb` · Tests: `pytest -q` (`252 passed
 | `q12` | answerable | little_known | `1.0` | `0.0` | `1.0` | `40002:0:78` (`0.9964`); Jackson dies verbatim |
 | `q13` | answerable | little_known | `1.0` | `0.0` | `1.0` | `40003:13:0` (`0.9986`); Collins & Russell |
 | `q14` | answerable | little_known | `1.0` | `0.0` | `1.0` | Paraphrase: `39995:1:0` (`0.9990`); San Juan River |
-| `q15` | on_topic_unans. | — | `1.0` | `0.0` | `1.0` | IR/RAG abstained; LLM refuted anachronism |
-| `q16` | on_topic_unans. | — | `1.0` | `1.0` | `1.0` | All 3 abstained / refused |
-| `q17` | on_topic_unans. | — | `0.2` | `0.0` | `1.0` | IR `0.7691`; LLM invented *Last of the Mohicans* |
-| `q18` | on_topic_unans. | — | `1.0` | `0.0` | `1.0` | IR/RAG abstained; LLM refuted anachronism |
+| `q15` | on_topic_unans. | — | `1.0` | `0.0` | `1.0` | IR/RAG abstained; LLM fabricated *"Buddy"* |
+| `q16` | on_topic_unans. | — | `1.0` | `0.0` | `1.0` | IR/RAG abstained; LLM fabricated *"1883"* |
+| `q17` | on_topic_unans. | — | `1.0` | `1.0` | `1.0` | All 3 abstained / refused cleanly |
+| `q18` | on_topic_unans. | — | `0.2` | `0.0` | `1.0` | IR `0.8459`; RAG refused; LLM fabricated *"Finney School"* |
 | `q19` | general_unrel. | — | `1.0` | `0.2` | `1.0` | IR/RAG abstained; LLM answered `100°C` |
 | `q20` | general_unrel. | — | `1.0` | `0.2` | `1.0` | IR/RAG abstained; LLM answered Argentina |
 

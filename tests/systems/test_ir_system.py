@@ -39,6 +39,7 @@ def test_answer_question_returns_verbatim_passages_and_citations() -> None:
     assert result.abstained is False
     assert result.answer == "First passage.\n\nSecond passage."
     assert result.citations == hits
+    assert result.top_score == pytest.approx(0.9)
     assert retriever.calls == [("q", 2)]
 
 
@@ -50,6 +51,7 @@ def test_answer_question_returns_not_found_when_abstained() -> None:
     assert result.abstained is True
     assert result.answer == NOT_FOUND_TEXT
     assert result.citations == ()
+    assert result.top_score == pytest.approx(0.1)
 
 
 def test_write_chapter_retrieves_one_passage_per_outline_line() -> None:

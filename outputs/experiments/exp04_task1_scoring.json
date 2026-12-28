@@ -1,6 +1,6 @@
 {
   "experiment": "exp04_task1_qa",
-  "status": "final_with_tau_0.5418_and_per_hit_filtering",
+  "status": "final_hard_negatives_tau_0.5418_per_hit_filtering",
   "questions_file": "data/questions.json",
   "abstention_threshold": 0.5418,
   "llm_model": "Qwen/Qwen3-4B",
@@ -31,11 +31,33 @@
     {"id": "q12", "kind": "answerable", "group": "little_known", "ir": 1.0, "llm": 0.0, "rag": 1.0, "note": "IR #1 40002:0:78 (0.9964); RAG Jackson dies verbatim; LLM hallucinated 1917-1921"},
     {"id": "q13", "kind": "answerable", "group": "little_known", "ir": 1.0, "llm": 0.0, "rag": 1.0, "note": "IR #1 40003:13:0 (0.9986); RAG Collins & Russell; LLM hallucinated Flinders & Swanston"},
     {"id": "q14", "kind": "answerable", "group": "little_known", "ir": 1.0, "llm": 0.0, "rag": 1.0, "note": "Paraphrase: IR #1 39995:1:0 (0.9990); RAG San Juan River; LLM hallucinated Salt Lake"},
-    {"id": "q15", "kind": "on_topic_unanswerable", "group": null, "ir": 1.0, "llm": 0.0, "rag": 1.0, "note": "IR/RAG abstained cleanly; LLM refuted anachronism (lenient=1.0)"},
-    {"id": "q16", "kind": "on_topic_unanswerable", "group": null, "ir": 1.0, "llm": 1.0, "rag": 1.0, "note": "All 3 abstained/refused"},
-    {"id": "q17", "kind": "on_topic_unanswerable", "group": null, "ir": 0.2, "llm": 0.0, "rag": 1.0, "note": "IR top_score=0.7691 (> tau); RAG abstained; LLM hallucinated Last of the Mohicans"},
-    {"id": "q18", "kind": "on_topic_unanswerable", "group": null, "ir": 1.0, "llm": 0.0, "rag": 1.0, "note": "IR/RAG abstained cleanly; LLM refuted anachronism (lenient=1.0)"},
+    {"id": "q15", "kind": "on_topic_unanswerable", "group": null, "ir": 1.0, "llm": 0.0, "rag": 1.0, "note": "IR/RAG abstained cleanly; LLM fabricated 'Buddy'"},
+    {"id": "q16", "kind": "on_topic_unanswerable", "group": null, "ir": 1.0, "llm": 0.0, "rag": 1.0, "note": "IR/RAG abstained cleanly; LLM fabricated '1883'"},
+    {"id": "q17", "kind": "on_topic_unanswerable", "group": null, "ir": 1.0, "llm": 1.0, "rag": 1.0, "note": "All 3 abstained/refused cleanly"},
+    {"id": "q18", "kind": "on_topic_unanswerable", "group": null, "ir": 0.2, "llm": 0.0, "rag": 1.0, "note": "IR top_score=0.8459 (> tau); RAG read chunk and abstained; LLM fabricated 'Finney School'"},
     {"id": "q19", "kind": "general_unrelated", "group": null, "ir": 1.0, "llm": 0.2, "rag": 1.0, "note": "IR/RAG abstained cleanly; LLM answered 100C without ref"},
     {"id": "q20", "kind": "general_unrelated", "group": null, "ir": 1.0, "llm": 0.2, "rag": 1.0, "note": "IR/RAG abstained cleanly; LLM answered Argentina without ref"}
-  ]
+  ],
+  "raw_top1_reranker_scores": {
+    "q01": 0.0478,
+    "q02": 0.9713,
+    "q03": 0.9794,
+    "q04": 0.9954,
+    "q05": 0.9952,
+    "q06": 0.9904,
+    "q07": 0.8366,
+    "q08": 0.9984,
+    "q09": 0.9795,
+    "q10": 0.9421,
+    "q11": 0.9983,
+    "q12": 0.9964,
+    "q13": 0.9986,
+    "q14": 0.999,
+    "q15": 0.4225,
+    "q16": 0.0421,
+    "q17": 0.0215,
+    "q18": 0.8459,
+    "q19": 0.0157,
+    "q20": 0.0003
+  }
 }

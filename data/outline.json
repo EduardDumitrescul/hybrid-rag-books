@@ -1,16 +1,16 @@
 {
-  "title": "Voyages Beyond the Map: Peril and Wonder on the Open Sea",
-  "books": ["120", "40010"],
+  "title": "The Soil of Baker Street: Deduction Among the Flowerbeds",
+  "books": ["244", "39993"],
   "book_titles": [
-    "Treasure Island by Robert Louis Stevenson",
-    "Summer Cruising in the South Seas by Charles Warren Stoddard"
+    "A Study in Scarlet by Arthur Conan Doyle",
+    "Gardening for Little Girls by Olive Hyde Foster"
   ],
   "outline": [
-    "Introduce the longing for distant horizons that draws travelers aboard sailing vessels toward uncharted islands.",
-    "Describe the daily rhythm of life at sea, the sounds of rigging and surf, and the tension among a ship's crew.",
-    "Contrast the bright tropical beauty of South Sea lagoons and palm-fringed shores with the brooding mystery of a hidden treasure cove.",
-    "Recount a landing on an unfamiliar island where hospitality and generosity meet hidden danger and suspicion.",
-    "Explore how isolation, superstition, and ambition test the character of sailors and castaways far from home.",
-    "Conclude by reflecting on what voyages across unknown waters reveal about memory, greed, and the pull of home."
+    "Introduce Sherlock Holmes at his Baker Street lodgings, stepping away from chemical experiments to inspect a mysterious sample of garden soil and crushed petals.",
+    "Describe how Holmes applies methodical observation—studying soil preparation, drainage, and planting beds—with the same precision he uses on footprints and cigar ash.",
+    "Contrast the grim London fog and empty house of a crime scene with bright, carefully planned flowerbeds of peonies, irises, and sweet-scented blossoms.",
+    "Recount an inspection of a walled garden where clues among seedlings, weeds, and insect-damaged leaves reveal who visited the plot and when.",
+    "Explore how patience, daily tending, and careful pruning mirror the detective's discipline in separating false leads from truth.",
+    "Conclude as Holmes solves the case from a single botanical clue, reflecting on how both a flourishing garden and a solved mystery reward attention to small details."
   ]
 }

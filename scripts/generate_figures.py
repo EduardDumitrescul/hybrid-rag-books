@@ -119,20 +119,20 @@ def plot_task1_breakdown(exp04: dict[str, object]) -> None:
 
 def plot_reranker_scores(
     questions: list[dict[str, object]],
-    answers: dict[str, list[dict[str, object]]],
+    raw_scores: dict[str, float],
     tau: float,
 ) -> None:
-    """Plot top-1 reranker score separation against calibrated threshold τ."""
+    """Plot pre-threshold top-1 reranker score separation against calibrated τ."""
     ans_ids, ans_scores = [], []
     neg_ids, neg_scores = [], []
-    for q, ir_row in zip(questions, answers["ir"], strict=True):
-        cites = ir_row["citations"]
-        top_score = float(cites[0]["score"]) if cites else 0.0
+    for q in questions:
+        qid = str(q["id"])
+        top_score = float(raw_scores[qid])
         if q["kind"] == "answerable":
-            ans_ids.append(str(q["id"]))
+            ans_ids.append(qid)
             ans_scores.append(top_score)
         else:
-            neg_ids.append(str(q["id"]))
+            neg_ids.append(qid)
             neg_scores.append(top_score)
 
     fig, ax = plt.subplots(figsize=(7.6, 3.9))
@@ -157,14 +157,14 @@ def plot_reranker_scores(
         color="#111827",
         linestyle="--",
         linewidth=1.4,
-        label=f"Calibrated τ = {tau:.4f}",
+        label=f"Live Gate τ = {tau:.4f}",
     )
 
     all_ids = ans_ids + neg_ids
     ax.set_xticks(range(len(all_ids)), all_ids, fontsize=8)
     ax.set_ylim(-0.08, 1.12)
-    ax.set_ylabel("Top-1 Reranker Score")
-    ax.set_title("Task 1 Reranker Gate Separation (Post-Threshold Filtering)", pad=26)
+    ax.set_ylabel("Raw Top-1 Reranker Score")
+    ax.set_title("Task 1 Pre-Threshold Reranker Scores vs. Abstention Gate", pad=26)
     ax.legend(
         frameon=False,
         loc="lower center",
@@ -172,16 +172,8 @@ def plot_reranker_scores(
         ncol=3,
         fontsize=8.5,
     )
-    fig.text(
-        0.5,
-        0.005,
-        "Abstained items have empty citations and are plotted at 0.0.",
-        ha="center",
-        fontsize=8,
-        color="#475569",
-    )
     _style_axes(ax)
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.tight_layout()
     fig.savefig(OUT_DIR / "fig3_reranker_abstention.png", dpi=200)
     plt.close(fig)
 
@@ -195,11 +187,11 @@ def main() -> int:
     exp03 = json.loads(exp03_path.read_text(encoding="utf-8"))
     exp04 = json.loads(exp04_path.read_text(encoding="utf-8"))
     questions = json.loads(Path("data/questions.json").read_text(encoding="utf-8"))
-    answers = json.loads(Path("outputs/answers.json").read_text(encoding="utf-8"))
+    raw_scores = {k: float(v) for k, v in exp04["raw_top1_reranker_scores"].items()}
 
     plot_dev_retrieval(exp02, exp03)
     plot_task1_breakdown(exp04)
-    plot_reranker_scores(questions, answers, float(exp03["calibrated_threshold"]))
+    plot_reranker_scores(questions, raw_scores, float(exp04["abstention_threshold"]))
     print(f"Generated 3 figures in {OUT_DIR}/")
     return 0
 

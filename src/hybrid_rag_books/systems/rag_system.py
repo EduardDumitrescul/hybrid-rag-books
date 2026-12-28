@@ -63,6 +63,7 @@ class RAGSystem:
                 answer=ABSTENTION_TEXT,
                 citations=(),
                 abstained=True,
+                top_score=retrieval.top_score,
             )
 
         request = GenerationRequest(
@@ -78,6 +79,7 @@ class RAGSystem:
             answer=answer,
             citations=() if abstained else retrieval.hits,
             abstained=abstained,
+            top_score=retrieval.top_score,
         )
 
     def write_chapter(
