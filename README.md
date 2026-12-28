@@ -115,12 +115,14 @@ Measured on **Google Colab T4 (16 GB VRAM, `float16`)** over the 120-book corpus
 | System | Book Hit@3 | Book MRR@10 | Abstention F1 |
 |---|---:|---:|---:|
 | BM25 only (Exp 02) | `0.767` | `0.747` | *uncalibratable* |
-| Hybrid + `Qwen3-Reranker-0.6B` (Exp 03) | **`0.983`** | **`0.969`** | **`0.873`** (`τ = 0.5583`) |
+| Hybrid + `Qwen3-Reranker-0.6B` (Exp 03) | **`0.983`** | **`0.969`** | **`0.873`** (`τ = 0.5583`*) |
+
+*\*Task 1 ran with live default `τ = 0.5418`; re-calibrated hard-negative dev `τ = 0.5583` yields identical Task 1 totals.*
 
 ### Task 2 — Cross-Book Chapter (`data/outline.json`, `244` × `39993`)
 
-| System | Unique Paras | Words | Book Balance (`244` : `39993`) | Mid-Sentence Endings |
+| System | Content Paras | Words | Book Balance (`244` : `39993`) | Mid-Sentence Endings |
 |---|---:|---:|---:|---:|
-| IR *(decoupled `τ`)* | `6 / 6` *(P3 `"not found"`)* | `1,329` | `4 : 1` | `3` *(P6 TOC)* |
+| IR *(decoupled `τ`)* | `5 / 6` *(P3 `"not found"`)* | `1,329` | `4 : 1` | `3` *(P1, P2, P4; P6 is TOC)* |
 | Zero-Shot `Qwen3-4B` | **`6 / 6`** | `549` | — | **`0`** |
-| RAG `Qwen3-4B` *(decoupled `τ`)* | **`6 / 6`** | `716` | **`16 : 4`** *(5/6 grounded)* | **`0`** |
+| RAG `Qwen3-4B` *(decoupled `τ`)* | **`6 / 6`** | `716` | **`16 : 4`** *(5/6 grounded; 2/6 both)* | **`0`** |

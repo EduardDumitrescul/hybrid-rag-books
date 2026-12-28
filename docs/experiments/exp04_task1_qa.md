@@ -19,11 +19,11 @@
 
 ## Task 2 — Cross-Book Chapter Summary (`data/outline.json`, `244` × `39993`, Decoupled `τ = None`)
 
-| System | Paragraphs | Unique Paras | Words | Book Balance (`244` : `39993`) | Duplicate Chunks | Mid-Sentence Endings | **Manual Rubric (1–5): Faith. / Outl. / Fluen.** |
+| System | Paragraphs | Content Paras | Words | Book Balance (`244` : `39993`) | Duplicate Chunks | Mid-Sentence Endings | **Manual Rubric (1–5, 0.5 step): Faith. / Outl. / Fluen.** |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **IR** *(no `τ`)* | `6` | `6` *(P3 `"not found"`)* | `1,329` | `4 : 1` | **`0`** | `3` *(P1, P2, P4; P6 TOC)* | **`4.5`** / `2.5` / `1.5` (`2.83`) |
-| **Zero-Shot `Qwen3-4B`** | `6` | **`6`** | `549` | — | — | **`0`** | `2.3` / `4.5` / **`4.5`** (`3.77`) |
-| **RAG `Qwen3-4B`** *(no `τ`)* | `6` | **`6`** | `716` | **`16 : 4`** *(5/6 grounded)* | `1` *(`244:6:12`)* | **`0`** | `4.2` / **`4.7`** / **`4.5`** (**`4.47`**) |
+| **IR** *(no `τ`)* | `6` | `5` *(P3 `"not found"`)* | `1,329` | `4 : 1` | **`0`** | `3` *(P1, P2, P4; P6 TOC)* | `3.5` / `2.5` / `1.5` (`2.50`) |
+| **Zero-Shot `Qwen3-4B`** | `6` | **`6`** | `549` | — | — | **`0`** | `2.5` / `4.5` / **`4.5`** (`3.83`) |
+| **RAG `Qwen3-4B`** *(no `τ`)* | `6` | **`6`** | `716` | **`16 : 4`** *(5/6 grounded; 2/6 both)* | `1` *(`244:6:12`)* | **`0`** | `4.0` / **`4.5`** / **`4.5`** (**`4.33`**) |
 
 ## Key Findings & Honest Limitations
 

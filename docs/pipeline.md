@@ -63,6 +63,8 @@ flowchart LR
 | Dense Index | `indexing/dense_index.py` | `index/dense_vectors.npy` + `index/chunks.jsonl` | Ignored | `~140 MB` (`34k x 1024 float32`) | `2.3 ms` query |
 
 > `books/`, `data/cache/`, and `index/` are gitignored and reproducible from `data/manifest.json`. Local CPU sizes/timings (`48.5 MB`, `63 MB`, `1.1s`, `2.8s`, `2.95s`) were measured on the initial `34,364`-chunk cache prior to `_CHAPTER_RE` cleanup (`34,230` chunks on the final Colab T4 index).
+>
+> **Measured fresh Colab T4 end-to-end wall-clock (`41m 00s` total):** repo setup `7s` · download 120 books `3m 12s` · build sparse + dense index `25m 31s` *(limit `60m`)* · Exp 03 dev calibration (`150` queries) `5m 57s` *(`~2.4s/q`)* · Task 1 QA (`20` Qs × 3) `3m 49s` *(limit `30m`)* · Task 2 chapter (`6` ¶ × 3) `2m 24s` *(limit `30m`)*.
 > Both `BM25Index` and `DenseIndex` share one `index/chunks.jsonl` metadata file; neither uses `pickle`.
 
 ## Corpus Split Summary

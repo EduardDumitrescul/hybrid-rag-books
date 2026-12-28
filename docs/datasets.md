@@ -34,7 +34,7 @@ Each file is a JSON array of objects with the following fields:
 ### 1. Held-Out Test Set (`data/questions.json`, 20 items)
 
 - **Answerable (14):** Manually curated and balanced across `famous` (`7`) and `little_known` (`7`) books from `data/manifest.json`. Both groups contain an explicit **paraphrase query** (`q03` for famous, `q14` for little-known) with book titles removed from the query text so lexical difficulty is symmetric across groups.
-- **On-topic unanswerable (4):** Plausible book-domain questions referencing facts not present in the corpus (e.g., anachronistic or absent details).
+- **On-topic unanswerable (4):** Period-plausible book-domain questions referencing facts not present in the corpus.
 - **General unrelated (2):** Out-of-scope world-knowledge questions that must be refused without citing the corpus.
 
 ### 2. Paraphrased Dev Set (`data/dev_questions.json`, 150 items)
