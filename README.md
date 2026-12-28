@@ -115,10 +115,10 @@ Measured on **Google Colab T4 (16 GB VRAM, `float16`)** over the 120-book corpus
 | BM25 only (Exp 02) | `0.767` | `0.747` | *uncalibratable* |
 | Hybrid + `Qwen3-Reranker-0.6B` (Exp 03) | **`0.983`** | **`0.969`** | **`0.873`** (`τ = 0.5583`) |
 
-### Task 2 — Cross-Book Chapter (`data/outline.json`, `120` × `40010`)
+### Task 2 — Cross-Book Chapter (`data/outline.json`, `244` × `39993`)
 
-| System | Unique Paras | Words | Book Balance (`120` : `40010`) | Mid-Sentence Endings |
+| System | Unique Paras | Words | Book Balance (`244` : `39993`) | Mid-Sentence Endings |
 |---|---:|---:|---:|---:|
-| IR (`τ = 0.5418`) | `5 / 6` *(P5–P6 `"not found"`)* | `1,220` | **`2 : 2`** | `3` *(P2–P4; P5–P6 abstained)* |
-| Zero-Shot `Qwen3-4B` | **`6 / 6`** | `590` | — | **`0`** |
-| RAG `Qwen3-4B` | **`6 / 6`** | `713` | **`6 : 7`** *(P5–P6 `citations: []`)* | **`0`** |
+| IR (`τ = 0.5418`) | `4 / 6` *(P3–P5 `"not found"`)* | `693` | `3 : 0` | `2` *(P1–P2; P6 TOC)* |
+| Zero-Shot `Qwen3-4B` | **`6 / 6`** | `595` | — | **`0`** |
+| RAG `Qwen3-4B` | **`6 / 6`** | `652` | `7 : 0` *(P3–P5 `citations: []`)* | **`0`** |

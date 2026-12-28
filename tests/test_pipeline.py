@@ -130,3 +130,60 @@ def test_run_chapter_balances_dual_book_retrieval_when_books_present(tmp_path: P
     data = json.loads(out_file.read_text(encoding="utf-8"))
     cited_books = {c["chunk"]["book_id"] for c in data["rag"]["citations_per_paragraph"][0]}
     assert cited_books == {"120", "40010"}
+
+
+def test_run_chapter_keeps_cross_genre_book_below_qa_threshold(tmp_path: Path) -> None:
+    class _CrossGenreReranker:
+        def rerank(self, query: str, hits: Sequence[SearchHit], top_k: int) -> list[SearchHit]:
+            del query
+            scored = [
+                SearchHit(
+                    chunk=h.chunk,
+                    score=0.9 if h.chunk.book_id == "244" else 0.2,
+                    rank=rank,
+                )
+                for rank, h in enumerate(hits[:top_k], start=1)
+            ]
+            return scored
+
+    books_dir = tmp_path / "books"
+    books_dir.mkdir()
+    (books_dir / "244.txt").write_text(
+        "CHAPTER I\n\nSherlock Holmes in Baker Street.", encoding="utf-8"
+    )
+    (books_dir / "39993.txt").write_text(
+        "CHAPTER I\n\nPeonies and irises in garden soil.", encoding="utf-8"
+    )
+    index_dir = tmp_path / "index"
+    run_index(books_dir, index_dir, embedder=_FakeEmbedder())
+
+    outline = tmp_path / "outline.json"
+    outline.write_text(
+        json.dumps(
+            {
+                "title": "Soil of Baker Street",
+                "books": ["244", "39993"],
+                "outline": ["Sherlock Holmes inspects garden soil and peonies"],
+            }
+        ),
+        encoding="utf-8",
+    )
+    out_file = tmp_path / "chapter.json"
+    systems = build_systems(
+        ["ir", "rag"],
+        index_dir,
+        embedder=_FakeEmbedder(),
+        reranker=_CrossGenreReranker(),
+        llm=_FakeLLM(),
+    )
+
+    run_chapter(outline, out_file, systems)
+
+    data = json.loads(out_file.read_text(encoding="utf-8"))
+    rag_books = {c["chunk"]["book_id"] for c in data["rag"]["citations_per_paragraph"][0]}
+    assert rag_books == {"244", "39993"}
+    ir_book = data["ir"]["citations_per_paragraph"][0][0]["chunk"]["book_id"]
+    assert ir_book in {"244", "39993"}
+    # Original Task 1 retriever still enforces the QA abstention threshold.
+    assert systems["ir"].answer_question("peonies in garden soil").abstained is False
+    assert {c.chunk.book_id for c in systems["ir"].answer_question("peonies").citations} == {"244"}

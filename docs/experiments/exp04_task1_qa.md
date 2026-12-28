@@ -17,13 +17,13 @@
 | General unrelated (`q19`–`q20`) | `2` | **`2.0`** | `0.4` | **`2.0`** |
 | **Total (20)** | **`20`** | **`17.4 / 20`** (`87.0%`) | **`5.4 / 20`** (`27.0%`) | **`15.2 / 20`** (`76.0%`) |
 
-## Task 2 — Cross-Book Chapter Summary (`data/outline.json`, `120` × `40010`)
+## Task 2 — Cross-Book Chapter Summary (`data/outline.json`, `244` × `39993`)
 
-| System | Paragraphs | Unique Paras | Words | Book Balance (`120` : `40010`) | Duplicate Chunks | Mid-Sentence Endings | **Manual Rubric (1–5): Faith. / Outl. / Fluen.** |
+| System | Paragraphs | Unique Paras | Words | Book Balance (`244` : `39993`) | Duplicate Chunks | Mid-Sentence Endings | **Manual Rubric (1–5): Faith. / Outl. / Fluen.** |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **IR** (`τ = 0.5418`) | `6` | `5` *(P5 & P6 `"not found"`)* | `1,220` | **`2 : 2`** | **`0`** | `3` *(P2–P4; P5–P6 abstained)* | **`5.0`** / `2.5` / `1.5` (`3.00`) |
-| **Zero-Shot `Qwen3-4B`** | `6` | **`6`** | `590` | — | — | **`0`** | `2.5` / `4.5` / **`4.5`** (`3.83`) |
-| **RAG `Qwen3-4B`** | `6` | **`6`** | `713` | **`6 : 7`** *(P5 & P6 `citations: []`)* | `2` *(repeats of `120:7:6`)* | **`0`** | `3.8` / **`4.7`** / **`4.5`** (**`4.33`**) |
+| **IR** (`τ = 0.5418`) | `6` | `4` *(P3–P5 `"not found"`)* | `693` | `3 : 0` | **`0`** | `2` *(P1–P2; P6 TOC)* | **`4.5`** / `1.8` / `1.3` (`2.53`) |
+| **Zero-Shot `Qwen3-4B`** | `6` | **`6`** | `595` | — | — | **`0`** | `2.3` / `4.5` / **`4.5`** (`3.77`) |
+| **RAG `Qwen3-4B`** | `6` | **`6`** | `652` | `7 : 0` *(P3–P5 `citations: []`)* | **`0`** | **`0`** | `3.2` / **`4.5`** / **`4.5`** (**`4.07`**) |
 
 ## Key Findings & Honest Limitations
 

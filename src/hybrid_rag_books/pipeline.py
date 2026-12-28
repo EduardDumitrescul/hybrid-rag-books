@@ -18,6 +18,7 @@ from hybrid_rag_books.retrieval import (
     HuggingFaceReranker,
     HybridRetriever,
     Reranker,
+    Retriever,
 )
 from hybrid_rag_books.systems import BenchmarkSystem, IRSystem, RAGSystem, ZeroShotLLMSystem
 
@@ -169,32 +170,45 @@ def _maybe_build_retriever(
     )
 
 
+def _without_abstention_gate(retriever: Retriever) -> Retriever:
+    """Return a non-abstaining view of HybridRetriever for creative Task 2 blending.
+
+    Task 2 cross-genre outlines combine two unrelated books, so Task 1's strict QA
+    threshold rejects single-genre passages; reusing the loaded indexes and models
+    with abstention_threshold=None avoids extra memory while preserving both books.
+    """
+    if isinstance(retriever, HybridRetriever):
+        return retriever.with_abstention_threshold(None)
+    return retriever
+
+
 def _with_dual_book_retrieval(
     systems: dict[str, BenchmarkSystem],
     book_ids: tuple[str, str],
 ) -> dict[str, BenchmarkSystem]:
     """Wrap retrieval-backed systems with DualBookRetriever for balanced Task 2 chapters.
 
-    Rebuilds IRSystem and RAGSystem instances around DualBookRetriever so the base
-    retrievers remain untouched for Task 1 QA while Task 2 pulls ~50/50 from both books.
+    Rebuilds IRSystem and RAGSystem instances around an unthresholded DualBookRetriever
+    so Task 1 QA keeps its strict abstention gate while Task 2 pulls ~50/50 from both
+    books even across unrelated genres.
     """
     wrapped: dict[str, BenchmarkSystem] = {}
     for name, system in systems.items():
         if isinstance(system, IRSystem):
             wrapped[name] = IRSystem(
                 DualBookRetriever(
-                    system._retriever,
+                    _without_abstention_gate(system._retriever),
                     book_ids,
-                    abstention_threshold=DEFAULT_ABSTENTION_THRESHOLD,
+                    abstention_threshold=None,
                 ),
                 top_k=system._top_k,
             )
         elif isinstance(system, RAGSystem):
             wrapped[name] = RAGSystem(
                 DualBookRetriever(
-                    system._retriever,
+                    _without_abstention_gate(system._retriever),
                     book_ids,
-                    abstention_threshold=DEFAULT_ABSTENTION_THRESHOLD,
+                    abstention_threshold=None,
                 ),
                 system._llm,
                 top_k_qa=system._top_k_qa,

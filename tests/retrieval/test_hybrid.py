@@ -153,3 +153,24 @@ def test_retriever_rejects_non_positive_params() -> None:
     retriever = HybridRetriever(sparse=sparse, dense=dense, embedder=embedder)
     with pytest.raises(ValueError, match="top_k must be positive"):
         retriever.retrieve("whale", top_k=0)
+
+
+def test_with_abstention_threshold_returns_non_mutating_copy() -> None:
+    sparse, dense, embedder = _build_indexes()
+    reranker = _ConstantScoreReranker({"c1": 0.25, "c2": 0.2})
+    strict = HybridRetriever(
+        sparse=sparse,
+        dense=dense,
+        embedder=embedder,
+        reranker=reranker,
+        rerank_top_k=12,
+        abstention_threshold=0.5,
+    )
+
+    relaxed = strict.with_abstention_threshold(None)
+
+    assert strict.retrieve("sherlock", top_k=1).abstained is True
+    relaxed_result = relaxed.retrieve("sherlock", top_k=1)
+    assert relaxed_result.abstained is False
+    assert relaxed_result.top_score == pytest.approx(0.25)
+    assert relaxed._rerank_top_k == 12

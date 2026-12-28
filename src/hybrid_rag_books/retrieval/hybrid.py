@@ -46,6 +46,20 @@ class HybridRetriever:
         self._rerank_top_k = rerank_top_k
         self._abstention_threshold = abstention_threshold
 
+    def with_abstention_threshold(self, threshold: float | None) -> HybridRetriever:
+        """Return a new HybridRetriever sharing loaded indexes with a different threshold."""
+        return HybridRetriever(
+            sparse=self._sparse,
+            dense=self._dense,
+            embedder=self._embedder,
+            reranker=self._reranker,
+            sparse_top_k=self._sparse_top_k,
+            dense_top_k=self._dense_top_k,
+            rrf_k=self._rrf_k,
+            rerank_top_k=self._rerank_top_k,
+            abstention_threshold=threshold,
+        )
+
     def retrieve(self, query: str, top_k: int = 3) -> RetrievalResult:
         """Retrieve up to top_k passages or abstain when relevance falls below threshold."""
         if top_k <= 0:

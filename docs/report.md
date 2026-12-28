@@ -97,15 +97,15 @@ Raw BM25 scores overlapped severely between answerable (`min = 22.60`) and unans
 - **Abstention & refusal:** RAG achieved **`6.0 / 6` (`100%`)** across all period-plausible unanswerable and general-unrelated queries (vs. IR `5.2 / 6`, where only `q18` cleared `τ` at `0.8459` and RAG still refused cleanly; Zero-Shot `1.4 / 6`).
 - **Retriever-vs.-reader bottleneck:** Why did IR (`17.4`) outscore RAG (`15.2`)? Under the rubric, IR earns `1.0` if *any* of 3 verbatim chunks contains the answer, whereas the `4B` reader must resolve coreference (`q07` Lord Henry vs. Basil Hallward), pick the right passage (`q02` Montague St vs. Baker St), and avoid over-abstaining (`q10` despite `39995:2:0` scoring `0.9421`). On broader slices at `n = 20`, differences are not statistically significant (`Answerable (14)` RAG vs. LLM `p = 0.267`; `All 20` IR vs. RAG `p = 0.625`).
 
-### 4.3 Task 2 — Cross-Book Chapter Generation (`120` × `40010`)
+### 4.3 Task 2 — Cross-Book Chapter Generation (`244` × `39993`)
 
-| System | Unique Paras | Words | Book Balance (`120` : `40010`) | Mid-Sent. | **Faith. / Outl. / Fluen.** *(1–5)* |
+| System | Unique Paras | Words | Book Balance (`244` : `39993`) | Mid-Sent. | **Faith. / Outl. / Fluen.** *(1–5)* |
 |---|---:|---:|---:|---:|---:|
-| **IR** (`τ = 0.5418`) | `5 / 6` *(P5–P6 `"not found"`)* | `1,220` | **`2 : 2`** | `3` | **`5.0`** / `2.5` / `1.5` (`3.00`) |
-| **Zero-Shot `Qwen3-4B`** | **`6 / 6`** | `590` | — | **`0`** | `2.5` / `4.5` / **`4.5`** (`3.83`) |
-| **RAG `Qwen3-4B`** | **`6 / 6`** | `713` | **`6 : 7`** *(P5–P6 `[]`)* | **`0`** | `3.8` / **`4.7`** / **`4.5`** (**`4.33`**) |
+| **IR** (`τ = 0.5418`) | `4 / 6` *(P3–P5 `"not found"`)* | `693` | `3 : 0` | `2` | **`4.5`** / `1.8` / `1.3` (`2.53`) |
+| **Zero-Shot `Qwen3-4B`** | **`6 / 6`** | `595` | — | **`0`** | `2.3` / `4.5` / **`4.5`** (`3.77`) |
+| **RAG `Qwen3-4B`** | **`6 / 6`** | `652` | `7 : 0` *(P3–P5 `[]`)* | **`0`** | `3.2` / **`4.5`** / **`4.5`** (**`4.07`**) |
 
-*Author manual rubric scores (1–5 scale) across P1–P6 for Faithfulness/Factuality, Outline Adherence, and Fluency/Coherence.* Supplying `book_titles`, anti-copying prompt rules, and `max_new_tokens_chapter = 512` eliminated all duplicate paragraphs (`6/6` unique) and all mid-word truncations (`0/6`). `LLM P1` leveraged `book_titles` to reference both books and *Captain Flint*, while `RAG` grounded P1–P4 in `6:7` balanced passages (Bristol quays, tar & salt, sea-harp rigging). However, `RAG P5–P6` fell back ungrounded (`citations: []`) when no chunk cleared `τ`, and `RAG P3–P4` lightly embellished beyond retrieved details.
+*Author manual rubric scores (1–5 scale) across P1–P6 for Faithfulness/Factuality, Outline Adherence, and Fluency/Coherence.* Pairing two completely unrelated genres — *A Study in Scarlet* (`244`, famous detective mystery) and *Gardening for Little Girls* (`39993`, little-known 1917 gardening manual; `121×` popularity gap) — revealed a sharp **cross-genre reranker bottleneck**: because every outline line blends detective and gardening terms, the strict QA reranker rejected all `39993` chunks below `τ = 0.5418` (`7 : 0` balance, `P3–P5` ungrounded). Even so, RAG grounded P1, P2, and P6 in specific *A Study in Scarlet* details (e.g., deducing height from stride length and cigar ash from `244:7:1`, and the tattooed anchor from `244:6:0`) with `6/6` unique, complete paragraphs (`0` truncations), whereas Zero-Shot produced fluent but generic uncited prose and IR returned `"not found"` on P3–P5 plus a table-of-contents chunk on P6.
 
 ---
 
