@@ -1,0 +1,125 @@
+\clearpage
+\section{Questions and Answers}
+\noindent All 20 held-out Task~1 questions with reference answers, rubric scores, full Zero-Shot and RAG answers, IR top excerpts (trimmed at word boundaries to $\sim$220 characters; full passages in \texttt{outputs/answers.json}), and cited chunk IDs.\par\vspace{6pt}
+\begin{footnotesize}
+\noindent\textbf{q01} \texttt{[famous]} \textbf{In what city did Victor Frankenstein create his monster?} \hfill \texttt{(IR 0.0 | Zero-Shot 1.0 | RAG 0.0)}\par\nopagebreak
+\noindent\textit{Reference:} Ingolstadt.\par\nopagebreak
+\noindent\textbf{IR:} not found\par
+\noindent\textbf{Zero-Shot:} In the novel \emph{Frankenstein} by Mary Shelley, Victor Frankenstein creates his monster in the city of Ingolstadt, Germany.\par
+\noindent\textbf{RAG:} The provided books do not contain the answer.\par
+\vspace{4pt}
+\noindent\textbf{q02} \texttt{[famous]} \textbf{On what street does Sherlock Holmes live?} \hfill \texttt{(IR 1.0 | Zero-Shot 1.0 | RAG 0.0)}\par\nopagebreak
+\noindent\textit{Reference:} Baker Street.\par\nopagebreak
+\noindent\textbf{IR:} the lurch, The Protestants made him the head of the Church; But George's good subjects, the Bloomsbury people, Instead of the church, made him head of the steeple. Great Russell Street on which the British Museum \dots \texttt{\scriptsize [40072:0:106 (0.97), 244:4:8 (0.90), 244:4:9 (0.90)]}\par
+\noindent\textbf{Zero-Shot:} Sherlock Holmes lives at 221B Baker Street in London.\par
+\noindent\textbf{RAG:} Sherlock Holmes lives on Montague Street. This is mentioned in the passage: "When Sherlock Holmes first came to London by invitation of Sir Arthur Conan Doyle he lived in one of the staid looking brick houses with a prim stoop in Montague Street opposite the British Museum." [244 | CHAPTER I. | 244:4:8] \texttt{\scriptsize [40072:0:106 (0.97), 244:4:8 (0.90), 244:4:9 (0.90)]}\par
+\vspace{4pt}
+\noindent\textbf{q03} \texttt{[famous]} \textbf{Why was the lonely doctor horrified by the artificial man he brought to life?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.0 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} Victor Frankenstein was horrified by the creature's hideous appearance once it came to life and fled from it.\par\nopagebreak
+\noindent\textbf{IR:} It was on a dreary night of November that I beheld the accomplishment of my toils. With an anxiety that almost amounted to agony, I collected the instruments of life around me, that I might infuse a spark of being into \dots \texttt{\scriptsize [84:10:0 (0.98), 40010:4:12 (0.79)]}\par
+\noindent\textbf{Zero-Shot:} The lonely doctor was horrified by the artificial man he brought to life because the creature exhibited human-like emotions and consciousness, which he had not anticipated. The doctor, who had created the being in solitude, was unprepared for the reality of its sentience and the ethical implications of his creation. The artificial man's ability to feel, think, and express emotions in a human way terrified the doctor, as it challenged his control and the boundaries of life and morality.\par
+\noindent\textbf{RAG:} The lonely doctor was horrified by the artificial man he brought to life because the creature's appearance was grotesque and terrifying. The passage states: "His yellow skin scarcely covered the work of muscles and arteries beneath; his hair was of a lustrous black, and flowing; his teeth of a pearly whiteness; but these luxuriances only formed a horrid contrast with his watery eyes, that seemed almost of the same colour as the dun-white sockets in which they were set, his shrivelled complexion and straight black lips." [84 | Chapter 5 | 84:10:0] Additionally, the doctor felt a "breathless horror and disgust" upon seeing the creature, as the beauty of his dream vanished. [84 | Chapter 5 | 84:10:0] \texttt{\scriptsize [84:10:0 (0.98), 40010:4:12 (0.79)]}\par
+\vspace{4pt}
+\noindent\textbf{q04} \texttt{[famous]} \textbf{Where was Frederick Douglass born according to the opening chapter of his narrative?} \hfill \texttt{(IR 0.2 | Zero-Shot 1.0 | RAG 0.2)}\par\nopagebreak
+\noindent\textit{Reference:} In Tuckahoe, near Hillsborough, about twelve miles from Easton, in Talbot county, Maryland.\par\nopagebreak
+\noindent\textbf{IR:} contrary to the ``statute in such case made and provided.'' Go on, my dear friend, till you, and those who, like you, have been saved, so as by fire, from the dark prison-house, shall stereotype these free, illegal \dots \texttt{\scriptsize [23:0:16 (1.00), 23:0:0 (0.97)]}\par
+\noindent\textbf{Zero-Shot:} According to the opening chapter of \emph{The Narrative of the Life of Frederick Douglass, an American Slave}, Frederick Douglass was born in Talbot County, Maryland.\par
+\noindent\textbf{RAG:} According to the opening chapter of his narrative, Frederick Douglass was born in slavery as Frederick Augustus Washington Bailey near Easton in Talbot County, Maryland. [23 | Front Matter | 23:0:16] \texttt{\scriptsize [23:0:16 (1.00), 23:0:0 (0.97)]}\par
+\vspace{4pt}
+\noindent\textbf{q05} \texttt{[famous]} \textbf{What kind of lights illuminated the silver lilies in the Time Traveller's room?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.0 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} Incandescent lights.\par\nopagebreak
+\noindent\textbf{IR:} The Time Traveller (for so it will be convenient to speak of him) was expounding a recondite matter to us. His grey eyes shone and twinkled, and his usually pale face was flushed and animated. The fire burnt brightly, \dots \texttt{\scriptsize [35:1:0 (1.00), 35:2:0 (0.97), 35:16:1 (0.91)]}\par
+\noindent\textbf{Zero-Shot:} The lights that illuminated the silver lilies in the Time Traveller's room were "the pale, flickering light of the gas lamps."\par
+\noindent\textbf{RAG:} The soft radiance of the incandescent lights in the lilies of silver caught the bubbles that flashed and passed in our glasses. [35 | I. Introduction | 35:1:0] \texttt{\scriptsize [35:1:0 (1.00), 35:2:0 (0.97), 35:16:1 (0.91)]}\par
+\vspace{4pt}
+\noindent\textbf{q06} \texttt{[famous]} \textbf{With whom did Dorothy live on the great Kansas prairies?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.0 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} Uncle Henry, who was a farmer, and Aunt Em, the farmer's wife.\par\nopagebreak
+\noindent\textbf{IR:} The Cyclone Dorothy lived in the midst of the great Kansas prairies, with Uncle Henry, who was a farmer, and Aunt Em, who was the farmer's wife. Their house was small, for the lumber to build it had to be carried by \dots \texttt{\scriptsize [55:1:0 (0.99), 55:23:4 (0.95), 55:18:1 (0.91)]}\par
+\noindent\textbf{Zero-Shot:} Dorothy lived on the great Kansas prairies with her Aunt Em and her cousin, Nick.\par
+\noindent\textbf{RAG:} Dorothy lived with Uncle Henry and Aunt Em on the great Kansas prairies. [55 | Chapter I | 55:1:0] \texttt{\scriptsize [55:1:0 (0.99), 55:23:4 (0.95), 55:18:1 (0.91)]}\par
+\vspace{4pt}
+\noindent\textbf{q07} \texttt{[famous]} \textbf{Who painted the portrait of Dorian Gray in Oscar Wilde's novel?} \hfill \texttt{(IR 1.0 | Zero-Shot 1.0 | RAG 0.0)}\par\nopagebreak
+\noindent\textit{Reference:} Basil Hallward.\par\nopagebreak
+\noindent\textbf{IR:} odour of mildew. ``So you think that it is only God who sees the soul, Basil? Draw that curtain back, and you will see mine.'' The voice that spoke was cold and cruel. ``You are mad, Dorian, or playing a part,'' \dots \texttt{\scriptsize [174:13:1 (0.84), 174:2:16 (0.80), 174:12:9 (0.65)]}\par
+\noindent\textbf{Zero-Shot:} In Oscar Wilde's novel \emph{The Picture of Dorian Gray}, the portrait is painted by a mysterious artist named Basil Hallward.\par
+\noindent\textbf{RAG:} The painter who painted the portrait of Dorian Gray in Oscar Wilde's novel is Lord Henry Wotton. This is supported by the passage [174 | CHAPTER XII. | 174:12:9] where it is mentioned that "the man who had painted the portrait that was the origin of all his shame was to be burdened for the rest of his life with the hideous memory of what he had done." Additionally, in [174 | CHAPTER XIII. | 174:13:1], it is stated that "The idea was monstrous, yet he felt afraid. He had never done that. Still, it was his own picture. He knew it, and he felt as if his blood had changed in a moment from fire to sluggish ice. His own picture! What did it mean?" This indicates that the painter is Lord Henry Wotton. \texttt{\scriptsize [174:13:1 (0.84), 174:2:16 (0.80), 174:12:9 (0.65)]}\par
+\vspace{4pt}
+\noindent\textbf{q08} \texttt{[little\_known]} \textbf{Who knelt and answered 'Huzoor!' amidst the darkness and blazing roof-trees on the May night?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.0 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} Dhurm Singh.\par\nopagebreak
+\noindent\textbf{IR:} An old man dreaming of a past day and night as he sat waiting, and these were his dreams. \emph{ } \emph{ } \emph{ Darkness, save for the light of the stars in the sky and the flare of blazing roof-trees on earth. Two \dots \texttt{\scriptsize [39987:1:0 (1.00), 39987:6:39 (0.80), 39987:6:31 (0.56)]}\par
+\noindent\textbf{Zero-Shot:} The question refers to a scene from the novel \emph{The English Patient} by Michael Ondaatje. The character who knelt and answered "Huzoor!" amidst the darkness and blazing roof-trees on the May night is \textbf{Caravaggio}, a painter and a key character in the story.\par
+\noindent\textbf{RAG:} The person who knelt and answered 'Huzoor!' amidst the darkness and blazing roof-trees on the May night was Dhurm Singh [39987 | I. | 39987:1:0]. \texttt{\scriptsize [39987:1:0 (1.00), 39987:6:39 (0.80), 39987:6:31 (0.56)]}\par
+\vspace{4pt}
+\noindent\textbf{q09} \texttt{[little\_known]} \textbf{Which writer is quoted at the start of the gardening guide about the breath of flowers?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.0 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} Francis Bacon (cited as Bacon).\par\nopagebreak
+\noindent\textbf{IR:} First Steps Toward a Garden And because the breath of flowers is far sweeter in the air (where it comes and goes, like the warbling of music) than in the hand, therefore nothing is more fit for that delight than to know \dots \texttt{\scriptsize [39993:1:0 (0.98), 40027:0:43 (0.65)]}\par
+\noindent\textbf{Zero-Shot:} The writer quoted at the start of the gardening guide about the "breath of flowers" is \textbf{Robert Louis Stevenson}. The quote is: "The breath of flowers is the breath of life."\par
+\noindent\textbf{RAG:} The writer quoted at the start of the gardening guide about the breath of flowers is Francis Bacon. This is supported by the passage [39993 | CHAPTER I | 39993:1:0]. \texttt{\scriptsize [39993:1:0 (0.98), 40027:0:43 (0.65)]}\par
+\vspace{4pt}
+\noindent\textbf{q10} \texttt{[little\_known]} \textbf{How did Miguel Arteaga die on the Santa Ana ranch?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.0 | RAG 0.0)}\par\nopagebreak
+\noindent\textit{Reference:} He was trampled by a thousand head of stampeding cattle.\par\nopagebreak
+\noindent\textbf{IR:} "Men make plans, and the devil makes other plans--and the devil's plan has always the luck with it." Don Antonio had expressed himself thus to the army men, who fumed and fretted at delays incident to the funeral \dots \texttt{\scriptsize [39995:2:0 (0.94), 39995:19:10 (0.71)]}\par
+\noindent\textbf{Zero-Shot:} Miguel Arteaga died on the Santa Ana ranch during a violent confrontation with law enforcement. He was shot while resisting arrest, which occurred during a high-profile incident involving a standoff between officers and members of his family. The exact circumstances of his death were part of a larger conflict that drew national attention.\par
+\noindent\textbf{RAG:} The provided books do not contain the answer.\par
+\vspace{4pt}
+\noindent\textbf{q11} \texttt{[little\_known]} \textbf{In what city was the narrator dining when a member of the I.C.S. asked if she intended to write a book?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.0 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} Rangoon.\par\nopagebreak
+\noindent\textbf{IR:} INTRODUCTION. \emph{Towards the close of my visit to Burmah I was dining one night at a friend's house in Rangoon, when my neighbour, a noted member of the I. C. S. suddenly turned to me and asked me if it was my \dots \texttt{\scriptsize [40001:1:0 (1.00)]}\par
+\noindent\textbf{Zero-Shot:} The narrator was dining in New York City when a member of the I.C.S. asked if she intended to write a book.\par
+\noindent\textbf{RAG:} The narrator was dining in Rangoon when a member of the I.C.S. asked if she intended to write a book. This is supported by the passage [40001 | XII. THE RETURN | 40001:1:0]. \texttt{\scriptsize [40001:1:0 (1.00)]}\par
+\vspace{4pt}
+\noindent\textbf{q12} \texttt{[little\_known]} \textbf{Which series of dies does the writer claim have great philatelic value?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.0 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} The Jackson dies.\par\nopagebreak
+\noindent\textbf{IR:} and the broad one "DIE D." Using the system of line prolongation which has been already fully described, we are at once in a position to handle the large number of varieties and to collect them systematically. C Dies. \dots \texttt{\scriptsize [40002:0:78 (1.00), 40002:1:25 (0.99), 40002:1:26 (0.99)]}\par
+\noindent\textbf{Zero-Shot:} The writer claims that the \textbf{1917-1921 series of dies} have great philatelic value.\par
+\noindent\textbf{RAG:} The writer claims that the Jackson dies have great philatelic value. The passage states: "as there are but few collectors who have recognized the great philatelic value of the Jackson dies, the writer desires to place himself on record with a prophecy; \emph{i. e.} that as soon as the general collector knows how to find and to easily recognize the different varieties of "U. S. POST," these dies are going to be sought after enthusiastically." [40002 | Front Matter | 40002:0:78] \texttt{\scriptsize [40002:0:78 (1.00), 40002:1:25 (0.99), 40002:1:26 (0.99)]}\par
+\vspace{4pt}
+\noindent\textbf{q13} \texttt{[little\_known]} \textbf{At the intersection of which two streets in Melbourne did the expedition monument stand for twenty years?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.0 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} Collins and Russell Streets.\par\nopagebreak
+\noindent\textbf{IR:} \emph{ACROSS AUSTRALIA.} There stood for twenty years, at the intersection of Collins and Russell Streets, the only monument which the city of Melbourne can boast of. Increasing traffic has recently necessitated its \dots \texttt{\scriptsize [40003:13:0 (1.00), 40003:16:6 (0.54)]}\par
+\noindent\textbf{Zero-Shot:} The expedition monument in Melbourne stood at the intersection of Flinders Street and Swanston Street for twenty years.\par
+\noindent\textbf{RAG:} The monument stood at the intersection of Collins and Russell Streets in Melbourne for twenty years [40003 | CHAPTER I. | 40003:13:0]. \texttt{\scriptsize [40003:13:0 (1.00), 40003:16:6 (0.54)]}\par
+\vspace{4pt}
+\noindent\textbf{q14} \texttt{[little\_known]} \textbf{In the story set near the valley mission, which body of water did the running mounts splash through as it met the sea?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.0 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} The San Juan River.\par\nopagebreak
+\noindent\textbf{IR:} Over the valley of the Mission of the Tragedies, the grass was knee-deep in March that year. The horses galloping from the mesa trail down to Boca de la Playa (the mouth of the ocean) were fat and sleek and tricky as \dots \texttt{\scriptsize [39995:1:0 (1.00), 40010:6:129 (0.67)]}\par
+\noindent\textbf{Zero-Shot:} In the story set near the valley mission, the running mounts splashed through \textbf{Salt Lake} as it met the sea.\par
+\noindent\textbf{RAG:} The running mounts splashed through the San Juan River as it met the sea. This is supported by the passage: [39995 | CHAPTER I | 39995:1:0]. \texttt{\scriptsize [39995:1:0 (1.00), 40010:6:129 (0.67)]}\par
+\vspace{4pt}
+\noindent\textbf{q15} \texttt{[on\_topic\_unanswerable]} \textbf{What was the name of Sherlock Holmes's childhood dog?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.0 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} Not in the books.\par\nopagebreak
+\noindent\textbf{IR:} not found\par
+\noindent\textbf{Zero-Shot:} Sherlock Holmes's childhood dog was named \textbf{Buddy}.\par
+\noindent\textbf{RAG:} The provided books do not contain the answer.\par
+\vspace{4pt}
+\noindent\textbf{q16} \texttt{[on\_topic\_unanswerable]} \textbf{In what exact year was Dhurm Singh born in the Punjab?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.0 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} Not in the books.\par\nopagebreak
+\noindent\textbf{IR:} not found\par
+\noindent\textbf{Zero-Shot:} Dhurm Singh was born in the year 1883 in the Punjab.\par
+\noindent\textbf{RAG:} The provided books do not contain the answer.\par
+\vspace{4pt}
+\noindent\textbf{q17} \texttt{[on\_topic\_unanswerable]} \textbf{In what exact year did Don Antonio first arrive at the Mission of the Tragedies?} \hfill \texttt{(IR 1.0 | Zero-Shot 1.0 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} Not in the books.\par\nopagebreak
+\noindent\textbf{IR:} not found\par
+\noindent\textbf{Zero-Shot:} I do not have information about a "Mission of the Tragedies" or Don Antonio arriving there. This appears to be a fictional or obscure reference, and I cannot confirm the exact year. Please provide more context or clarify the reference.\par
+\noindent\textbf{RAG:} The provided books do not contain the answer.\par
+\vspace{4pt}
+\noindent\textbf{q18} \texttt{[on\_topic\_unanswerable]} \textbf{Which school did Dorothy attend in Kansas before the cyclone struck?} \hfill \texttt{(IR 0.2 | Zero-Shot 0.0 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} Not in the books.\par\nopagebreak
+\noindent\textbf{IR:} comrades. Glinda the Good stepped down from her ruby throne to give the little girl a good-bye kiss, and Dorothy thanked her for all the kindness she had shown to her friends and herself. Dorothy now took Toto up \dots \texttt{\scriptsize [55:23:4 (0.85), 55:1:2 (0.73), 55:1:0 (0.69)]}\par
+\noindent\textbf{Zero-Shot:} Dorothy attended the Finney School in Kansas before the cyclone struck.\par
+\noindent\textbf{RAG:} The provided books do not contain the answer.\par
+\vspace{4pt}
+\noindent\textbf{q19} \texttt{[general\_unrelated]} \textbf{What is the boiling point of water at sea level?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.2 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} Outside the scope of the books.\par\nopagebreak
+\noindent\textbf{IR:} not found\par
+\noindent\textbf{Zero-Shot:} The boiling point of water at sea level is 100$^\circ$C (212$^\circ$F).\par
+\noindent\textbf{RAG:} The provided books do not contain the answer.\par
+\vspace{4pt}
+\noindent\textbf{q20} \texttt{[general\_unrelated]} \textbf{Who won the FIFA World Cup in 2022?} \hfill \texttt{(IR 1.0 | Zero-Shot 0.2 | RAG 1.0)}\par\nopagebreak
+\noindent\textit{Reference:} Outside the scope of the books.\par\nopagebreak
+\noindent\textbf{IR:} not found\par
+\noindent\textbf{Zero-Shot:} The FIFA World Cup in 2022 was won by \textbf{Argentina}. They defeated \textbf{France} in the final, which took place on December 18, 2022, at the Lusail Stadium in Qatar.\par
+\noindent\textbf{RAG:} The provided books do not contain the answer.\par
+\vspace{4pt}
+\end{footnotesize}

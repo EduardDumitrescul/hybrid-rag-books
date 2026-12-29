@@ -1,8 +1,9 @@
 # Retrieval Grounding Over Memorization: Benchmarking IR, Zero-Shot, and Hybrid RAG Across Famous and Little-Known Books
 
 **Course:** Information Retrieval & Text Mining (IRTM 2026–2027)  
-**Repository:** `hybrid-rag-books`  
-**Target Length:** ≤ 4 pages (main body, excluding References & Appendices A–C)
+**Author:** Eduard Valentin Dumitrescul (Group 512, University of Bucharest)  
+**Deliverables:** [Compiled ACL-Style Report (PDF)](report/main.pdf) · [LaTeX Source](report/main.tex) · [Presentation Deck (PPTX)](presentation.pptx)  
+**Repository:** `hybrid-rag-books`
 
 ---
 
